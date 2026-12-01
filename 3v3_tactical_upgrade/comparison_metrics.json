@@ -1,0 +1,46 @@
+{
+  "jes_vs_marl": {
+    "engine": "OFFLINE KINEMATIC PREVIEW; NOT GAZEBO",
+    "red_method": "JES",
+    "blue_method": "MARL",
+    "winner": "draw",
+    "hp": {
+      "red1": 0,
+      "red2": 2,
+      "red3": 2,
+      "blue1": 2,
+      "blue2": 2,
+      "blue3": 0
+    },
+    "completed": true,
+    "compute_seconds": 5.38,
+    "min_center_distance": 2.1823,
+    "distance_violations": 0,
+    "moving_fraction": 0.999,
+    "breakout_steps": 671,
+    "rear_hits": 4,
+    "shots": 77
+  },
+  "marl_vs_jes": {
+    "engine": "OFFLINE KINEMATIC PREVIEW; NOT GAZEBO",
+    "red_method": "MARL",
+    "blue_method": "JES",
+    "winner": "blue",
+    "hp": {
+      "red1": 0,
+      "red2": 0,
+      "red3": 0,
+      "blue1": 2,
+      "blue2": 2,
+      "blue3": 2
+    },
+    "completed": true,
+    "compute_seconds": 3.17,
+    "min_center_distance": 2.185,
+    "distance_violations": 0,
+    "moving_fraction": 1.0,
+    "breakout_steps": 270,
+    "rear_hits": 6,
+    "shots": 47
+  }
+}

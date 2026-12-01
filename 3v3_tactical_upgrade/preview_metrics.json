@@ -1,0 +1,16 @@
+{
+  "engine": "OFFLINE KINEMATIC ALGORITHM PREVIEW \u2014 NOT GAZEBO",
+  "duration": 90.0,
+  "winner": "blue",
+  "hp": {
+    "red1": 2,
+    "red2": 2,
+    "red3": 1,
+    "blue1": 2,
+    "blue2": 2,
+    "blue3": 2
+  },
+  "events": 74,
+  "states": 901,
+  "compute_seconds": 4.3
+}

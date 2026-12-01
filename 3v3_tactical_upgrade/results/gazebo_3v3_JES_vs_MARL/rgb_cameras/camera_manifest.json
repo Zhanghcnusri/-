@@ -1,0 +1,34 @@
+{
+  "source": "Gazebo Sim RGB camera sensors",
+  "camera_settings": {
+    "width": 640,
+    "height": 360,
+    "fps": 10,
+    "horizontal_fov_rad": 1.5707963267948966,
+    "mount_x_m": 0.48,
+    "mount_y_m": 0.0,
+    "mount_z_above_base_m": 0.16,
+    "pitch_rad": -0.08,
+    "near_m": 0.08,
+    "far_m": 30.0,
+    "horizontal_fov_deg": 90.0,
+    "pitch_deg": -4.6,
+    "status": "provisional R550-class setting; calibrate to the actual R550 RGB camera"
+  },
+  "output_fps": 10,
+  "frame_count": 926,
+  "grid_frames_skipped": 0,
+  "video_start_simulation_time_s": 0.0,
+  "video_end_simulation_time_s": 92.5,
+  "videos": {
+    "overview": "overview_rgb.mp4",
+    "red1": "red1_rgb.mp4",
+    "red2": "red2_rgb.mp4",
+    "red3": "red3_rgb.mp4",
+    "blue1": "blue1_rgb.mp4",
+    "blue2": "blue2_rgb.mp4",
+    "blue3": "blue3_rgb.mp4"
+  },
+  "mosaic_video": "seven_view_mosaic.mp4",
+  "alignment": "all streams share retained frames; video time is compressed across skipped grid instants; timestamps.json maps each encoded frame to simulation time and source age"
+}
