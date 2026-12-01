@@ -1,0 +1,8 @@
+{
+  "server_ip": "10.1.1.198",
+  "selected_body_id": 13,
+  "selected_body_name": "31212",
+  "port": 18877,
+  "stale_seconds": 0.5,
+  "record_hz": 10
+}

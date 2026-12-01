@@ -1,0 +1,31 @@
+main > header { flex-wrap: wrap; }
+.view-switch {
+  display: inline-flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid #354b60;
+  border-radius: 10px;
+  background: #0e1d2a;
+}
+.view-switch a {
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #b9cadd;
+  font: 600 13px/1.45 "Segoe UI", "Microsoft YaHei", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.view-switch a:hover { background: #1a3445; color: #f1f6fb; }
+.view-switch a:is([aria-current="page"],[aria-current="location"]) {
+  border-color: #4b8b7e;
+  background: #1d3c39;
+  color: #ccf9e6;
+}
+.view-switch a:focus-visible { outline: 2px solid #acf0d8; outline-offset: 2px; }
+@media (max-width: 760px) {
+  main > header { gap: 9px; align-items: flex-start; }
+}

@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R550 动捕控制中心</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--card:#141e2d;--line:#27354a;--muted:#99acc4;--text:#edf4ff;--green:#63e7bc;--amber:#ffc979;--blue:#8bbaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#153048 0,transparent 46%),var(--bg);color:var(--text);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}main{max-width:1280px;margin:auto;padding:32px 28px 60px}header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:28px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px}h1{font-size:30px;letter-spacing:1px;margin:5px 0}h2{font-size:18px;margin:0}p{margin:6px 0;color:var(--muted)}.pill{border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:13px;white-space:nowrap}.good{color:var(--green)}.warn{color:var(--amber)}.muted{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.metric,.card{background:linear-gradient(130deg,#182538d9,#121c2bd9);border:1px solid var(--line);border-radius:18px}.metric{padding:18px 22px}.label{font-size:13px;color:var(--muted)}.value{font:600 30px/1.5 Consolas,monospace;font-variant-numeric:tabular-nums}.unit{font-size:13px;color:var(--muted);font-family:inherit;margin-left:5px}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.card{padding:24px;min-width:0}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.status{font-size:13px}.body-id{color:var(--muted);font-size:13px;margin-top:4px}.notice{border-left:3px solid var(--green);background:#63e7bc09;padding:11px 15px;margin:18px 0;color:var(--muted);font-size:13px}.notice.warn{border-color:var(--amber);color:var(--amber)}.coords{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.axis{border:1px solid var(--line);background:#0b1524;border-radius:12px;padding:15px}.axis span{font-size:12px;font-weight:600;color:var(--blue)}.axis strong{display:block;font:600 clamp(23px,3vw,36px)/1.7 Consolas,monospace}.quats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quat{background:#0c1625;border-radius:8px;padding:10px 8px;font:14px Consolas,monospace;text-align:center}.quat small{display:block;font:12px "Segoe UI",sans-serif;color:var(--muted);margin-bottom:5px}select,button,.button{background:#223650;border:1px solid #395371;border-radius:9px;padding:9px 13px;color:var(--text);font:inherit;text-decoration:none;cursor:pointer}select{max-width:100%}.projection{position:relative;width:100%;height:258px;border:1px solid var(--line);border-radius:12px;margin-top:15px;background:#0b1524;overflow:hidden}canvas{display:block;width:100%;height:100%}.caption{font-size:12px;color:var(--muted);margin-top:10px}.table-card{margin-top:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;margin-top:16px;font-size:13px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted)}td.num{font-family:Consolas,monospace}tr.selected{background:#8bbaff0b}details{margin-top:18px;color:var(--muted);font-size:13px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1625;padding:12px;border-radius:8px;font-size:12px}footer{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;color:var(--muted)}#logPath{overflow-wrap:anywhere}.unavailable{opacity:.55}@media(max-width:800px){main{padding:20px 14px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}header{align-items:flex-start}h1{font-size:24px}.card{padding:19px}footer{flex-direction:column;align-items:flex-start}.coords{gap:7px}.axis{padding:10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<style>
+main{max-width:1840px;padding:24px 26px 50px}header{align-items:flex-start;margin-bottom:20px}.header-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.center-estop{background:#b73344;color:#fff;border:1px solid #db6070;font-weight:700;padding:11px 20px;box-shadow:0 5px 20px #b7334428;position:relative}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start}.mocap-work{min-width:0}.control-part{position:sticky;top:16px;background:#f0f5f5;color:#183f47;border:1px solid #314356;border-radius:18px;overflow:hidden}.control-head{padding:17px 18px;background:#fff;border-bottom:1px solid #dbe5e5}.control-head h2{font-size:17px}.control-head p{color:#64818a;font-size:12px}.control-part iframe{width:100%;height:1180px;border:0;background:#fff;display:block}.control-empty{padding:35px 22px;color:#64818a;min-height:220px}.fleet-bar{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:20px;background:#141e2de6}.fleet-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.fleet-top p{font-size:12px}.fleet-mode{display:flex;align-items:center;gap:8px}.fleet-mode select{font-size:13px}.fleet-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:14px}.fleet-slot{text-align:left;background:#101b2b;border:1px solid #2c3b52;border-radius:10px;padding:10px 12px;min-height:75px;font-size:13px}.fleet-slot.selected{border-color:#63e7bc;background:#173630}.fleet-slot.empty{opacity:.55;cursor:default}.fleet-slot strong{display:block;font-size:13px}.fleet-slot small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.team-a{color:#8bbaff}.team-b{color:#ffb9a3}.control-legend{font-size:12px;margin-top:10px;color:var(--muted)}.center-message{min-height:24px;color:var(--amber);font-size:13px;margin-bottom:8px}.layout{grid-template-columns:1fr 1fr}.metric{padding:14px 18px}.card{padding:20px}.coords{gap:8px}.axis{padding:10px}.axis strong{font-size:28px}.quats{gap:5px}.quat{font-size:12px}.projection{height:285px}.center-estop:focus-visible{outline:3px solid #fff;outline-offset:3px}.metrics{margin-top:0}.fleet-status{font-size:12px;color:var(--muted)}
+@media(max-width:1250px){.layout{grid-template-columns:1fr}.workspace{grid-template-columns:minmax(0,1fr) 390px}.axis strong{font-size:30px}}@media(max-width:900px){main{padding:16px 12px}.workspace{grid-template-columns:1fr}.control-part{position:static}.layout{grid-template-columns:1fr 1fr}.header-tools{justify-content:flex-end}.center-estop{position:fixed;right:14px;bottom:14px;z-index:20}.fleet-top{align-items:flex-start}.fleet-roster{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.layout{grid-template-columns:1fr}.fleet-top{flex-direction:column}header{gap:8px}h1{font-size:24px}.header-tools .pill{font-size:11px;padding:6px 9px}}
+</style>
+
+<style id="adjustable-workspace-styles">
+.workspace{grid-template-columns:minmax(0,1fr) 14px var(--control-width,48%);gap:10px}
+.workspace-divider{align-self:stretch;min-height:320px;cursor:col-resize;touch-action:none;position:relative;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#1b3044;border:1px solid #34536b;color:#8fb5c9;transition:background .15s}
+.workspace-divider:hover,.workspace-divider:focus-visible{background:#2c5368;outline:2px solid #63e7bc;outline-offset:2px}
+.workspace-divider span{position:sticky;top:46vh;font-size:25px;line-height:1;align-self:flex-start;margin-top:130px;user-select:none}
+.workspace-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#142334}
+.layout-help,.layout-ratio{font-size:12px;color:var(--muted)}.layout-presets{display:flex;gap:7px}.layout-presets button{padding:6px 12px;font-size:12px}.layout-presets button:hover{background:#315271}
+.mocap-work .layout{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.control-part{min-width:0}.control-part iframe{height:clamp(660px,calc(100vh - 160px),1100px)}
+.control-heading-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.car-link-status{font-size:12px;border-radius:30px;padding:4px 9px}.car-online{color:#126c54;background:#e0f3eb}.car-offline{color:#975315;background:#fff0d8}
+.resizing-workspace,.resizing-workspace *{cursor:col-resize!important;user-select:none!important}.resizing-workspace iframe{pointer-events:none}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.workspace-divider{display:none}.workspace-toolbar{display:none}.control-part{grid-row:1}.mocap-work{grid-row:2}.control-part iframe{height:1000px}.car-link-status{font-size:11px}}
+</style>
+
+<style id="field-map-styles">
+.field-card{margin-bottom:16px}.field-header{align-items:flex-start;flex-wrap:wrap}
+.field-header p{margin:3px 0 0}.field-header select{padding:5px 9px;font-size:13px}
+.field-projection{height:clamp(300px,42vh,500px);margin-top:12px}
+.field-legend,.field-readout{display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;font-size:13px}
+.field-legend{margin:10px 0;color:var(--muted)}.field-legend span{display:inline-flex;align-items:center;gap:7px}
+.field-key{display:inline-block;width:19px;border-top:2px solid #63e7bc}
+.boundary-key{border-top:2px dashed #afc0d3}.peer-key{width:14px;height:14px;border:1px dashed #ffc979;border-radius:50%}.route-forward-key{border-top:2px solid #8bbaff}.route-reverse-key{border-top:2px dashed #ffc979}.field-readout{padding:9px 0;border-top:1px solid var(--line)}
+.field-readout [id^="field"]{font-variant-numeric:tabular-nums}
+.map-state{padding:1px 7px;background:#0d1726;border-radius:6px;border:1px solid var(--line)}
+.field-source strong{color:var(--text)}.field-legend[hidden],.field-readout[hidden]{display:none}
+
+.nav-form{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.nav-form h3{margin:0 0 9px;font-size:15px}
+.nav-frame{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;color:var(--muted);font-size:12px}
+.nav-frame select{padding:5px 9px}
+#navOriginActions[hidden]{display:none}
+#navLocalOrigin{margin-top:0}
+.nav-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.nav-fields label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.nav-fields input{box-sizing:border-box;width:100%;min-width:0;padding:7px 9px;border:1px solid #395371;border-radius:7px;background:#0c1828;color:var(--text);font:inherit;font-size:14px}
+.nav-supervised{display:flex;align-items:center;gap:6px;margin:10px 0;color:var(--text);font-size:12px}
+.nav-supervised input{accent-color:var(--green)}
+.nav-actions{display:flex;gap:8px;flex-wrap:wrap}.nav-actions button{padding:6px 13px;font-size:13px}
+#navStart:not(:disabled){background:#215748;border-color:#408170}
+.nav-form button:disabled{opacity:.6;cursor:default}
+#navState{min-height:19px;margin-bottom:0}
+@media(max-width:900px){.workspace .mocap-work{grid-row:1}.workspace .control-part{grid-row:2}}
+</style>
+<style id="r550-workspace-style">
+:root{--bg:#0d1621;--card:#172536;--line:#2e4258;--muted:#b2c2d5;--text:#f1f6fb;--green:#81e5bf;--amber:#ffd194;--blue:#9dc5ff}
+body{background:radial-gradient(ellipse at 45% -30%,#20485a 0,transparent 55%),var(--bg)}
+main{max-width:1560px;padding:22px 24px 40px}
+main>header{margin-bottom:15px;align-items:center}.header-tools{gap:10px}.title-block h1{margin:0;font-size:28px;line-height:1.25;letter-spacing:.025em}
+.header-tools .pill{display:flex;align-items:center;gap:7px;padding:7px 11px;background:#132432}
+.header-tools .pill::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:currentColor}
+.center-estop{border-radius:9px;background:#a93448;padding:8px 13px;box-shadow:none}
+.center-estop:disabled{opacity:.5;cursor:default}
+.fleet-bar,.card,.metric{background:#152332;border-color:var(--line);box-shadow:none}
+.fleet-bar{padding:13px 15px;margin-bottom:10px;border-radius:13px}
+.fleet-top h2{font-size:17px}.fleet-mode label{color:var(--muted);font-size:13px}.fleet-mode select,.field-header select{padding:5px 9px}
+.fleet-roster{gap:9px;margin-top:10px}.fleet-slot{min-height:54px;padding:7px 10px;background:#101d2b;border-radius:9px}
+.fleet-slot strong{font-size:13px}.fleet-slot small{margin-top:1px}.fleet-slot.drivable:not(:disabled):hover{background:#183443;border-color:#52798b}
+.fleet-slot.selected,.fleet-slot.selected.drivable:not(:disabled):hover{border-color:#6bd9b3;background:#173733;box-shadow:inset 3px 0 #6bd9b3}
+.fleet-slot.inspected{border-color:#6f91ad}.fleet-slot.empty{min-height:42px}.team-b{color:#ffc9a9}
+.fleet-slot:focus-visible,.layout-presets button:focus-visible,select:focus-visible{outline:2px solid #b9f3e2;outline-offset:2px}
+.center-message{margin:0 0 9px;padding:6px 10px;min-height:0;border:1px solid #795c42;border-radius:8px;background:#332720}
+.center-message:empty{display:none}
+.workspace-toolbar{background:#132130;padding:5px 9px;margin-bottom:9px;border-radius:9px}.layout-presets{gap:4px}.layout-presets button{padding:3px 9px}
+.workspace{gap:9px;grid-template-columns:minmax(0,1fr) 10px var(--control-width,48%)}
+.workspace-divider{border-radius:6px;background:#172937;border-color:#324c60}.workspace-divider span{font-size:20px}
+.mocap-work,.control-part{min-width:0}
+.mocap-work .metrics{gap:6px;margin:0 0 9px}.metrics .metric{min-width:0;padding:7px 9px;border-radius:9px}
+.metric .label{font-size:11px}.metric .value,#frame.metric-value{font:600 clamp(15px,1.65vw,24px)/1.35 Consolas,monospace;white-space:nowrap}
+.card{padding:14px;border-radius:13px}.field-card,.table-card{margin-bottom:10px}.field-header h2{font-size:17px}
+.field-projection{height:clamp(280px,38vh,460px);margin-top:9px;background:#0c1827}
+.field-legend{margin:7px 0}.field-readout{padding:7px 0}.field-source{margin-top:2px}
+.control-part{background:#eef4f5;border-radius:13px;top:10px}
+.control-head{padding:12px 14px;background:#142737;color:var(--text);border-bottom:1px solid #344c5f}
+.control-head h2{font-size:18px}.control-head p{color:#becfdf;margin:3px 0 0;font-size:13px;font-variant-numeric:tabular-nums}
+.car-link-status{padding:3px 8px;font-size:12px}.car-online{background:#1e4038;color:#b6f6dd}.car-offline{background:#423529;color:#ffe0ac}
+.control-part iframe{height:clamp(630px,calc(100dvh - 110px),1000px);background:#f5f9f9}
+.control-empty{padding:20px 14px;min-height:90px}[hidden]{display:none!important}
+.notice{margin:9px 0;padding:6px 10px}.coords{margin:10px 0}.axis strong{font-size:24px}.quats{margin-bottom:7px}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) 10px var(--control-width,48%)}.workspace-divider{display:flex}.workspace-toolbar{display:flex}.workspace .mocap-work,.workspace .control-part{grid-row:auto}.center-estop{position:relative;right:auto;bottom:auto}.fleet-roster{grid-template-columns:repeat(auto-fit,minmax(133px,1fr))}}
+@media(max-width:760px){main{padding:14px 10px 25px}.title-block h1{font-size:22px}main>header{align-items:flex-start}.workspace{grid-template-columns:1fr}.workspace-toolbar,.workspace-divider{display:none}.workspace .mocap-work{grid-row:1}.workspace .control-part{grid-row:2}.control-part{position:static}.header-tools{justify-content:flex-start}.metrics .metric{padding:6px 7px}.field-projection{height:290px}}
+</style>
+<link rel="stylesheet" href="/view-switch.css">
+<style>
+.heading-card{margin-top:10px;padding:10px;border:1px solid #3e5e70;border-radius:8px;background:#132836}
+.heading-card h3{font-size:14px;margin:0 0 4px}.heading-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.heading-actions button{padding:5px 9px;font-size:13px}.heading-actions button:disabled{cursor:default;opacity:.5}
+.heading-card p{margin:4px 0;font-size:12px}.heading-samples{color:var(--green)}
+</style>
+</head>
+<body><main>
+<header><div class="title-block"><h1>R550 动捕控制中心</h1></div><nav class="view-switch" aria-label="控制中心视图"><a href="/mocap/" aria-current="page">动捕＋单车</a><a href="/dual/">双车同屏</a><a href="/referee/">1v1 裁判</a></nav><div class="header-tools"><div class="pill" id="connection" role="status" aria-live="polite">正在连接动捕…</div><button type="button" class="center-estop" id="centerEstop" disabled>紧急停止当前车辆</button></div></header>
+<section class="fleet-bar"><div class="fleet-top"><div><h2>车辆与队伍</h2></div><div class="fleet-mode"><label for="mode">工作区</label><select id="mode"><option value="fleet">已登记车辆</option><option value="single">单车调试</option><option value="1v1">1 v 1</option><option value="3v3">3 v 3</option><option value="5v5">5 v 5</option></select></div></div><div id="fleetRoster" class="fleet-roster"></div></section><div class="center-message" id="centerMessage" role="status" aria-live="polite"></div>
+<div class="workspace-toolbar"><span class="layout-help">拖动中间分隔条，左右调节画面</span><div class="layout-presets"><button type="button" id="layoutMocap">动捕优先</button><button type="button" id="layoutBalanced">均衡</button><button type="button" id="layoutDriving">驾驶优先</button></div><span id="layoutRatio" class="layout-ratio">动捕 52% / 驾驶台 48%</span></div><div class="workspace" id="workspace"><div class="mocap-work">
+<section class="metrics">
+<div class="metric"><div class="label">实际接收帧率</div><div class="value"><span id="hz">—</span><span class="unit">Hz</span></div></div>
+<div class="metric"><div class="label">最新帧距今</div><div class="value"><span id="age">—</span><span class="unit">ms</span></div></div>
+<div class="metric"><div class="label">有效位姿 / 刚体条目</div><div class="value" id="count">— / —</div></div>
+<div class="metric"><div class="label">最新帧编号</div><div class="value" id="frame" class="value metric-value">—</div></div>
+</section>
+
+<article class="card field-card">
+ <div class="row field-header"><div><h2 id="mapTitle">动捕场地图</h2><p class="label" id="mapSubtitle">内接矩形 · 4.38 × 3.72 m</p></div>
+ <select id="mapView" aria-label="地图坐标系"><option value="field">场地坐标</option><option value="world">星影坐标</option></select></div>
+ <div class="projection field-projection"><canvas id="map" aria-label="1v1 场地地图"></canvas></div>
+ <div class="field-legend" id="fieldLegend"><span><i class="field-key boundary-key"></i>四点边界</span><span><i class="field-key rectangle-key"></i>内接矩形</span><span><i class="peer-key"></i><span id="peerLegend">其他车 30 cm 安全区</span></span><span><i class="field-key route-forward-key"></i>前进</span><span><i class="field-key route-reverse-key"></i>倒车</span><span style="color:#c4a8fa">↻ 原地转向</span></div>
+ <div class="field-readout" id="fieldReadout"><strong id="fieldBodyName">31212</strong><span id="fieldState" class="map-state warn">等待动捕数据</span><span id="fieldPose">X — · Y —</span><span id="fieldHeading">航向 —</span></div>
+ <div class="row field-source"><span class="label">动捕源 <strong id="server">—</strong></span><span class="label" id="total">累计 0 帧</span></div>
+<section id="headingCard" class="heading-card" aria-label="31181 航向标定" hidden>
+ <h3>31181 航向标定</h3>
+ <p>分别采集一次低速直线前进、后退。请先确认现场路径清空，建议从 0.20 m/s、0.70 秒开始。</p>
+ <div class="heading-actions">
+  <button type="button" id="headingForward">采集前进</button><button type="button" id="headingReverse">采集后退</button>
+ </div>
+ <p id="headingSamples" class="heading-samples"></p>
+ <p id="headingMessage" role="status"></p>
+</section>
+<form class="nav-form" id="navForm" aria-label="坐标到点">
+ <h3 id="navTitle">坐标到点</h3>
+ <div class="nav-frame">
+  <label for="navFrame">目标坐标系</label>
+  <select id="navFrame"><option value="field">场地坐标</option><option value="local">局部坐标</option></select>
+  <div id="navOriginActions" class="nav-actions" hidden><button id="navCaptureOrigin" type="button" disabled>设当前位置为 (0, 0)</button></div>
+ </div>
+ <p class="caption" id="navLocalOrigin" hidden></p>
+ <div class="nav-fields">
+  <label for="navX">目标 X / m<input id="navX" type="number" inputmode="decimal" min="0" max="4.38" step="any" placeholder="例如 2.00" required></label>
+  <label for="navY">目标 Y / m<input id="navY" type="number" inputmode="decimal" min="0" max="3.72" step="any" placeholder="例如 1.50" required></label>
+  <label for="navSpeed">移速 / m/s<input id="navSpeed" type="number" inputmode="decimal" min="0.20" max="1.00" step="any" value="0.50" required></label>
+  <label for="navHeading">航向 / °<input id="navHeading" type="number" inputmode="decimal" min="-180" max="180" step="any" placeholder="可选"></label>
+ </div>
+ <p class="caption" id="navTargetPreview" hidden></p>
+ <label class="nav-supervised"><input id="navSupervised" type="checkbox">我在现场看护，路径已清空，可随时停车</label>
+ <div class="nav-actions"><button id="navStart" type="submit" disabled>开始到点</button><button id="navRotate" type="button" disabled>原地转向</button><button id="navCancel" type="button" disabled>停止到点</button></div>
+ <p class="caption">原地转向只需填写航向。移动目标可在场地内或边线上，场外起步可自动规划入场。</p>
+ <p class="caption" id="navState" role="status">等待动捕和车辆反馈</p>
+</form>
+
+</article>
+<section class="layout">
+<article class="card"><div class="row"><h2 id="bodyTitle">刚体</h2><span class="status warn" id="poseStatus">等待数据</span></div>
+<div class="body-id">选择刚体／车辆： <select id="bodySelect" aria-label="选择刚体"><option value="">等待数据</option></select></div>
+<div class="notice" id="notice">等待星影实时数据。此页面只显示位姿。</div>
+<div class="label">位置 · 星影世界坐标 / 米</div>
+<div class="coords" id="coords"><div class="axis"><span>X / m</span><strong id="x">—</strong></div><div class="axis"><span>Y / m</span><strong id="y">—</strong></div><div class="axis"><span>Z / m</span><strong id="z">—</strong></div></div>
+<div class="label">姿态四元数 · XYZW</div><div class="quats"><div class="quat"><small>qx</small><span id="qx">—</span></div><div class="quat"><small>qy</small><span id="qy">—</span></div><div class="quat"><small>qz</small><span id="qz">—</span></div><div class="quat"><small>qw</small><span id="qw">—</span></div></div>
+<p class="caption" id="qnorm">四元数模长：—</p><p class="caption">原始位置已由毫米换算为米，场地图显示两辆 R550 的位置。</p>
+</article>
+</section>
+<section class="card table-card"><div class="row"><h2>全部刚体</h2><span class="label">9999999 占位值将标为无效</span></div><div class="scroll"><table><thead><tr><th>ID</th><th>名称</th><th>位姿状态</th><th>X / m</th><th>Y / m</th><th>Z / m</th><th>原始 params</th></tr></thead><tbody id="bodies"><tr><td colspan="7" class="muted">等待数据…</td></tr></tbody></table></div>
+<details><summary>接收与记录详情</summary><p id="record">等待接收器…</p><div id="logPath"></div><p id="timestamp"></p><p>位姿可用检查：有限数值、无 9999999 占位值、四元数模长接近 1。原始 params 暂不解释为厂家跟踪标志；这不是完整的定位质量验收。两台电脑时钟尚未同步，源时间戳不能直接当作网络延迟。</p><pre id="events"></pre></details>
+</section>
+</div><div class="workspace-divider" id="workspaceDivider" role="separator" tabindex="0" aria-label="左右画面分隔条，拖动或按左右箭头调整驾驶台宽度" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="70" aria-valuenow="48" title="左右拖动调整宽度；双击恢复均衡"><span aria-hidden="true">⋮</span></div><aside class="control-part"><div class="control-head"><div class="control-heading-row"><h2 id="driveTitle">六向驾驶台</h2><span id="controlLinkStatus" class="car-link-status car-offline">检查连接中…</span></div><p id="controlTarget">等待车辆连接…</p></div><div class="control-empty" id="controlEmpty">动捕可以独立运行。请在连接窗口连接小车。</div><button type="button" id="connectCar" style="margin:0 18px 14px;color:#183f47;background:#e2eeed;border-color:#bad0ce" hidden>连接 / 重试连接小车</button><iframe id="carFrame" title="所选 R550 车辆的六向控制面板" src="about:blank" hidden referrerpolicy="no-referrer"></iframe></aside></div><footer><span>Esc 紧停当前驾驶车辆</span><a class="button" href="/api/mocap/download.csv" download="mocap_positions.csv">下载本次 CSV</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let latest=null, selected=null, optionSignature='', lastSuccess=0, inFlight=false;
+const fmt=(v,d=3)=>Number.isFinite(v)?v.toFixed(d):'—';
+function setText(id,text){$(id).textContent=text;}
+function render(s){
+ const labels={connecting:'正在连接星影…',waiting:'已连接，等待数据',receiving:'正在接收',stale:'数据已过期',connection_failed:'连接失败，正在重试'};
+ const good=s.fresh;
+ setText('connection',labels[s.connection]||'等待数据');$('connection').className='pill '+(good?'good':'warn');
+ setText('hz',fmt(s.receive_hz,1));setText('age',s.frame_age_seconds==null?'—':fmt(s.frame_age_seconds*1000,0));
+ setText('count',`${s.valid_body_count} / ${s.rigid_bodies.length}`);setText('frame',s.frame_number??'—');setText('server',s.server_ip);setText('total',`累计 ${s.total_frames.toLocaleString()} 帧`);
+ const all=new Map(s.rigid_bodies.map(b=>[b.id,b]));
+ const defaultBody=s.selected_body_id;
+ if(Number.isInteger(defaultBody)&&!all.has(defaultBody))all.set(defaultBody,{id:defaultBody,name:s.selected_body_name});
+ if(selected===null)selected=defaultBody??s.rigid_bodies[0]?.id??null;
+ const options=[...all.values()].sort((a,b)=>a.id-b.id);
+ const sig=JSON.stringify(options.map(b=>[b.id,b.name]));
+ if(sig!==optionSignature){$('bodySelect').replaceChildren(...options.map(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=`ID ${b.id} · ${b.name||'未命名'}`;return o;}));$('bodySelect').value=selected;optionSignature=sig;}
+ const body=s.rigid_bodies.find(b=>b.id===selected);
+ const valid=Boolean(s.fresh&&body&&body.pose_valid);
+ setText('bodyTitle',`${selected===defaultBody?'小车':'刚体'} · ${body?.name||all.get(selected)?.name||(selected===null?'—':`ID ${selected}`)}`);
+ setText('poseStatus',valid?'位姿可用':(!s.fresh?'等待／数据过期':body?'位姿无效':'当前帧中无此刚体'));
+ $('poseStatus').className='status '+(valid?'good':'warn');
+ setText('notice',valid?'正在显示实时位置与四元数。':(!s.fresh?'当前没有新鲜数据，实时数值已隐藏。请检查星影是否运行、SDK 是否开启。':body?.invalid_reason||'当前帧未包含所选刚体，请检查星影资产与识别情况。'));
+ $('notice').className='notice'+(valid?'':' warn');
+ ['x','y','z'].forEach((id,i)=>setText(id,valid?fmt(body.position_m[i]):'—'));
+ ['qx','qy','qz','qw'].forEach((id,i)=>setText(id,valid?fmt(body.quaternion_xyzw[i],5):'—'));
+ setText('qnorm','四元数模长：'+(valid?fmt(body.quaternion_norm,6):'—'));
+ $('coords').classList.toggle('unavailable',!valid);
+ const rows=s.rigid_bodies.map(b=>{
+  const tr=document.createElement('tr');if(b.id===selected)tr.className='selected';
+  const usable=s.fresh&&b.pose_valid;
+  const cols=[b.id,b.name||(b.id===defaultBody?s.selected_body_name:'—'),!s.fresh?'数据过期':b.pose_valid?'位姿可用':b.invalid_reason,...[0,1,2].map(i=>usable?fmt(b.position_m[i]):'—'),b.params_raw];
+  cols.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className=usable?'good':'warn';if(i>=3)td.className='num';tr.appendChild(td);});return tr;
+ });
+ if(!rows.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=7;td.textContent='等待刚体数据…';tr.appendChild(td);rows.push(tr);}
+ $('bodies').replaceChildren(...rows);
+ setText('record',`显示每秒更新约 5 次；实际接收 ${fmt(s.receive_hz,1)} Hz。以最高 ${s.record_hz} Hz 保存快照，已保存 ${s.record_samples} 份。${s.record_error?'记录失败：'+s.record_error:''}`);
+ setText('logPath','记录目录：'+s.record_directory);setText('timestamp','源时间戳（Unix 毫秒）：'+(s.source_timestamp_ms??'—'));
+ setText('events',s.events.join('\n'));draw(s);
+}
+// Snapshot from the current 1v1_场地标定.json, deployed with this dashboard.
+const fieldCalibration = {"transform":{"origin_world_xy_m":[-1.8305565175947873,-1.2114640849808729],"world_delta_to_field_matrix":[[0.998969871216988,-0.04537836930426816],[0.04537836930426816,0.998969871216988]],"field_x_azimuth_in_world_rad":-0.04539395758241302},"field":{"boundary_polygon_xy_m":[[-0.010000000000000085,-0.010000000000000012],[-0.024693257682112783,3.7291850861088287],[4.738444986875452,4.098709189832909],[4.383871441470821,-0.039643816001561416]],"rectangle_min_xy_m":[0.0,0.0],"rectangle_max_xy_m":[4.38,3.72]},"heading":-1.5910685033636578,"bodyId":13,"bodyName":"31212"};
+const fieldCanvas = $('map');
+const mapView = $('mapView');
+mapView.addEventListener('change',()=>draw(latest));
+
+function activeMapNavigation(){
+ return performance.now()-carFeedbackAt<850&&centerSession?.vehicle_id===driveId&&
+        liveSession()?carFeedback?.navigation:null;
+}
+
+function fieldPoint(position){
+ const [ox,oy]=fieldCalibration.transform.origin_world_xy_m;
+ const [x,y]=[position[0]-ox,position[1]-oy];
+ return fieldCalibration.transform.world_delta_to_field_matrix.map(([a,b])=>a*x+b*y);
+}
+
+function fieldHeading(q,offset){
+ if(!Array.isArray(q)||q.length!==4||!q.every(Number.isFinite))return null;
+ const [x,y,z,w]=q;
+ const angle=Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
+     +offset-fieldCalibration.transform.field_x_azimuth_in_world_rad;
+ return Math.atan2(Math.sin(angle),Math.cos(angle));
+}
+
+function draw(s){
+ const r=fieldCanvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ if(r.width<=0||r.height<=0)return;
+ const pixelWidth=Math.round(r.width*dpr),pixelHeight=Math.round(r.height*dpr);
+ if(fieldCanvas.width!==pixelWidth||fieldCanvas.height!==pixelHeight){
+  fieldCanvas.width=pixelWidth;fieldCanvas.height=pixelHeight;
+ }
+ const ctx=fieldCanvas.getContext('2d');
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,r.width,r.height);
+ const fresh=Boolean(s?.fresh&&performance.now()-lastSuccess<=600);
+ const bodies=fresh?s.rigid_bodies.filter(b=>b.pose_valid&&b.fresh_pose_valid!==false
+     &&Array.isArray(b.position_m)&&b.position_m.slice(0,2).length===2
+     &&b.position_m.slice(0,2).every(Number.isFinite)):[];
+ const raw=mapView.value==='world';
+ setText('mapTitle',raw?'XingYing 实时动捕':'动捕场地图');
+ const {rectangle_min_xy_m:low,rectangle_max_xy_m:high}=fieldCalibration.field;
+ setText('mapSubtitle',raw?'全部有效刚体 · 米 / 自动缩放':
+     '内接矩形 · '+fmt(high[0]-low[0],2)+' × '+fmt(high[1]-low[1],2)+' m');
+ $('fieldReadout').hidden=raw;
+ $('fieldLegend').hidden=raw;
+ if(raw){
+  fieldCanvas.setAttribute('aria-label','有效刚体的星影 XY 投影');
+  drawWorld(ctx,r,bodies);
+  return;
+ }
+ const boundary=fieldCalibration.field.boundary_polygon_xy_m;
+ const markers=driveOptions.map(option=>{
+  const body=bodies.find(b=>b.id===option.bodyId&&b.name===option.name);
+  const point=body?fieldPoint(body.position_m):null;
+  const offset=offsetFor(option.id);
+  return {option,point,heading:body&&Number.isFinite(offset)?fieldHeading(body.quaternion_xyzw,offset):null,
+          inside:point&&point.every((v,i)=>v>=low[i]&&v<=high[i])};
+ });
+ const {option,point,heading,inside}=markers.find(marker=>marker.option.id===driveId);
+ const state=point?(inside?'场地内':'场地外'):(fresh?'位姿无效':s?'动捕数据过期':'等待动捕数据');
+ setText('fieldBodyName',option.name);
+ setText('fieldState',state);
+ $('fieldState').className='map-state '+(inside?'good':'warn');
+ setText('fieldPose',point?'X '+fmt(point[0])+' m · Y '+fmt(point[1])+' m':'X — · Y —');
+ setText('fieldHeading',!Number.isFinite(offsetFor(option.id))?'车头航向待标定':
+         heading===null?'航向 —':'航向约 '+fmt(heading*180/Math.PI,1)+'°');
+ fieldCanvas.setAttribute('aria-label','R550 动捕场地图 · '+option.name+' · '+state);
+ drawField(ctx,r,boundary,low,high,markers);
+}
+
+function drawField(ctx,r,boundary,low,high,markers){
+ const minX=Math.min(low[0],...boundary.map(p=>p[0]))-.35;
+ const maxX=Math.max(high[0],...boundary.map(p=>p[0]))+.35;
+ const minY=Math.min(low[1],...boundary.map(p=>p[1]))-.32;
+ const maxY=Math.max(high[1],...boundary.map(p=>p[1]))+.32;
+ const scale=Math.min(Math.max(1,r.width-72)/(maxX-minX),Math.max(1,r.height-54)/(maxY-minY));
+ const project=([x,y])=>[r.width/2+(x-(minX+maxX)/2)*scale,r.height/2-(y-(minY+maxY)/2)*scale];
+ const line=(a,b)=>{ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()};
+ const path=points=>{ctx.beginPath();points.map(project).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()};
+ const [left,top]=project([low[0],high[1]]);
+ const [right,bottom]=project([high[0],low[1]]);
+ ctx.fillStyle='#1a3b37';ctx.fillRect(left,top,right-left,bottom-top);
+ ctx.font='11px Segoe UI, Microsoft YaHei, sans-serif';
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.lineWidth=1;ctx.strokeStyle='#3b5b57';ctx.fillStyle='#9db6ce';
+ for(let x=Math.ceil(low[0]);x<=high[0];x++){
+  const a=project([x,low[1]]),b=project([x,high[1]]);
+  line(a,b);ctx.fillText(String(x),a[0],a[1]+22);
+ }
+ for(let y=Math.ceil(low[1]);y<=high[1];y++){
+  const a=project([low[0],y]),b=project([high[0],y]);
+  line(a,b);if(y!==0)ctx.fillText(String(y),a[0]-17,a[1]);
+ }
+ ctx.fillText('X / m',(left+right)/2,bottom+38);
+ ctx.fillText('Y / m',left-24,top-25);
+ ctx.strokeStyle='#63e7bc';ctx.lineWidth=1.7;
+ ctx.strokeRect(left,top,right-left,bottom-top);
+
+ const [cx,cy]=project([(low[0]+high[0])/2,(low[1]+high[1])/2]);
+ ctx.setLineDash([5,5]);ctx.lineWidth=1.4;ctx.strokeStyle='#afc0d3';
+ path(boundary);ctx.stroke();ctx.setLineDash([]);
+ boundary.forEach((p,i)=>{
+  const [x,y]=project(p);
+  ctx.fillStyle='#afc0d3';ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
+  ctx.fillText('ABCD'[i],x+(x<cx?-12:12),y+(y<cy?-12:11));
+ });
+ const nav=activeMapNavigation();
+ const peerClearance=nav?.peer_clearance_m??
+  (performance.now()-carFeedbackAt<850&&centerSession?.vehicle_id===driveId?
+   carFeedback?.navigation_peer_clearance_m:null)??.30;
+ setText('peerLegend','其他车 '+fmt(peerClearance*100,0)+' cm 安全区');
+ for(const {option,point} of markers){
+  if(!point||option.id===driveId)continue;
+  const [x,y]=project(point);
+  ctx.beginPath();ctx.arc(x,y,peerClearance*scale,0,Math.PI*2);
+  ctx.setLineDash([4,4]);ctx.strokeStyle='#ffc979';ctx.lineWidth=1.3;ctx.stroke();ctx.setLineDash([]);
+ }
+ if(nav?.path_legs?.length){
+  nav.path_legs.forEach((leg,index)=>{
+   const points=leg.points.map(project);
+   if(leg.direction==='pivot'&&points.length){
+    const [x,y]=points[0];
+    ctx.fillStyle='#c4a8fa';ctx.font='600 19px Segoe UI, sans-serif';
+    ctx.fillText('↻',x+17,y+14);
+    return;
+   }
+   if(points.length<2)return;
+   ctx.setLineDash(leg.direction==='reverse'?[5,4]:[]);
+   ctx.strokeStyle=leg.direction==='reverse'?'#ffc979':'#8bbaff';ctx.lineWidth=2;
+   ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+   const arrowIndex=Math.max(1,Math.floor(points.length*.62));
+   const [ax,ay]=points[arrowIndex], [px,py]=points[arrowIndex-1];
+   const angle=Math.atan2(ay-py,ax-px);
+   ctx.setLineDash([]);ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(ax,ay);
+   ctx.lineTo(ax-8*Math.cos(angle-.5),ay-8*Math.sin(angle-.5));
+   ctx.lineTo(ax-8*Math.cos(angle+.5),ay-8*Math.sin(angle+.5));ctx.closePath();ctx.fill();
+   if(index>0){ctx.beginPath();ctx.arc(points[0][0],points[0][1],4,0,Math.PI*2);ctx.fill();}
+  });
+ }else if(nav?.path?.length){
+  ctx.setLineDash([4,4]);ctx.strokeStyle='#8bbaff';ctx.lineWidth=1.5;
+  ctx.beginPath();nav.path.map(project).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.stroke();ctx.setLineDash([]);
+ }
+ if(nav?.target){
+  const [gx,gy]=project(nav.target);
+  ctx.strokeStyle='#a8caff';ctx.lineWidth=2;
+  line([gx-6,gy],[gx+6,gy]);line([gx,gy-6],[gx,gy+6]);
+  if(Number.isFinite(nav.target_heading_rad)){
+   const hx=gx+20*Math.cos(nav.target_heading_rad),hy=gy-20*Math.sin(nav.target_heading_rad);
+   ctx.strokeStyle='#a8caff';ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(hx,hy);ctx.stroke();
+   const angle=Math.atan2(hy-gy,hx-gx);ctx.fillStyle='#a8caff';ctx.beginPath();ctx.moveTo(hx,hy);
+   ctx.lineTo(hx-7*Math.cos(angle-.48),hy-7*Math.sin(angle-.48));
+   ctx.lineTo(hx-7*Math.cos(angle+.48),hy-7*Math.sin(angle+.48));ctx.closePath();ctx.fill();
+  }
+ }
+ for(const {option,point,heading,inside} of markers){
+  if(!point)continue;
+  const [x,y]=project(point);
+  if(x<10||x>r.width-10||y<10||y>r.height-10)continue;
+  const current=option.id===driveId;
+  const color=inside?(option.bodyId===13?'#9dc5ff':'#81e5bf'):'#ffd194';
+  ctx.fillStyle='#0b1524';ctx.beginPath();ctx.arc(x,y,current?10:8,0,Math.PI*2);ctx.fill();
+  if(current){ctx.strokeStyle=color;ctx.lineWidth=1;ctx.stroke();}
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();
+  ctx.font='600 12px Segoe UI, Microsoft YaHei, sans-serif';
+  ctx.fillText(option.name,x,y-16);
+  if(heading!==null){
+   ctx.save();ctx.translate(x,y);ctx.rotate(-heading);ctx.strokeStyle=color;ctx.lineWidth=2;
+   line([8,0],[25,0]);ctx.beginPath();ctx.moveTo(27,0);ctx.lineTo(18,-4);ctx.lineTo(18,4);ctx.closePath();ctx.fill();
+   ctx.restore();
+  }
+ }
+}
+
+function drawWorld(ctx,r,pts){
+ const extent=Math.max(1,...pts.flatMap(b=>[Math.abs(b.position_m[0]),Math.abs(b.position_m[1])]))*1.2;
+ const pad=36,scale=Math.max(1,Math.min(r.width-2*pad,r.height-2*pad))/(extent*2),cx=r.width/2,cy=r.height/2;
+ ctx.textAlign='start';ctx.textBaseline='alphabetic';ctx.strokeStyle='#21314a';ctx.lineWidth=1;ctx.font='11px Segoe UI';ctx.fillStyle='#8298b3';
+ const step=extent>10?Math.ceil(extent/4):extent>3?1:.5;
+ for(let v=-Math.floor(extent/step)*step;v<=extent;v+=step){
+  const px=cx+v*scale,py=cy-v*scale;ctx.beginPath();ctx.moveTo(px,pad);ctx.lineTo(px,r.height-pad);ctx.stroke();ctx.beginPath();ctx.moveTo(pad,py);ctx.lineTo(r.width-pad,py);ctx.stroke();
+ }
+ ctx.strokeStyle='#617a9c';ctx.beginPath();ctx.moveTo(pad,cy);ctx.lineTo(r.width-pad,cy);ctx.moveTo(cx,pad);ctx.lineTo(cx,r.height-pad);ctx.stroke();ctx.fillText('+X',r.width-pad+3,cy-5);ctx.fillText('+Y',cx+5,pad-8);ctx.fillText(`范围 ±${extent.toFixed(1)} m`,10,r.height-10);
+ if(!pts.length){ctx.fillStyle='#99acc4';ctx.fillText('等待有效位姿',cx-35,cy-15);}
+ for(const b of pts){const x=cx+b.position_m[0]*scale,y=cy-b.position_m[1]*scale;ctx.fillStyle=b.id===selected?'#63e7bc':'#8bbaff';ctx.beginPath();ctx.arc(x,y,b.id===selected?7:5,0,Math.PI*2);ctx.fill();ctx.fillText(b.name||`ID ${b.id}`,x+11,y-8);}
+}
+function offline(){
+ setText('connection','本机接收器未响应');$('connection').className='pill warn';
+ if(latest)render({...latest,connection:'stale',fresh:false,receive_hz:0,valid_body_count:0,frame_age_seconds:latest.frame_age_seconds==null?null:latest.frame_age_seconds+(performance.now()-lastSuccess)/1000});
+ setText('connection','本机接收器未响应');
+}
+async function poll(){
+ if(inFlight)return;inFlight=true;
+ try{const res=await fetch('/api/mocap/status',{cache:'no-store',signal:AbortSignal.timeout(1500)});if(!res.ok)throw Error(res.status);latest=await res.json();lastSuccess=performance.now();render(latest);}
+ catch(e){offline();}finally{inFlight=false;}
+}
+$('bodySelect').addEventListener('change',()=>{selected=Number($('bodySelect').value);if(latest)render(latest);});
+window.addEventListener('resize',()=>{draw(latest);});
+setInterval(()=>{if(latest&&performance.now()-lastSuccess>600)offline();},200);
+setInterval(poll,200);poll();
+
+// Fleet bindings are separate from mocap descriptions; IDs never route a
+// command by index. The current verified control transport owns one vehicle.
+// The roster changes who owns the single driving iframe. Mocap selection remains independent.
+const driveOptions=[
+ {id:'r550_31212',name:'31212',bodyId:13,ip:'192.168.31.212'},
+ {id:'r550_31181',name:'31181',bodyId:17,ip:'192.168.31.181'}
+];
+let driveId=driveOptions[0].id;
+try{
+ const saved=localStorage.getItem('r550-drive-id');
+ if(driveOptions.some(vehicle=>vehicle.id===saved))driveId=saved;
+}catch{}
+selected=driveOptions.find(vehicle=>vehicle.id===driveId).bodyId;
+let fleetVehicles=[],fleetRegistry=[],fleetConnectKey='';
+let centerSession=null,centerSessionStamp=0,frameSessionKey='',rosterSignature='',changingSelection=false;
+let carFeedback=null,carFeedbackAt=0;
+let reconnectAttempts=0,nextReconnectAt=0,reconnectRequestBusy=false;
+const centerModes=['fleet','single','1v1','3v3','5v5'];
+let centerMode=null;
+try{centerMode=localStorage.getItem('mocap-workspace-mode');}catch(e){}
+if(!centerModes.includes(centerMode))centerMode=null;
+$('mode').value=centerMode||'fleet';
+function centerMessage(text){$('centerMessage').textContent=text;}
+function liveSession(){return Boolean(centerSession?.connected&&performance.now()-centerSessionStamp<2000);}
+function carMessage(data){
+ if(frameSessionKey&&centerSession?.panel_origin)$('carFrame').contentWindow?.postMessage(data,centerSession.panel_origin);
+}
+
+let navigationPending=false;
+let navigationLocalMessage='';
+let navigationOrigin=null;
+const navForm=$('navForm');
+let headingBusy=false, headingRecord=null;
+const b1Id='r550_31181';
+function offsetFor(vehicle){
+ return fleetVehicles.find(row=>row.id===vehicle)?.heading_offset_rad ??
+   (vehicle==='r550_31212'?fieldCalibration.heading:null);
+}
+function renderHeading(){
+ const show=driveId===b1Id;
+ $('headingCard').hidden=!show;
+ if(!show)return;
+ for(const id of ['headingForward','headingReverse'])
+  $(id).disabled=headingBusy||navigationBusy()||changingSelection||!liveSession()||
+    !latest?.fresh||!latest.rigid_bodies.some(b=>b.id===17&&b.name==='31181'&&b.fresh_pose_valid);
+ const tracks=headingRecord?.tracks||{};
+ const label=(title,key)=>title+' '+(tracks[key]?fmt(tracks[key].distance_m*100,1)+' cm':'待采集');
+ setText('headingSamples',label('前进','forward')+' · '+label('后退','reverse')+
+   (Number.isFinite(offsetFor(b1Id))?' · 车头偏置 '+fmt(offsetFor(b1Id)*180/Math.PI,2)+'°':''));
+}
+async function loadHeading(){
+ try{
+  const response=await fetch('/api/heading/31181',{cache:'no-store',signal:AbortSignal.timeout(1500)});
+  if(response.ok){headingRecord=await response.json();renderHeading();}
+ }catch{}
+}
+async function captureHeading(direction){
+ if(headingBusy||driveId!==b1Id||!liveSession()||navigationBusy())return;
+ headingBusy=true;
+ setText('headingMessage','正在采集静止基线，请暂时保持车辆静止。');
+ const readyPoll=setInterval(async()=>{
+  try{
+   const response=await fetch('/api/heading/31181',{cache:'no-store',signal:AbortSignal.timeout(1000)});
+   if(response.ok&&(await response.json()).sampling_ready&&headingBusy){
+    setText('headingMessage','静止基线已采齐。请在右侧驾驶台点一次'+
+     (direction==='forward'?'「前进」':'「后退」')+'，等待停稳。');
+    clearInterval(readyPoll);
+   }
+  }catch{}
+ },250);
+ renderHeading();renderNavigation();
+ try{
+  const reply=await fetch('/api/heading/31181',{method:'POST',
+   headers:{'Authorization':'Bearer '+centerSession.token,'Content-Type':'application/json'},
+   body:JSON.stringify({direction}),signal:AbortSignal.timeout(24500)});
+  const result=await reply.json();
+  if(!reply.ok)throw Error(result.error||'采样未获确认');
+  headingRecord=result.record;
+  setText('headingMessage',Number.isFinite(result.record.heading)?
+    '已保存车头偏置，场地图和坐标到点将使用此标定。':'已保存这一方向，请继续采集另一方向。');
+ }catch(error){setText('headingMessage',error.message);}
+ finally{clearInterval(readyPoll);headingBusy=false;renderHeading();renderNavigation();}
+}
+$('headingForward').addEventListener('click',()=>captureHeading('forward'));
+$('headingReverse').addEventListener('click',()=>captureHeading('reverse'));
+loadHeading();
+
+function navigationBusy(){
+ return navigationPending||(performance.now()-carFeedbackAt<1200&&['running','stopping'].includes(carFeedback?.navigation?.phase));
+}
+
+function navigationPosition(vehicle){
+ if(!latest?.fresh||performance.now()-lastSuccess>600)return null;
+ const body=latest.rigid_bodies.find(b=>b.id===vehicle.bodyId&&b.name===vehicle.name&&b.fresh_pose_valid);
+ const xy=body?.position_m?.slice(0,2);
+ return xy?.length===2&&xy.every(Number.isFinite)?fieldPoint(xy):null;
+}
+
+function fieldNavigationTarget(){
+ const target=[$('navX').valueAsNumber,$('navY').valueAsNumber];
+ if(!target.every(Number.isFinite))return null;
+ if($('navFrame').value==='field')return target;
+ return navigationOrigin?.vehicle===driveId?target.map((v,i)=>v+navigationOrigin.point[i]):null;
+}
+
+function insideNavigationField(point){
+ const {rectangle_min_xy_m:low,rectangle_max_xy_m:high}=fieldCalibration.field;
+ return point.every((v,i)=>v>=low[i]-1e-8&&v<=high[i]+1e-8);
+}
+
+function formatNavigationPoint(point){
+ return '('+point.map(v=>fmt(v)).join(', ')+') m';
+}
+
+function renderNavigation(){
+ const now=performance.now();
+ const vehicle=driveOptions.find(option=>option.id===driveId);
+ setText('navTitle',vehicle.name+' 坐标到点');
+ const calibrated=Number.isFinite(offsetFor(driveId));
+ const matching=Boolean(!changingSelection&&!headingBusy&&liveSession()&&centerSession.vehicle_id===driveId);
+ const recent=carFeedback&&now-carFeedbackAt<800;
+ const nav=matching&&recent?carFeedback.navigation:null;
+ const busy=navigationBusy();
+ const pose=navigationPosition(vehicle);
+ const ready=Boolean(matching&&calibrated&&recent&&carFeedback.navigation_ready&&pose);
+ const local=$('navFrame').value==='local';
+ const origin=local&&navigationOrigin?.vehicle===driveId?navigationOrigin.point:null;
+ const target=local?fieldNavigationTarget():null;
+ const validLocalTarget=target&&insideNavigationField(target);
+ $('navOriginActions').hidden=!local;
+ $('navCaptureOrigin').disabled=busy||!ready;
+ $('navLocalOrigin').hidden=!local;
+ $('navTargetPreview').hidden=!local||!target;
+ if(local){
+  const current=pose&&origin?pose.map((v,i)=>v-origin[i]):null;
+  setText('navLocalOrigin',origin?'局部原点在场地 '+formatNavigationPoint(origin)+
+   ' · 当前位置 '+(current?formatNavigationPoint(current):'等待动捕'):
+   '车辆停稳后可设局部原点。局部轴向与场地一致。');
+  if(target)setText('navTargetPreview','对应场地目标 '+formatNavigationPoint(target)+
+   (validLocalTarget?'':' · 目标超出场地矩形'));
+ }
+ $('navStart').disabled=busy||!ready||!$('navSupervised').checked||(local&&!validLocalTarget);
+ $('navRotate').disabled=busy||!ready||!carFeedback?.navigation_in_place||
+  !insideNavigationField(pose)||!$('navSupervised').checked||!Number.isFinite($('navHeading').valueAsNumber);
+ $('navCancel').disabled=!matching||!busy;
+ $('navFrame').disabled=busy;
+ $('navX').disabled=busy;
+ $('navY').disabled=busy;
+ $('navSpeed').disabled=busy;
+ $('navHeading').disabled=busy;
+ $('navSupervised').disabled=busy;
+ let message=navigationLocalMessage||'输入目标坐标。航向以场地 +X 为 0°，逆时针为正。';
+ if(nav?.phase==='running'){
+  const leg=nav.route_legs>1?' · 第 '+nav.route_leg+' / '+nav.route_legs+' 段':'';
+  const planTime=Number.isFinite(nav.planning?.elapsed_ms)?' · 规划 '+fmt(nav.planning.elapsed_ms,0)+' ms':'';
+  const motionEstimate=Number.isFinite(nav.planning?.estimated_motion_seconds)?
+   ' · 预计行驶 '+fmt(nav.planning.estimated_motion_seconds,1)+' s（不含停车确认）':'';
+  const pivots=nav.route_pivots?' · 原地转向 '+nav.route_pivots+' 次':'';
+  const routeInfo=Number.isFinite(nav.route_length_m)?' · 路线 '+fmt(nav.route_length_m,2)+' m · 换向 '+(nav.route_switches||0)+' 次'+pivots+planTime:'';
+  const peerGap=Number.isFinite(nav.minimum_peer_distance_m)?' · 最近车间距 '+fmt(nav.minimum_peer_distance_m*100,0)+' cm':'';
+  const outside=nav.route_includes_outside?' · 起点在场外，路线正在入场':'';
+  message=(nav.switching?'正在停稳并切换路线段':nav.direction==='pivot'?'正在原地转向':
+           nav.direction==='reverse'?'正在倒车驶向目标':'正在驶向目标')+leg+routeInfo+motionEstimate+peerGap+outside;
+ }
+ else if(nav?.phase==='stopping')message=nav.reason||'正在确认停车';
+ else if(navigationPending)message='正在检查路径与车端状态';
+ else if(headingBusy)message='正在采集车头航向';
+ else if(!calibrated)message='请先完成下方的前进与后退航向标定。';
+ else if(!matching)message='请连接 '+vehicle.name+'。';
+ else if(!pose)message='等待新鲜的动捕位姿';
+ else if(nav?.reason&&!navigationLocalMessage){
+  message=nav.reason;
+  if(['reached','stopped'].includes(nav.phase)&&Number.isFinite(nav.goal_error_m)){
+   message+=' · '+(nav.phase==='reached'?'停稳误差 ':'最后有效位姿距目标 ')+fmt(nav.goal_error_m*100,1)+' cm';
+   if(Number.isFinite(nav.goal_heading_error_deg)){
+    message+=' · 航向误差 '+fmt(nav.goal_heading_error_deg,1)+'°';
+   }
+   if(Number.isFinite(nav.cruise_speed_m_s)&&Number.isFinite(nav.peak_command_speed)){
+    message+=' · 本趟最高指令速度 '+fmt(nav.peak_command_speed,2)+' m/s';
+   }
+   if(nav.pose_updates>=2&&Number.isFinite(nav.max_pose_gap_ms)){
+    message+=' · 车端位姿最大接收间隔 '+nav.max_pose_gap_ms+' ms';
+   }
+  }
+ }
+ else if(!recent||!carFeedback.navigation_ready)message=navigationLocalMessage||'等待车端就绪。驾驶台须在前台，车辆须停稳。';
+ setText('navState',message);
+ renderHeading();
+}
+
+$('navFrame').addEventListener('change',()=>{
+ const local=$('navFrame').value==='local';
+ const bounds=fieldCalibration.field;
+ ['navX','navY'].forEach((id,i)=>{
+  const input=$(id);
+  input.value='';
+  input.min=local?'':bounds.rectangle_min_xy_m[i];
+  input.max=local?'':bounds.rectangle_max_xy_m[i];
+  input.placeholder=local?'例如 1.00':(i===0?'例如 2.00':'例如 1.50');
+ });
+ renderNavigation();
+});
+$('navCaptureOrigin').addEventListener('click',()=>{
+ renderNavigation();
+ if($('navCaptureOrigin').disabled||$('navFrame').value!=='local')return;
+ const point=navigationPosition(driveOptions.find(option=>option.id===driveId));
+ if(!point)return;
+ navigationOrigin={vehicle:driveId,point};
+ $('navSupervised').checked=false;
+ navigationLocalMessage='';
+ renderNavigation();
+});
+navForm.addEventListener('input',()=>{navigationLocalMessage='';renderNavigation();});
+ $('navSupervised').addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!event.repeat){event.preventDefault();event.currentTarget.click();}
+ });
+async function submitNavigation(rotateOnly=false){
+ renderNavigation();
+ const button=$(rotateOnly?'navRotate':'navStart');
+ if(navigationBusy()||button.disabled)return;
+ if(rotateOnly?!$('navHeading').reportValidity():!navForm.reportValidity())return;
+ const target=rotateOnly?null:fieldNavigationTarget();
+ const speed=rotateOnly ? .50 : $('navSpeed').valueAsNumber;
+ const heading=$('navHeading').value===''?null:$('navHeading').valueAsNumber;
+ if((!rotateOnly&&!target)||!Number.isFinite(speed)||speed<.20||speed>1||
+    ((rotateOnly||heading!==null)&&!Number.isFinite(heading))){
+  navigationLocalMessage='目标坐标、移速或航向无效';
+  renderNavigation();
+  return;
+ }
+ navigationLocalMessage='';
+ navigationPending=true;
+ renderNavigation();
+ try{
+  const reply=await fetch('/api/navigation/start',{method:'POST',
+   headers:{'Content-Type':'application/json','Authorization':'Bearer '+centerSession.token,'X-R550-Vehicle':driveId},
+   body:JSON.stringify({target,speed,heading_deg:heading,rotate_only:rotateOnly,supervised:$('navSupervised').checked}),
+   signal:AbortSignal.timeout(8000)});
+  const result=await reply.json();
+  if(!reply.ok)throw Error(result.error||'车端未受理目标');
+ }catch(e){
+  if(navigationPending)navigationLocalMessage=e.name==='TimeoutError'||e.name==='TypeError'?
+   '到点启动回执未确认，请确认车辆已停稳后再重试。':(e.message||'到点响应未确认');
+ }finally{
+  navigationPending=false;
+  renderNavigation();
+ }
+}
+$('navRotate').addEventListener('click',()=>submitNavigation(true));
+navForm.addEventListener('submit',event=>{event.preventDefault();submitNavigation();});
+$('navCancel').addEventListener('click',()=>{
+ navigationPending=false;
+ navigationLocalMessage='正在请求停车';
+ centerStop(false);
+ renderNavigation();
+});
+
+function storedEmergency(vehicle) {
+ try{return sessionStorage.getItem('r550-manual-estop:'+vehicle)==='1'}catch{return false}
+}
+function rememberEmergency(vehicle, latched) {
+ try{
+  sessionStorage.setItem('r550-manual-estop:'+vehicle, latched?'1':'0');
+ }catch{}
+}
+async function fleetRequest(vehicle, operation, token, keepalive=false){
+ if(!token)throw Error('车辆连接尚未就绪');
+ const response=await fetch('/api/fleet/'+encodeURIComponent(vehicle)+'/'+operation,{
+  method:operation==='status'?'GET':'POST',headers:{Authorization:'Bearer '+token},
+  cache:'no-store',signal:AbortSignal.timeout(operation==='status'?1200:3600),keepalive
+ });
+ const result=await response.json();
+ if(!response.ok||result.ok===false)throw Error(result.error||'车辆请求未确认');
+ return result;
+}
+async function centerStop(emergency=false){
+ if(!centerSession?.token)return;
+ const {vehicle_id,token}=centerSession;
+ navigationPending=false;
+ if(emergency){rememberEmergency(vehicle_id,true);carMessage({type:'center-estop'});}
+ try{
+  await fleetRequest(vehicle_id,emergency?'estop':'stop',token);
+  centerMessage(emergency?'已请求当前车辆紧停。请观察车辆确认停稳。':'已向当前车辆请求停车。');
+ }catch(e){centerMessage('停车请求未确认。'+e.message);}
+}
+async function confirmStationary(vehicle, token) {
+ const end=performance.now()+3600;
+ do {
+  const status=await fleetRequest(vehicle,'status',token);
+  if(status.phase!=='STOPPING'&&!status.moving&&status.guard_fresh&&status.guard?.state==='DISARMED'
+     &&status.odom_fresh&&status.velocity?.length===3
+     &&status.velocity.every(v=>Number.isFinite(v)&&Math.abs(v)<=.015))return;
+  await new Promise(resolve=>setTimeout(resolve,170));
+ }while(performance.now()<end);
+ throw Error('里程计或停车保护尚未确认停稳');
+}
+async function selectDrive(vehicle){
+ if(changingSelection)return;
+ const choice=driveOptions.find(option=>option.id===vehicle);
+ if(vehicle===driveId){
+  selected=choice.bodyId;$('bodySelect').value=String(selected);
+  if(latest)render(latest);
+  return;
+ }
+ if(headingBusy||navigationPending){
+  centerMessage(headingBusy?'正在采集 31181 航向，请等待采集结束。':'正在确认到点请求，请稍候再切换。');return;
+ }
+ changingSelection=true;
+ centerMessage('');
+ const frame=$('carFrame');
+ const rosterFocused=$('fleetRoster').contains(document.activeElement);
+ frame.inert=true;
+ renderRoster();renderControl();
+ try{
+  const previous=centerSession;
+  if(previous?.token && frameSessionKey){
+   carMessage({type:'center-focus',active:false});
+   centerMessage('正在确认 '+previous.rigid_body_name+' 停稳…');
+   await fleetRequest(previous.vehicle_id,'stop',previous.token);
+   await confirmStationary(previous.vehicle_id,previous.token);
+  }
+  driveId=vehicle;
+   navigationOrigin=null;
+  try{localStorage.setItem('r550-drive-id',driveId)}catch{}
+  setDriveSession();
+  carFeedback=null;carFeedbackAt=0;
+  navigationLocalMessage='';
+  $('navSupervised').checked=false;
+  const bodyId=choice.bodyId;
+  selected=bodyId;
+  $('bodySelect').value=String(bodyId);
+  centerMessage('');
+  if(latest)render(latest);
+ }catch(e){centerMessage('切换前未确认原车停稳。'+e.message);}
+ finally{
+  changingSelection=false;
+  frame.inert=false;
+  renderRoster();renderControl();renderNavigation();
+  if(rosterFocused&&document.activeElement===document.body)
+   $('fleetRoster').querySelector('[data-vehicle="'+vehicle+'"]')?.focus({preventScroll:true});
+ }
+}
+function renderRoster(){
+ const registry=fleetRegistry;
+ const mode=centerMode||'fleet';
+ const signature=JSON.stringify([mode,selected,driveId,changingSelection,registry,
+  fleetVehicles.map(v=>[v.id,v.connected]),latest?.fresh,latest?.rigid_bodies.map(b=>[b.id,b.pose_valid])]);
+ if(signature===rosterSignature)return;
+ rosterSignature=signature;
+ const n=Number(mode[0]);
+ const slots=mode==='fleet'||mode==='single'?
+  registry.filter(vehicle=>mode==='fleet'||driveOptions.some(option=>option.id===vehicle.id)):
+  ['A','B'].flatMap(team=>Array.from({length:n},(_,i)=>({team,slot:i+1})));
+ const nodes=slots.map(({team,slot})=>{
+  const vehicle=registry.find(v=>v.team===team&&v.slot===slot);
+  const controllable=driveOptions.some(v=>v.id===vehicle?.id);
+  const current=vehicle?.id===driveId;
+  const transport=fleetVehicles.find(v=>v.id===vehicle?.id);
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='fleet-slot'+(current?' selected':'')+(!vehicle?' empty':'')+
+    (controllable?' drivable':'')+(!controllable&&vehicle?.rigid_body_id===selected?' inspected':'');
+  button.disabled=!Number.isInteger(vehicle?.rigid_body_id)||(controllable&&changingSelection);
+  if(vehicle)button.dataset.vehicle=vehicle.id;
+  if(controllable)button.setAttribute('aria-pressed',String(current));
+  const title=document.createElement('strong');
+  title.className=team==='A'?'team-a':'team-b';
+  title.textContent=team+slot+' · '+(vehicle?.name||'待配置');
+  const status=document.createElement('small');
+  const body=latest?.rigid_bodies.find(b=>b.id===vehicle?.rigid_body_id);
+  status.textContent=vehicle?(latest?.fresh&&body?.pose_valid?'动捕有效':'动捕待确认')+
+    (current?' · 当前驾驶':controllable?(transport?.connected?' · 可切换驾驶':' · 控制未连接'):' · 仅动捕'):'';
+  if(vehicle)button.addEventListener('click',()=>{
+   if(controllable){selectDrive(vehicle.id);return;}
+   selected=vehicle.rigid_body_id;$('bodySelect').value=String(selected);
+   if(latest)render(latest);
+  });
+  button.append(title,status);
+  return button;
+ });
+ const roster=$('fleetRoster');
+ const focused=roster.contains(document.activeElement)?document.activeElement.dataset.vehicle:null;
+ roster.replaceChildren(...nodes);
+ if(focused)nodes.find(button=>button.dataset.vehicle===focused)?.focus({preventScroll:true});
+}
+function renderControl(){
+ const option=driveOptions.find(v=>v.id===driveId);
+ const frame=$('carFrame');
+ const online=liveSession(), connecting=Boolean(centerSession?.connecting);
+ const feedbackFresh=carFeedback&&performance.now()-carFeedbackAt<1800;
+ const feedbackOkay=Boolean(online&&feedbackFresh&&carFeedback.feedback_ok);
+ const status=$('controlLinkStatus');
+ status.textContent=changingSelection?'正在切换':online?
+  (feedbackFresh&&carFeedback.estop?'紧停已锁定':
+   feedbackOkay?(carFeedback.moving?'正在行驶':'已连接'):'等待车辆反馈'):connecting?'正在连接':'未连接';
+ status.className='car-link-status '+(feedbackOkay?'car-online':'car-offline');
+ $('driveTitle').textContent=option.name+' 六向驾驶台';
+ $('controlTarget').textContent='IP '+option.ip+'  /  刚体 ID '+option.bodyId;
+ $('connectCar').hidden=online;
+ $('connectCar').disabled=changingSelection||connecting||!centerSession?.can_connect;
+ $('centerEstop').disabled=!online;
+ const key=online?driveId+':'+centerSession.token:'';
+ if(frameSessionKey!==key){
+  frameSessionKey=key;carFeedback=null;carFeedbackAt=0;
+  frame.src=key?centerSession.panel_origin+'/embedded#token='+encodeURIComponent(centerSession.token)+
+    (storedEmergency(driveId)?'&estop=1':''):'about:blank';
+ }
+ frame.title=option.name+' · 六向驾驶台';
+ frame.hidden=!key;
+ $('controlEmpty').hidden=Boolean(key);
+ $('controlEmpty').textContent=centerSession?.message||'正在检查车辆连接…';
+}
+async function connectSelected(vehicle) {
+ if(!fleetConnectKey||!vehicle?.can_connect||vehicle.connecting||reconnectRequestBusy)return;
+ reconnectRequestBusy=true;
+ try{await fleetRequest(vehicle.vehicle_id,'connect',fleetConnectKey);}
+ catch(e){centerMessage('连接请求未确认。'+e.message);}
+ finally{reconnectRequestBusy=false;}
+}
+$('connectCar').addEventListener('click',()=>connectSelected(centerSession));
+
+const centerMocapRender=render;
+window.addEventListener('message',event=>{
+ if(event.origin!==centerSession?.panel_origin||event.source!==$('carFrame').contentWindow)return;
+ if(event.data?.type==='car-emergency-state'){rememberEmergency(driveId,Boolean(event.data.latched));return;}
+ if(event.data?.type!=='car-state')return;
+ carFeedback=event.data;carFeedbackAt=performance.now();
+ draw(latest);renderControl();renderNavigation();
+});
+render=function(s){centerMocapRender(s);renderRoster();renderControl();renderNavigation();};
+$('mode').addEventListener('change',()=>{
+ centerMode=$('mode').value;try{localStorage.setItem('mocap-workspace-mode',centerMode);}catch{}
+ renderRoster();
+});
+$('centerEstop').addEventListener('click',()=>centerStop(true));
+document.addEventListener('keydown',event=>{
+ if(!liveSession()||(event.code!=='Escape'&&(event.code!=='Space'||event.target.closest('button,input,select,textarea,a,summary'))))return;
+ event.preventDefault();if(!event.repeat)centerStop(true);
+});
+window.addEventListener('pagehide',()=>{
+ if(centerSession?.token)fleetRequest(driveId,'stop',centerSession.token,true).catch(()=>{});
+});
+function setDriveSession(){
+ const row=fleetVehicles.find(v=>v.id===driveId);
+ centerSession=row?{...row,vehicle_id:row.id}:null;
+}
+async function retrySavedConnection() {
+ if(centerSession?.connected){reconnectAttempts=0;nextReconnectAt=0;return;}
+ if(document.hidden||changingSelection||!centerSession?.can_connect||centerSession.connecting||reconnectRequestBusy||/密码|解密|指纹|身份/.test(centerSession.message))return;
+ const now=performance.now();
+ if(!nextReconnectAt){nextReconnectAt=now+3000;return;}
+ if(now<nextReconnectAt)return;
+ nextReconnectAt=now+Math.min(30000,3000*2**Math.min(++reconnectAttempts,4));
+ await connectSelected(centerSession);
+}
+async function pollSession(){
+ try{
+  const response=await fetch('/api/fleet',{cache:'no-store',signal:AbortSignal.timeout(1500)});
+  if(!response.ok)throw Error('车辆状态服务没有响应');
+  const result=await response.json();
+  fleetVehicles=result.vehicles;fleetRegistry=result.registry.vehicles;
+  fleetConnectKey=result.connect_key;centerSessionStamp=performance.now();
+  setDriveSession();
+  renderRoster();renderControl();renderNavigation();
+  retrySavedConnection();
+ }catch{if(performance.now()-centerSessionStamp>2000)renderControl();}
+ setTimeout(pollSession,500);
+}
+pollSession();
+setInterval(()=>carMessage({type:'center-focus',active:!changingSelection&&!document.hidden&&document.hasFocus()}),300);
+
+// Resizing affects only the layout; it cannot submit movement or reset.
+let controlWidthPercent=48, layoutDrag=false;
+try{const saved=Number(localStorage.getItem('mocap-control-width-percent'));if(Number.isFinite(saved)&&saved>=28&&saved<=70)controlWidthPercent=saved;}catch(e){}
+function layoutBounds(width){
+ const usable=Math.max(1,width-34);
+ const min=Math.max(28,380/usable*100),max=Math.min(70,(usable-360)/usable*100);
+ return min<=max?{min,max,usable}:{min:48,max:48,usable};
+}
+function applyControlWidth(percent,save=true){
+ const workspace=$('workspace'),width=workspace.getBoundingClientRect().width;
+ const bounds=layoutBounds(width);
+ controlWidthPercent=Math.max(bounds.min,Math.min(bounds.max,percent));
+ workspace.style.setProperty('--control-width',Math.round(bounds.usable*controlWidthPercent/100)+'px');
+ const divider=$('workspaceDivider');
+ divider.setAttribute('aria-valuemin',String(Math.round(bounds.min)));
+ divider.setAttribute('aria-valuemax',String(Math.round(bounds.max)));
+ divider.setAttribute('aria-valuenow',String(Math.round(controlWidthPercent)));
+ divider.setAttribute('aria-valuetext',`驾驶台约占 ${Math.round(controlWidthPercent)}%`);
+ $('layoutRatio').textContent=`动捕 ${Math.round(100-controlWidthPercent)}% / 驾驶台 ${Math.round(controlWidthPercent)}%`;
+ if(save){try{localStorage.setItem('mocap-control-width-percent',String(controlWidthPercent));}catch(e){}}
+ draw(latest);
+}
+function stopForLayout(){if(liveSession())centerStop(false);}
+function beginLayoutDrag(event){
+ if(event.button!==0)return;
+ event.preventDefault();layoutDrag=true;
+ $('workspaceDivider').setPointerCapture(event.pointerId);
+ document.body.classList.add('resizing-workspace');
+ stopForLayout();
+}
+function moveLayoutDrag(event){
+ if(!layoutDrag)return;
+ const rect=$('workspace').getBoundingClientRect(),bounds=layoutBounds(rect.width);
+ applyControlWidth((rect.right-event.clientX)/bounds.usable*100);
+}
+function endLayoutDrag(event){
+ if(!layoutDrag)return;layoutDrag=false;
+ document.body.classList.remove('resizing-workspace');
+ const divider=$('workspaceDivider');
+ if(divider.hasPointerCapture(event.pointerId))divider.releasePointerCapture(event.pointerId);
+}
+const workspaceDivider=$('workspaceDivider');
+workspaceDivider.addEventListener('pointerdown',beginLayoutDrag);
+workspaceDivider.addEventListener('pointermove',moveLayoutDrag);
+workspaceDivider.addEventListener('pointerup',endLayoutDrag);
+workspaceDivider.addEventListener('pointercancel',endLayoutDrag);
+workspaceDivider.addEventListener('lostpointercapture',()=>{layoutDrag=false;document.body.classList.remove('resizing-workspace');});
+workspaceDivider.addEventListener('dblclick',()=>{stopForLayout();applyControlWidth(48);});
+workspaceDivider.addEventListener('keydown',event=>{
+ const bounds=layoutBounds($('workspace').getBoundingClientRect().width);
+ const next={ArrowLeft:controlWidthPercent+3,ArrowRight:controlWidthPercent-3,Home:bounds.min,End:bounds.max,Enter:48}[event.key];
+ if(next===undefined)return;event.preventDefault();stopForLayout();applyControlWidth(next);
+});
+for(const [id,width] of [['layoutMocap',32],['layoutBalanced',48],['layoutDriving',64]]){
+ $(id).addEventListener('click',()=>{stopForLayout();applyControlWidth(width);});
+}
+window.addEventListener('resize',()=>applyControlWidth(controlWidthPercent,false));
+applyControlWidth(controlWidthPercent,false);
+renderNavigation();
+
+</script>
+</body></html>

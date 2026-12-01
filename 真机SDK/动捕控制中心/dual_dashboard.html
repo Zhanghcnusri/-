@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R550 双车控制中心</title>
+<style>
+:root{color-scheme:dark;--bg:#101925;--line:#394b61;--text:#f1f5fa;--muted:#bfcbda;--green:#82e1bd;--amber:#ffd497}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1690px;margin:auto;padding:24px}
+header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:27px;line-height:1.3}h2{font-size:20px}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mocap{font-size:13px;color:var(--muted);margin-top:6px}.good{color:var(--green)}.warn{color:var(--amber)}
+a,button{font:inherit;border-radius:8px;border:1px solid #526881;background:#223449;color:var(--text);padding:9px 13px;cursor:pointer}a{text-decoration:none}button:disabled{cursor:default;opacity:.55}
+:is(a,button):focus-visible{outline:3px solid #fff;outline-offset:2px}.emergency{background:#a9233c;border-color:#ed7d90;color:white;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.car{min-width:0;background:#1b2939;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.car header{margin:0;padding:13px 15px;align-items:center}.identity{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;font-size:13px}.telemetry{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 15px 11px;color:var(--muted);font-size:13px}
+.placeholder{border-top:1px solid var(--line);padding:20px 15px;min-height:146px}.placeholder p{margin-bottom:8px;color:var(--muted);overflow-wrap:anywhere}.car iframe{display:block;border:0;background:#fff;width:100%;height:clamp(690px,calc(100dvh - 180px),960px)}
+.emergency-result{margin:0 0 12px;color:var(--amber);font-size:13px}.emergency-result:empty,[hidden]{display:none!important}
+@media(max-width:790px){main{padding:15px 11px}main>header{flex-direction:column}.grid{grid-template-columns:1fr}.car iframe{height:800px}}
+</style>
+<link rel="stylesheet" href="/view-switch.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>R550 双车控制中心</h1>
+      <p id="mocap" class="mocap" role="status">正在连接 XingYing 动捕…</p>
+    </div>
+    <nav class="view-switch" aria-label="控制中心视图"><a href="/mocap/">动捕＋单车</a><a href="/dual/" aria-current="page">双车同屏</a><a href="/referee/">1v1 裁判</a></nav>
+    <div class="header-actions">
+      <button id="estop" class="emergency" type="button" disabled>双车紧急停止</button>
+    </div>
+  </header>
+  <p class="emergency-result" id="emergency-result" role="status"></p>
+  <section id="vehicles" class="grid" aria-label="两台 R550 驾驶台"></section>
+</main>
+<template id="vehicle-template">
+  <article class="car">
+    <header>
+      <div><h2 data-role="name"></h2><p class="identity" data-role="identity"></p></div>
+      <span class="badge warn" data-role="state" role="status">检查连接中</span>
+    </header>
+    <div class="telemetry">
+      <span data-role="pose">等待动捕位姿</span>
+      <span data-role="position"></span><span data-role="heading"></span>
+    </div>
+    <div class="placeholder" data-role="placeholder">
+      <p data-role="message">检查车辆控制会话…</p>
+      <button data-role="connect" type="button" disabled>连接／重试</button>
+    </div>
+    <iframe data-role="panel" src="about:blank" referrerpolicy="no-referrer" hidden></iframe>
+  </article>
+</template>
+<script>
+'use strict';
+const grid = document.getElementById('vehicles');
+const template = document.getElementById('vehicle-template');
+const emergency = document.getElementById('estop');
+const emergencyResult = document.getElementById('emergency-result');
+const mocapLabel = document.getElementById('mocap');
+const cars = new Map();
+let connectKey = '';
+let pendingEmergency = false;
+let sessionReadAt = 0;
+let mocapReadAt = 0;
+
+function createCard(vehicle) {
+  const card = template.content.firstElementChild.cloneNode(true);
+  const elements = Object.fromEntries([...card.querySelectorAll('[data-role]')].map(node => [node.dataset.role, node]));
+  elements.name.textContent = 'R550 · ' + vehicle.rigid_body_name;
+  elements.identity.textContent = vehicle.robot_ip + '  /  刚体 ID ' + vehicle.rigid_body_id;
+  elements.panel.title = vehicle.rigid_body_name + ' 六向驾驶台';
+  card.dataset.vehicle = vehicle.id;
+  const car = {vehicle, elements, token: '', lastFeedback: 0, feedback: null, connectBusy: false, retryAt: 0, retryCount: 0};
+  elements.connect.addEventListener('click', () => reconnect(car));
+  grid.append(card);
+  cars.set(vehicle.id, car);
+  return car;
+}
+
+function badge(car, text, good = false) {
+  car.elements.state.textContent = text;
+  car.elements.state.className = 'badge ' + (good ? 'good' : 'warn');
+}
+
+function currentToken(car) {
+  return performance.now()-sessionReadAt < 2000 ? car.token : '';
+}
+
+function refreshControls() {
+  emergency.disabled = pendingEmergency || ![...cars.values()].some(currentToken);
+  for (const car of cars.values()) {
+    if (!currentToken(car)) {
+      badge(car, car.vehicle.connecting ? '正在连接' : '控制未连接');
+      continue;
+    }
+    const recent = performance.now()-car.lastFeedback < 1600;
+    const reply = car.feedback;
+    if (!recent || !reply) badge(car, '等待驾驶台反馈');
+    else if (reply.estop) badge(car, '紧停已锁定');
+    else if (reply.moving) badge(car, '正在行驶', true);
+    else if (reply.feedback_ok) badge(car, reply.phase === 'IDLE' ? '已连接 · 静止' : '控制已连接', true);
+    else badge(car, '反馈待确认');
+  }
+}
+
+function setSession(car, vehicle) {
+  car.vehicle = vehicle;
+  const token = vehicle.connected ? vehicle.token : '';
+  if (car.token !== token) {
+    car.token = token;
+    car.feedback = null;
+    car.lastFeedback = 0;
+    car.elements.panel.hidden = !token;
+    car.elements.placeholder.hidden = Boolean(token);
+    car.elements.panel.src = token ? vehicle.panel_origin + '/embedded#token=' + encodeURIComponent(token) : 'about:blank';
+  }
+  car.elements.connect.disabled = !vehicle.can_connect || vehicle.connecting || car.connectBusy;
+  car.elements.message.textContent = vehicle.message;
+  if (token) {
+    car.retryAt = 0;
+    car.retryCount = 0;
+  } else if (vehicle.can_connect && !vehicle.connecting && !document.hidden
+      && !/密码|指纹|身份/.test(vehicle.message)) {
+    const now = performance.now();
+    if (!car.retryAt) car.retryAt = now + 3000;
+    if (now >= car.retryAt && !car.connectBusy) reconnect(car);
+  }
+}
+
+async function post(vehicle, operation, token, keepalive = false) {
+  const response = await fetch('/api/fleet/' + encodeURIComponent(vehicle.id) + '/' + operation, {
+    method: 'POST', headers: {'Authorization': 'Bearer ' + token}, keepalive,
+    signal: AbortSignal.timeout(4000),
+  });
+  const result = await response.json();
+  if (!response.ok || result.ok === false) throw Error(result.error || '未收到车辆确认');
+}
+
+async function reconnect(car) {
+  if (!connectKey || car.connectBusy || car.vehicle.connecting || !car.vehicle.can_connect) return;
+  car.connectBusy = true;
+  car.retryAt = performance.now() + Math.min(30000, 4000*2**car.retryCount++);
+  car.elements.connect.disabled = true;
+  try {
+    await post(car.vehicle, 'connect', connectKey);
+    car.elements.message.textContent = '已请求连接车辆';
+  } catch (error) {
+    car.elements.message.textContent = error.message;
+  } finally {
+    car.connectBusy = false;
+  }
+}
+
+async function pollSessions() {
+  try {
+    const response = await fetch('/api/fleet', {cache:'no-store', signal:AbortSignal.timeout(1500)});
+    if (!response.ok) throw Error('本机连接服务暂不可用');
+    const snapshot = await response.json();
+    sessionReadAt = performance.now();
+    connectKey = snapshot.connect_key;
+    if (!cars.size) grid.textContent = '';
+    for (const vehicle of snapshot.vehicles) setSession(cars.get(vehicle.id) ?? createCard(vehicle), vehicle);
+  } catch {
+    if (!cars.size) grid.textContent = '正在等待本机连接服务…';
+  }
+  refreshControls();
+  setTimeout(pollSessions, 500);
+}
+
+function renderPose(car, pose) {
+  const good = Boolean(pose?.fresh_pose_valid && Array.isArray(pose.position_m));
+  car.elements.pose.textContent = good ? '动捕位姿有效' : '暂无有效动捕位姿';
+  car.elements.pose.className = good ? 'good' : 'warn';
+  car.elements.position.textContent = good ?
+    pose.position_m.map((value, index) => 'XYZ'[index] + ' ' + value.toFixed(3)).join('  /  ') + ' m' : '';
+  const offset=car.vehicle.heading_offset_rad;
+  const quat=pose?.quaternion_xyzw;
+  car.elements.heading.textContent='车头航向待标定';
+  if(!Number.isFinite(offset))return;
+  car.elements.heading.textContent='星影车头航向 —';
+  if(good&&quat?.length===4){
+    const [x,y,z,w]=quat;
+    const angle=(Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))+offset)*180/Math.PI;
+    car.elements.heading.textContent='星影车头航向 '+(((angle+540)%360)-180).toFixed(1)+'°';
+  }
+}
+
+async function pollMocap() {
+  try {
+    const response = await fetch('/api/mocap/status', {cache:'no-store', signal:AbortSignal.timeout(1500)});
+    if (!response.ok) throw Error('动捕查询失败');
+    const data = await response.json();
+    mocapReadAt = performance.now();
+    mocapLabel.textContent = data.fresh ? 'XingYing 动捕 · ' + data.receive_hz.toFixed(1) + ' Hz' : 'XingYing 动捕 · 数据过期';
+    mocapLabel.className = 'mocap ' + (data.fresh ? 'good' : 'warn');
+    for (const car of cars.values()) renderPose(car, data.fresh && data.rigid_bodies.find(body =>
+      body.id === car.vehicle.rigid_body_id && body.name === car.vehicle.rigid_body_name));
+  } catch {
+    if (performance.now()-mocapReadAt > 2000) {
+      mocapLabel.textContent = 'XingYing 动捕 · 等待数据';
+      mocapLabel.className = 'mocap warn';
+      for (const car of cars.values()) renderPose(car, null);
+    }
+  }
+  setTimeout(pollMocap, 450);
+}
+
+function sendFocus() {
+  const active = !document.hidden && document.hasFocus();
+  for (const {vehicle, elements, token} of cars.values()) {
+    if (token) elements.panel.contentWindow?.postMessage({type:'center-focus', active}, vehicle.panel_origin);
+  }
+}
+
+window.addEventListener('message', event => {
+  if (event.data?.type !== 'car-state') return;
+  for (const car of cars.values()) {
+    if (currentToken(car) && event.origin === car.vehicle.panel_origin && event.source === car.elements.panel.contentWindow) {
+      car.feedback = event.data;
+      car.lastFeedback = performance.now();
+      refreshControls();
+      break;
+    }
+  }
+});
+
+async function stopBoth() {
+  if (pendingEmergency || emergency.disabled) return;
+  pendingEmergency = true;
+  refreshControls();
+  const outcomes = await Promise.all([...cars.values()].map(async car => {
+    const name = car.vehicle.rigid_body_name;
+    const token = currentToken(car);
+    if (!token) return name + ' 未连，未确认';
+    try {
+      await post(car.vehicle, 'estop', token);
+      return name + ' 已收到紧停请求';
+    } catch {
+      return name + ' 未确认紧停';
+    }
+  }));
+  emergencyResult.textContent = outcomes.join(' · ');
+  pendingEmergency = false;
+  refreshControls();
+}
+
+emergency.addEventListener('click', stopBoth);
+document.addEventListener('keydown', event => {
+  if (event.code === 'Space' || event.code === 'Escape') {
+    if (emergency.disabled) return;
+    event.preventDefault();
+    if (!event.repeat) stopBoth();
+  }
+});
+window.addEventListener('pagehide', () => {
+  for (const {vehicle, token} of cars.values()) {
+    if (token) post(vehicle, 'stop', token, true).catch(() => {});
+  }
+});
+document.addEventListener('visibilitychange', sendFocus);
+window.addEventListener('focus', sendFocus);
+window.addEventListener('blur', sendFocus);
+setInterval(sendFocus, 300);
+setInterval(refreshControls, 250);
+pollSessions();
+pollMocap();
+</script>
+</body>
+</html>

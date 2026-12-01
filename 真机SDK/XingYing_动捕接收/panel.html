@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星影 · 动捕位置接收台</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--card:#141e2d;--line:#27354a;--muted:#99acc4;--text:#edf4ff;--green:#63e7bc;--amber:#ffc979;--blue:#8bbaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#153048 0,transparent 46%),var(--bg);color:var(--text);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}main{max-width:1280px;margin:auto;padding:32px 28px 60px}header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:28px}.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px}h1{font-size:30px;letter-spacing:1px;margin:5px 0}h2{font-size:18px;margin:0}p{margin:6px 0;color:var(--muted)}.pill{border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:13px;white-space:nowrap}.good{color:var(--green)}.warn{color:var(--amber)}.muted{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.metric,.card{background:linear-gradient(130deg,#182538d9,#121c2bd9);border:1px solid var(--line);border-radius:18px}.metric{padding:18px 22px}.label{font-size:13px;color:var(--muted)}.value{font:600 30px/1.5 Consolas,monospace;font-variant-numeric:tabular-nums}.unit{font-size:13px;color:var(--muted);font-family:inherit;margin-left:5px}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.card{padding:24px;min-width:0}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.status{font-size:13px}.body-id{color:var(--muted);font-size:13px;margin-top:4px}.notice{border-left:3px solid var(--green);background:#63e7bc09;padding:11px 15px;margin:18px 0;color:var(--muted);font-size:13px}.notice.warn{border-color:var(--amber);color:var(--amber)}.coords{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.axis{border:1px solid var(--line);background:#0b1524;border-radius:12px;padding:15px}.axis span{font-size:12px;font-weight:600;color:var(--blue)}.axis strong{display:block;font:600 clamp(23px,3vw,36px)/1.7 Consolas,monospace}.quats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quat{background:#0c1625;border-radius:8px;padding:10px 8px;font:14px Consolas,monospace;text-align:center}.quat small{display:block;font:12px "Segoe UI",sans-serif;color:var(--muted);margin-bottom:5px}select,button,.button{background:#223650;border:1px solid #395371;border-radius:9px;padding:9px 13px;color:var(--text);font:inherit;text-decoration:none;cursor:pointer}select{max-width:100%}.projection{position:relative;width:100%;height:258px;border:1px solid var(--line);border-radius:12px;margin-top:15px;background:#0b1524;overflow:hidden}canvas{display:block;width:100%;height:100%}.caption{font-size:12px;color:var(--muted);margin-top:10px}.table-card{margin-top:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;margin-top:16px;font-size:13px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted)}td.num{font-family:Consolas,monospace}tr.selected{background:#8bbaff0b}details{margin-top:18px;color:var(--muted);font-size:13px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1625;padding:12px;border-radius:8px;font-size:12px}footer{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;color:var(--muted)}#logPath{overflow-wrap:anywhere}.unavailable{opacity:.55}@media(max-width:800px){main{padding:20px 14px}.metrics{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}header{align-items:flex-start}h1{font-size:24px}.card{padding:19px}footer{flex-direction:column;align-items:flex-start}.coords{gap:7px}.axis{padding:10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">XINGYING · LIVE POSITION</div><h1>动捕位置接收台</h1><p>接收星影世界坐标</p></div><div class="pill" id="connection" role="status" aria-live="polite">正在连接本机接收器…</div></header>
+<section class="metrics">
+<div class="metric"><div class="label">实际接收帧率</div><div class="value"><span id="hz">—</span><span class="unit">Hz</span></div></div>
+<div class="metric"><div class="label">最新帧距今</div><div class="value"><span id="age">—</span><span class="unit">ms</span></div></div>
+<div class="metric"><div class="label">有效位姿 / 刚体条目</div><div class="value" id="count">— / —</div></div>
+<div class="metric"><div class="label">最新帧编号</div><div class="value" id="frame" style="font-size:25px">—</div></div>
+</section>
+<section class="layout">
+<article class="card"><div class="row"><h2 id="bodyTitle">刚体</h2><span class="status warn" id="poseStatus">等待数据</span></div>
+<div class="body-id">查看刚体： <select id="bodySelect" aria-label="选择刚体"><option value="">等待数据</option></select></div>
+<div class="notice" id="notice">等待星影实时数据。此页面只显示位姿。</div>
+<div class="label">位置 · 星影世界坐标 / 米</div>
+<div class="coords" id="coords"><div class="axis"><span>X / m</span><strong id="x">—</strong></div><div class="axis"><span>Y / m</span><strong id="y">—</strong></div><div class="axis"><span>Z / m</span><strong id="z">—</strong></div></div>
+<div class="label">姿态四元数 · XYZW</div><div class="quats"><div class="quat"><small>qx</small><span id="qx">—</span></div><div class="quat"><small>qy</small><span id="qy">—</span></div><div class="quat"><small>qz</small><span id="qz">—</span></div><div class="quat"><small>qw</small><span id="qw">—</span></div></div>
+<p class="caption" id="qnorm">四元数模长：—</p><p class="caption">原始位置按官方 SDK 示例由毫米换算为米。车体中心、车头方向及场地坐标尚未标定。</p>
+</article>
+<article class="card"><div class="row"><h2>XY 坐标投影</h2><span class="label">米 / 自动缩放</span></div><div class="projection"><canvas id="map" aria-label="有效刚体在星影 XY 坐标中的投影"></canvas></div><p class="caption">仅投影当前有效点；不是已标定场地图。高亮点为所选刚体，未绘制车头方向。</p><div class="row" style="margin-top:16px"><div class="label">数据来源 <strong id="server" style="color:var(--text)">—</strong></div><span class="label" id="total">累计 0 帧</span></div></article>
+</section>
+<section class="card table-card"><div class="row"><h2>全部刚体</h2><span class="label">9999999 占位值将标为无效</span></div><div class="scroll"><table><thead><tr><th>ID</th><th>名称</th><th>位姿状态</th><th>X / m</th><th>Y / m</th><th>Z / m</th><th>原始 params</th></tr></thead><tbody id="bodies"><tr><td colspan="7" class="muted">等待数据…</td></tr></tbody></table></div>
+<details><summary>接收与记录详情</summary><p id="record">等待接收器…</p><div id="logPath"></div><p id="timestamp"></p><p>位姿可用检查：有限数值、无 9999999 占位值、四元数模长接近 1。原始 params 暂不解释为厂家跟踪标志；这不是完整的定位质量验收。两台电脑时钟尚未同步，源时间戳不能直接当作网络延迟。</p><pre id="events"></pre></details>
+</section>
+<footer><span>只接收和记录动捕数据 · 保持接收终端打开 · 数据过期后隐藏实时坐标</span><a class="button" href="/api/download.csv">下载本次 CSV</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let latest=null, selected=null, optionSignature='', lastSuccess=0, inFlight=false;
+const fmt=(v,d=3)=>Number.isFinite(v)?v.toFixed(d):'—';
+function setText(id,text){$(id).textContent=text;}
+function render(s){
+ const labels={connecting:'正在连接星影…',waiting:'已连接，等待数据',receiving:'正在接收',stale:'数据已过期',connection_failed:'连接失败，正在重试'};
+ const good=s.fresh;
+ setText('connection',labels[s.connection]||'等待数据');$('connection').className='pill '+(good?'good':'warn');
+ setText('hz',fmt(s.receive_hz,1));setText('age',s.frame_age_seconds==null?'—':fmt(s.frame_age_seconds*1000,0));
+ setText('count',`${s.valid_body_count} / ${s.rigid_bodies.length}`);setText('frame',s.frame_number??'—');setText('server',s.server_ip);setText('total',`累计 ${s.total_frames.toLocaleString()} 帧`);
+ const all=new Map(s.rigid_bodies.map(b=>[b.id,b]));
+ const defaultBody=s.selected_body_id;
+ if(Number.isInteger(defaultBody)&&!all.has(defaultBody))all.set(defaultBody,{id:defaultBody,name:s.selected_body_name});
+ if(selected===null)selected=defaultBody??s.rigid_bodies[0]?.id??null;
+ const options=[...all.values()].sort((a,b)=>a.id-b.id);
+ const sig=JSON.stringify(options.map(b=>[b.id,b.name]));
+ if(sig!==optionSignature){$('bodySelect').replaceChildren(...options.map(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=`ID ${b.id} · ${b.name||'未命名'}`;return o;}));$('bodySelect').value=selected;optionSignature=sig;}
+ const body=s.rigid_bodies.find(b=>b.id===selected);
+ const valid=Boolean(s.fresh&&body&&body.pose_valid);
+ setText('bodyTitle',`${selected===defaultBody?'小车':'刚体'} · ${body?.name||all.get(selected)?.name||(selected===null?'—':`ID ${selected}`)}`);
+ setText('poseStatus',valid?'位姿可用':(!s.fresh?'等待／数据过期':body?'位姿无效':'当前帧中无此刚体'));
+ $('poseStatus').className='status '+(valid?'good':'warn');
+ setText('notice',valid?'正在显示实时位置与四元数。':(!s.fresh?'当前没有新鲜数据，实时数值已隐藏。请检查星影是否运行、SDK 是否开启。':body?.invalid_reason||'当前帧未包含所选刚体，请检查星影资产与识别情况。'));
+ $('notice').className='notice'+(valid?'':' warn');
+ ['x','y','z'].forEach((id,i)=>setText(id,valid?fmt(body.position_m[i]):'—'));
+ ['qx','qy','qz','qw'].forEach((id,i)=>setText(id,valid?fmt(body.quaternion_xyzw[i],5):'—'));
+ setText('qnorm','四元数模长：'+(valid?fmt(body.quaternion_norm,6):'—'));
+ $('coords').classList.toggle('unavailable',!valid);
+ const rows=s.rigid_bodies.map(b=>{
+  const tr=document.createElement('tr');if(b.id===selected)tr.className='selected';
+  const usable=s.fresh&&b.pose_valid;
+  const cols=[b.id,b.name||(b.id===defaultBody?s.selected_body_name:'—'),!s.fresh?'数据过期':b.pose_valid?'位姿可用':b.invalid_reason,...[0,1,2].map(i=>usable?fmt(b.position_m[i]):'—'),b.params_raw];
+  cols.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2)td.className=usable?'good':'warn';if(i>=3)td.className='num';tr.appendChild(td);});return tr;
+ });
+ if(!rows.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=7;td.textContent='等待刚体数据…';tr.appendChild(td);rows.push(tr);}
+ $('bodies').replaceChildren(...rows);
+ setText('record',`显示每秒更新约 5 次；实际接收 ${fmt(s.receive_hz,1)} Hz。以最高 ${s.record_hz} Hz 保存快照，已保存 ${s.record_samples} 份。${s.record_error?'记录失败：'+s.record_error:''}`);
+ setText('logPath','记录目录：'+s.record_directory);setText('timestamp','源时间戳（Unix 毫秒）：'+(s.source_timestamp_ms??'—'));
+ setText('events',s.events.join('\n'));draw(s);
+}
+function draw(s){
+ const c=$('map'),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);}
+ const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);
+ const pts=s.fresh?s.rigid_bodies.filter(b=>b.pose_valid):[];
+ const extent=Math.max(1,...pts.flatMap(b=>[Math.abs(b.position_m[0]),Math.abs(b.position_m[1])]))*1.2;
+ const pad=36,scale=Math.max(1,Math.min(r.width-2*pad,r.height-2*pad))/(extent*2),cx=r.width/2,cy=r.height/2;
+ ctx.strokeStyle='#21314a';ctx.lineWidth=1;ctx.font='11px Segoe UI';ctx.fillStyle='#8298b3';
+ const step=extent>10?Math.ceil(extent/4):extent>3?1:.5;
+ for(let v=-Math.floor(extent/step)*step;v<=extent;v+=step){
+  const px=cx+v*scale,py=cy-v*scale;ctx.beginPath();ctx.moveTo(px,pad);ctx.lineTo(px,r.height-pad);ctx.stroke();ctx.beginPath();ctx.moveTo(pad,py);ctx.lineTo(r.width-pad,py);ctx.stroke();
+ }
+ ctx.strokeStyle='#617a9c';ctx.beginPath();ctx.moveTo(pad,cy);ctx.lineTo(r.width-pad,cy);ctx.moveTo(cx,pad);ctx.lineTo(cx,r.height-pad);ctx.stroke();ctx.fillText('+X',r.width-pad+3,cy-5);ctx.fillText('+Y',cx+5,pad-8);ctx.fillText(`范围 ±${extent.toFixed(1)} m`,10,r.height-10);
+ if(!pts.length){ctx.fillStyle='#99acc4';ctx.fillText('等待有效位姿',cx-35,cy-15);}
+ for(const b of pts){const x=cx+b.position_m[0]*scale,y=cy-b.position_m[1]*scale;ctx.fillStyle=b.id===selected?'#63e7bc':'#8bbaff';ctx.beginPath();ctx.arc(x,y,b.id===selected?7:5,0,Math.PI*2);ctx.fill();ctx.fillText(b.name||`ID ${b.id}`,x+11,y-8);}
+}
+function offline(){
+ setText('connection','本机接收器未响应');$('connection').className='pill warn';
+ if(latest)render({...latest,connection:'stale',fresh:false,receive_hz:0,valid_body_count:0,frame_age_seconds:latest.frame_age_seconds==null?null:latest.frame_age_seconds+(performance.now()-lastSuccess)/1000});
+ setText('connection','本机接收器未响应');
+}
+async function poll(){
+ if(inFlight)return;inFlight=true;
+ try{const res=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(1500)});if(!res.ok)throw Error(res.status);latest=await res.json();lastSuccess=performance.now();render(latest);}
+ catch(e){offline();}finally{inFlight=false;}
+}
+$('bodySelect').addEventListener('change',()=>{selected=Number($('bodySelect').value);if(latest)render(latest);});
+window.addEventListener('resize',()=>{if(latest)draw(latest);});
+setInterval(()=>{if(latest&&performance.now()-lastSuccess>600)offline();},200);
+setInterval(poll,200);poll();
+</script>
+</body></html>

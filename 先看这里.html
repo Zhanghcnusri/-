@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R550 多机器人项目交接</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #edf2f2; color: #172a30; font: 16px/1.65 "Segoe UI", "Microsoft YaHei", sans-serif; }
+  main { width: min(940px, calc(100% - 32px)); margin: 40px auto; }
+  header { padding: clamp(22px, 5vw, 42px); background: #16363d; color: #f5fbfb; border-radius: 14px; }
+  h1 { margin: 0; font-size: clamp(24px, 4vw, 37px); line-height: 1.25; }
+  p { margin: 8px 0 0; }
+  header p { color: #ccdedf; }
+  section { margin-top: 16px; padding: 18px 22px; background: white; border: 1px solid #d5e0e0; border-radius: 12px; }
+  h2 { margin: 0; font-size: 19px; }
+  ul { margin: 8px 0 0; padding-left: 21px; }
+  li + li { margin-top: 6px; }
+  a { color: #10575f; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid #196a76; outline-offset: 3px; }
+  .guide { display: inline-block; margin-top: 15px; color: #17383e; background: #d3eee2; padding: 6px 12px; border-radius: 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>R550 多机器人项目交接</h1>
+    <p>2026 年 12 月 1 日 · 真机、仿真、回放和验收资料</p>
+    <a class="guide" href="README.md">打开完整接手说明</a>
+  </header>
+  <section>
+    <h2>真机与 1v1</h2>
+    <ul>
+      <li><a href="真机SDK/动捕控制中心/">动捕控制中心源码和启动脚本</a></li>
+      <li><a href="3v3_gazebo_demo/1v1_gazebo/1v1_场地标定.md">1v1 场地标定</a> · <a href="交接文档/原项目工作笔记/定点移动/定点移动总览.html">定点移动总览</a></li>
+      <li><a href="实车验收记录/R550_真机测试计划表.xlsx">真机测试计划表</a> · <a href="实车验收记录/2026-12-01/jes-1v1-2026-12-01T04-27-01.595Z.json">12 月 1 日 1v1 实车记录</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Gazebo 3v3</h2>
+    <ul>
+      <li><a href="3v3_gazebo_demo/3V3_JES_vs_MARL_中文离线演示.html">中文离线演示与七视角回放</a></li>
+      <li><a href="3v3_gazebo_demo/3v3_tactical_upgrade/README_zh.md">源码说明和复现入口</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>MATLAB 5v5 原型</h2>
+    <ul>
+      <li><a href="3v3_gazebo_demo/5v5_advanced_zh.html">中文展示与二维回放</a></li>
+      <li><a href="历史工程/5v5_gazebo_game/README_zh.md">MATLAB、Gazebo 场景和桥接源码说明</a></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
