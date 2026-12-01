@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-11-27 15:31:48",
+  "completed": false,
+  "estop_requested": true,
+  "pre": {
+    "phase": "IDLE",
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "guard": "DISARMED",
+    "output": [
+      0.0,
+      0.0
+    ],
+    "latched": false,
+    "lease_fresh": false,
+    "action_id": 0,
+    "moving": false
+  },
+  "after_estop": {
+    "phase": "IDLE",
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "guard": "DISARMED",
+    "output": [
+      0.0,
+      0.0
+    ],
+    "latched": true,
+    "lease_fresh": false,
+    "action_id": 0,
+    "moving": false
+  },
+  "error": "The request was canceled due to the configured HttpClient.Timeout of 4 seconds elapsing."
+}

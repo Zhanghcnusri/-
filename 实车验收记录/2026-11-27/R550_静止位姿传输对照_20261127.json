@@ -1,0 +1,19 @@
+{
+  "summary": {
+    "sent": 0,
+    "received": 0,
+    "errors": [
+      "connect:TimeoutError"
+    ],
+    "remote_gap_max_ms": null,
+    "remote_gaps_over_430ms": 0,
+    "rtt_max_ms": null,
+    "rtt_median_ms": null,
+    "mocap_samples": 0,
+    "mocap_valid": 0,
+    "max_mocap_age_ms": null,
+    "max_mocap_query_gap_ms": 0
+  },
+  "ssh_frames": [],
+  "mocap": []
+}

@@ -1,0 +1,1390 @@
+{
+  "recorded_at": "2026-11-27T15:44:39.925976+08:00",
+  "summary": {
+    "samples": 44,
+    "car_success": 41,
+    "car_rtt_median_ms": 125.0,
+    "car_rtt_max_ms": 1109.0,
+    "healthy": 41,
+    "fresh_lease_samples": 0,
+    "reported_heartbeat_stops": 0,
+    "mocap_valid": 44,
+    "mocap_max_age_ms": 63.0,
+    "latest": {
+      "phase": "IDLE",
+      "moving": false,
+      "lease_fresh": false,
+      "heartbeat_age_ms": 377086,
+      "action_id": 3,
+      "odom_fresh": true,
+      "guard_fresh": true,
+      "health": null,
+      "reason": "里程计已低速静止，请同时目视确认停稳",
+      "estop_latched": false,
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "samples": [
+    {
+      "t": 0.0,
+      "rtt_ms": 281.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 333099,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 89.5,
+        "frame": 2176467,
+        "age_ms": 47.0,
+        "position": [
+          -1.2736846923828125,
+          -0.6647463989257812,
+          0.1910330047607422
+        ]
+      }
+    },
+    {
+      "t": 1.0,
+      "rtt_ms": 78.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 333821,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2176538,
+        "age_ms": 63.0,
+        "position": [
+          -1.2735821533203124,
+          -0.664717529296875,
+          0.19107455444335938
+        ]
+      }
+    },
+    {
+      "t": 2.0,
+      "rtt_ms": 47.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 334833,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2176627,
+        "age_ms": 47.0,
+        "position": [
+          -1.273650390625,
+          -0.66473779296875,
+          0.19099250793457032
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "rtt_ms": 47.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 335855,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2176718,
+        "age_ms": 32.0,
+        "position": [
+          -1.273593017578125,
+          -0.6646764526367187,
+          0.1910596923828125
+        ]
+      }
+    },
+    {
+      "t": 4.0,
+      "rtt_ms": 47.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 336831,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2176809,
+        "age_ms": 16.0,
+        "position": [
+          -1.273595947265625,
+          -0.6646835327148437,
+          0.19105877685546874
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "rtt_ms": 110.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 337823,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2176905,
+        "age_ms": 15.0,
+        "position": [
+          -1.27403125,
+          -0.665019287109375,
+          0.1912373504638672
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "rtt_ms": 141.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 338842,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2176996,
+        "age_ms": 16.0,
+        "position": [
+          -1.2735621337890626,
+          -0.6644158935546876,
+          0.19130294799804687
+        ]
+      }
+    },
+    {
+      "t": 7.0,
+      "rtt_ms": 63.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 339848,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2177082,
+        "age_ms": 16.0,
+        "position": [
+          -1.273564697265625,
+          -0.6643878173828125,
+          0.19128265380859374
+        ]
+      }
+    },
+    {
+      "t": 8.0,
+      "rtt_ms": 31.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 340843,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 91.5,
+        "frame": 2177169,
+        "age_ms": 0,
+        "position": [
+          -1.2735296630859374,
+          -0.6644344482421874,
+          0.19133375549316406
+        ]
+      }
+    },
+    {
+      "t": 9.0,
+      "rtt_ms": 141.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 341867,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2177265,
+        "age_ms": 46.0,
+        "position": [
+          -1.27356689453125,
+          -0.6646484375,
+          0.19111138916015624
+        ]
+      }
+    },
+    {
+      "t": 10.0,
+      "rtt_ms": 47.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 342870,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2177347,
+        "age_ms": 31.0,
+        "position": [
+          -1.2733831787109375,
+          -0.664625,
+          0.19122213745117186
+        ]
+      }
+    },
+    {
+      "t": 11.0,
+      "rtt_ms": 78.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 343855,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 89.5,
+        "frame": 2177442,
+        "age_ms": 0,
+        "position": [
+          -1.2734967041015626,
+          -0.6646201782226563,
+          0.19110392761230469
+        ]
+      }
+    },
+    {
+      "t": 12.0,
+      "rtt_ms": 94.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 344821,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2177534,
+        "age_ms": 0,
+        "position": [
+          -1.273669921875,
+          -0.6647438354492188,
+          0.1909883270263672
+        ]
+      }
+    },
+    {
+      "t": 13.0,
+      "rtt_ms": 141.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 345867,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2177625,
+        "age_ms": 46.0,
+        "position": [
+          -1.2735615234375,
+          -0.664606689453125,
+          0.19099642944335937
+        ]
+      }
+    },
+    {
+      "t": 14.016,
+      "rtt_ms": 15.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 346837,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 89.5,
+        "frame": 2177707,
+        "age_ms": 32.0,
+        "position": [
+          -1.2734822998046875,
+          -0.6643858642578125,
+          0.19137791442871094
+        ]
+      }
+    },
+    {
+      "t": 15.016,
+      "rtt_ms": 219.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 347846,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2177816,
+        "age_ms": 15.0,
+        "position": [
+          -1.2735548095703124,
+          -0.6645200805664062,
+          0.1913053436279297
+        ]
+      }
+    },
+    {
+      "t": 16.016,
+      "rtt_ms": 31.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 348871,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2177889,
+        "age_ms": 31.0,
+        "position": [
+          -1.273552490234375,
+          -0.6646517944335938,
+          0.19103811645507812
+        ]
+      }
+    },
+    {
+      "t": 17.016,
+      "rtt_ms": 265.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 349868,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2177998,
+        "age_ms": 31.0,
+        "position": [
+          -1.2736207275390625,
+          -0.664707763671875,
+          0.1910989227294922
+        ]
+      }
+    },
+    {
+      "t": 18.016,
+      "rtt_ms": 94.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 350851,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2178071,
+        "age_ms": 62.0,
+        "position": [
+          -1.2736248779296875,
+          -0.6647470703125,
+          0.1910419464111328
+        ]
+      }
+    },
+    {
+      "t": 19.016,
+      "rtt_ms": 78.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 351879,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2178162,
+        "age_ms": 16.0,
+        "position": [
+          -1.2737576904296875,
+          -0.6646822509765625,
+          0.19097511291503907
+        ]
+      }
+    },
+    {
+      "t": 20.016,
+      "rtt_ms": 250.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 352841,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2178267,
+        "age_ms": 16.0,
+        "position": [
+          -1.2735550537109375,
+          -0.6644262084960938,
+          0.19130589294433595
+        ]
+      }
+    },
+    {
+      "t": 21.016,
+      "rtt_ms": 94.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 353872,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2178345,
+        "age_ms": 15.0,
+        "position": [
+          -1.2736092529296874,
+          -0.6646788330078125,
+          0.19107054138183593
+        ]
+      }
+    },
+    {
+      "t": 22.016,
+      "rtt_ms": 203.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 354852,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 89.5,
+        "frame": 2178445,
+        "age_ms": 0,
+        "position": [
+          -1.2736488037109375,
+          -0.66500634765625,
+          0.1907437744140625
+        ]
+      }
+    },
+    {
+      "t": 23.016,
+      "rtt_ms": 281.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 355851,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2178541,
+        "age_ms": 16.0,
+        "position": [
+          -1.2736484375,
+          -0.6650388793945312,
+          0.1906640625
+        ]
+      }
+    },
+    {
+      "t": 24.016,
+      "rtt_ms": 94.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 356868,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2178614,
+        "age_ms": 15.0,
+        "position": [
+          -1.2735791015625,
+          -0.6643876953125,
+          0.1913283996582031
+        ]
+      }
+    },
+    {
+      "t": 25.016,
+      "rtt_ms": 265.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 357879,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2178719,
+        "age_ms": 47.0,
+        "position": [
+          -1.27359228515625,
+          -0.664354248046875,
+          0.19133203125
+        ]
+      }
+    },
+    {
+      "t": 26.016,
+      "rtt_ms": 1109.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 358872,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2178883,
+        "age_ms": 47.0,
+        "position": [
+          -1.273680419921875,
+          -0.6645123291015625,
+          0.19130172729492187
+        ]
+      }
+    },
+    {
+      "t": 27.25,
+      "rtt_ms": 78.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 360125,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2178900,
+        "age_ms": 63.0,
+        "position": [
+          -1.273742919921875,
+          -0.665060546875,
+          0.1906656951904297
+        ]
+      }
+    },
+    {
+      "t": 28.25,
+      "rtt_ms": 563.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 361088,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2179034,
+        "age_ms": 47.0,
+        "position": [
+          -1.273621826171875,
+          -0.6646700439453125,
+          0.1910330810546875
+        ]
+      }
+    },
+    {
+      "t": 29.25,
+      "rtt_ms": 203.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 362101,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 91.5,
+        "frame": 2179093,
+        "age_ms": 47.0,
+        "position": [
+          -1.273623779296875,
+          -0.6644113159179688,
+          0.19126077270507813
+        ]
+      }
+    },
+    {
+      "t": 30.25,
+      "rtt_ms": 63.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 363075,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2179170,
+        "age_ms": 32.0,
+        "position": [
+          -1.273561279296875,
+          -0.6643912963867188,
+          0.19130108642578125
+        ]
+      }
+    },
+    {
+      "t": 31.25,
+      "rtt_ms": 63.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 364093,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2179261,
+        "age_ms": 31.0,
+        "position": [
+          -1.2736551513671874,
+          -0.6647481079101563,
+          0.19098284912109376
+        ]
+      }
+    },
+    {
+      "t": 32.25,
+      "rtt_ms": 141.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 365073,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2179357,
+        "age_ms": 46.0,
+        "position": [
+          -1.2735731201171876,
+          -0.6646241455078125,
+          0.19105810546875
+        ]
+      }
+    },
+    {
+      "t": 33.25,
+      "car_error": "timed out",
+      "mocap": {
+        "valid": true,
+        "hz": 91.5,
+        "frame": 2179543,
+        "age_ms": 31.0,
+        "position": [
+          -1.273682373046875,
+          -0.6646646118164062,
+          0.19100392150878906
+        ]
+      }
+    },
+    {
+      "t": 34.563,
+      "car_error": "timed out",
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2179662,
+        "age_ms": 31.0,
+        "position": [
+          -1.2736834716796874,
+          -0.6646465454101562,
+          0.19104435729980468
+        ]
+      }
+    },
+    {
+      "t": 35.891,
+      "rtt_ms": 453.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 368964,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2179712,
+        "age_ms": 63.0,
+        "position": [
+          -1.27358203125,
+          -0.6644418334960938,
+          0.191375732421875
+        ]
+      }
+    },
+    {
+      "t": 36.891,
+      "rtt_ms": 125.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 369726,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.68010075564092,
+        "frame": 2179776,
+        "age_ms": 15.0,
+        "position": [
+          -1.2736053466796875,
+          -0.6647387084960937,
+          0.19104800415039064
+        ]
+      }
+    },
+    {
+      "t": 37.891,
+      "rtt_ms": 125.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 370731,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2179863,
+        "age_ms": 31.0,
+        "position": [
+          -1.2735625,
+          -0.6644555053710938,
+          0.19132888793945313
+        ]
+      }
+    },
+    {
+      "t": 38.891,
+      "rtt_ms": 359.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 371736,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2179976,
+        "age_ms": 15.0,
+        "position": [
+          -1.2736590576171876,
+          -0.665039794921875,
+          0.1906670837402344
+        ]
+      }
+    },
+    {
+      "t": 39.891,
+      "rtt_ms": 312.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 372752,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2180063,
+        "age_ms": 16.0,
+        "position": [
+          -1.27352001953125,
+          -0.664344482421875,
+          0.1914792938232422
+        ]
+      }
+    },
+    {
+      "t": 40.891,
+      "rtt_ms": 937.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 373725,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2180209,
+        "age_ms": 16.0,
+        "position": [
+          -1.2735447998046876,
+          -0.66474755859375,
+          0.19113868713378906
+        ]
+      }
+    },
+    {
+      "t": 41.938,
+      "car_error": "timed out",
+      "mocap": {
+        "valid": true,
+        "hz": 91.0,
+        "frame": 2180328,
+        "age_ms": 0,
+        "position": [
+          -1.273674560546875,
+          -0.6649920043945312,
+          0.19071791076660155
+        ]
+      }
+    },
+    {
+      "t": 43.25,
+      "rtt_ms": 500.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 376523,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2180383,
+        "age_ms": 0,
+        "position": [
+          -1.2735809326171874,
+          -0.6643932495117187,
+          0.1913400421142578
+        ]
+      }
+    },
+    {
+      "t": 44.25,
+      "rtt_ms": 63.0,
+      "car": {
+        "phase": "IDLE",
+        "moving": false,
+        "lease_fresh": false,
+        "heartbeat_age_ms": 377086,
+        "action_id": 3,
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "health": null,
+        "reason": "里程计已低速静止，请同时目视确认停稳",
+        "estop_latched": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2180428,
+        "age_ms": 47.0,
+        "position": [
+          -1.273626220703125,
+          -0.6647013549804688,
+          0.190989013671875
+        ]
+      }
+    }
+  ]
+}

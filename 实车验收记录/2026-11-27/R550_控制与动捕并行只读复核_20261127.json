@@ -1,0 +1,1122 @@
+{
+  "recorded_at": "2026-11-27T15:39:06.271509+08:00",
+  "summary": {
+    "total": 35,
+    "vehicle_success": 35,
+    "vehicle_errors": 0,
+    "lease_fresh_samples": 35,
+    "max_status_rtt_ms": 656.0,
+    "mocap_valid": 35,
+    "max_mocap_frame_age_ms": 63.0,
+    "latest_vehicle": {
+      "rtt_ms": 47.0,
+      "phase": "IDLE",
+      "moving": false,
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "odom_fresh": true,
+      "guard_fresh": true,
+      "lease_fresh": true,
+      "estop_latched": false,
+      "heartbeat_age_ms": 204
+    },
+    "mocap_xy_span_mm": [
+      21.06,
+      302.431
+    ],
+    "clock_difference_ms_range": [
+      5213,
+      5271
+    ]
+  },
+  "samples": [
+    {
+      "elapsed_s": 0.0,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2143267,
+        "age_ms": 16.0,
+        "position": [
+          -1.2526712646484375,
+          -0.3626448669433594,
+          0.19173475646972657
+        ],
+        "source_ms": 1795765106044,
+        "receiver_clock_difference_ms": 5214
+      },
+      "car": {
+        "rtt_ms": 78.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 203
+      }
+    },
+    {
+      "elapsed_s": 1.0,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2143353,
+        "age_ms": 47.0,
+        "position": [
+          -1.2527464599609375,
+          -0.36261285400390625,
+          0.19171464538574218
+        ],
+        "source_ms": 1795765106999,
+        "receiver_clock_difference_ms": 5254
+      },
+      "car": {
+        "rtt_ms": 47.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 193
+      }
+    },
+    {
+      "elapsed_s": 2.0,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2143444,
+        "age_ms": 47.0,
+        "position": [
+          -1.252748779296875,
+          -0.36262542724609376,
+          0.1916772003173828
+        ],
+        "source_ms": 1795765108010,
+        "receiver_clock_difference_ms": 5244
+      },
+      "car": {
+        "rtt_ms": 15.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 190
+      }
+    },
+    {
+      "elapsed_s": 3.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2143540,
+        "age_ms": 16.0,
+        "position": [
+          -1.252703857421875,
+          -0.362643798828125,
+          0.19170272827148438
+        ],
+        "source_ms": 1795765109077,
+        "receiver_clock_difference_ms": 5213
+      },
+      "car": {
+        "rtt_ms": 62.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 193
+      }
+    },
+    {
+      "elapsed_s": 4.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2143627,
+        "age_ms": 31.0,
+        "position": [
+          -1.252759521484375,
+          -0.36259255981445315,
+          0.19173062133789062
+        ],
+        "source_ms": 1795765110044,
+        "receiver_clock_difference_ms": 5235
+      },
+      "car": {
+        "rtt_ms": 94.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 212
+      }
+    },
+    {
+      "elapsed_s": 5.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2143718,
+        "age_ms": 15.0,
+        "position": [
+          -1.2527254638671874,
+          -0.36262969970703124,
+          0.19166751098632812
+        ],
+        "source_ms": 1795765111055,
+        "receiver_clock_difference_ms": 5217
+      },
+      "car": {
+        "rtt_ms": 47.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 198
+      }
+    },
+    {
+      "elapsed_s": 6.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2143809,
+        "age_ms": 16.0,
+        "position": [
+          -1.2527518310546875,
+          -0.36265280151367185,
+          0.19170150756835938
+        ],
+        "source_ms": 1795765112066,
+        "receiver_clock_difference_ms": 5225
+      },
+      "car": {
+        "rtt_ms": 47.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 205
+      }
+    },
+    {
+      "elapsed_s": 7.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2143896,
+        "age_ms": 31.0,
+        "position": [
+          -1.25272412109375,
+          -0.3626213073730469,
+          0.19171456909179688
+        ],
+        "source_ms": 1795765113032,
+        "receiver_clock_difference_ms": 5243
+      },
+      "car": {
+        "rtt_ms": 78.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 193
+      }
+    },
+    {
+      "elapsed_s": 8.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2143987,
+        "age_ms": 63.0,
+        "position": [
+          -1.2527493896484374,
+          -0.36264505004882813,
+          0.1916922607421875
+        ],
+        "source_ms": 1795765114043,
+        "receiver_clock_difference_ms": 5257
+      },
+      "car": {
+        "rtt_ms": 31.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 241
+      }
+    },
+    {
+      "elapsed_s": 9.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2144078,
+        "age_ms": 31.0,
+        "position": [
+          -1.2527645263671876,
+          -0.36258047485351563,
+          0.1917261962890625
+        ],
+        "source_ms": 1795765115054,
+        "receiver_clock_difference_ms": 5232
+      },
+      "car": {
+        "rtt_ms": 47.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 199
+      }
+    },
+    {
+      "elapsed_s": 10.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2144165,
+        "age_ms": 47.0,
+        "position": [
+          -1.2527523193359376,
+          -0.36260897827148436,
+          0.19167594909667968
+        ],
+        "source_ms": 1795765116021,
+        "receiver_clock_difference_ms": 5246
+      },
+      "car": {
+        "rtt_ms": 47.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 200
+      }
+    },
+    {
+      "elapsed_s": 11.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2144256,
+        "age_ms": 31.0,
+        "position": [
+          -1.252745361328125,
+          -0.36260888671875,
+          0.1917550506591797
+        ],
+        "source_ms": 1795765117032,
+        "receiver_clock_difference_ms": 5240
+      },
+      "car": {
+        "rtt_ms": 63.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 134
+      }
+    },
+    {
+      "elapsed_s": 12.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2144347,
+        "age_ms": 63.0,
+        "position": [
+          -1.252697265625,
+          -0.36261563110351563,
+          0.19175909423828125
+        ],
+        "source_ms": 1795765118043,
+        "receiver_clock_difference_ms": 5255
+      },
+      "car": {
+        "rtt_ms": 656.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 236
+      }
+    },
+    {
+      "elapsed_s": 13.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2144438,
+        "age_ms": 31.0,
+        "position": [
+          -1.252720458984375,
+          -0.36263348388671873,
+          0.19165333557128905
+        ],
+        "source_ms": 1795765119054,
+        "receiver_clock_difference_ms": 5232
+      },
+      "car": {
+        "rtt_ms": 94.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 189
+      }
+    },
+    {
+      "elapsed_s": 14.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2144525,
+        "age_ms": 47.0,
+        "position": [
+          -1.2527366943359375,
+          -0.362612548828125,
+          0.19174989318847657
+        ],
+        "source_ms": 1795765120020,
+        "receiver_clock_difference_ms": 5250
+      },
+      "car": {
+        "rtt_ms": 78.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 188
+      }
+    },
+    {
+      "elapsed_s": 15.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2144616,
+        "age_ms": 31.0,
+        "position": [
+          -1.252780029296875,
+          -0.3626349182128906,
+          0.19167678833007812
+        ],
+        "source_ms": 1795765121031,
+        "receiver_clock_difference_ms": 5245
+      },
+      "car": {
+        "rtt_ms": 78.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 200
+      }
+    },
+    {
+      "elapsed_s": 16.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2144708,
+        "age_ms": 15.0,
+        "position": [
+          -1.2527249755859375,
+          -0.36263092041015627,
+          0.19181031799316406
+        ],
+        "source_ms": 1795765122053,
+        "receiver_clock_difference_ms": 5225
+      },
+      "car": {
+        "rtt_ms": 110.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 199
+      }
+    },
+    {
+      "elapsed_s": 17.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2144799,
+        "age_ms": 0,
+        "position": [
+          -1.252755615234375,
+          -0.3626054992675781,
+          0.1916613006591797
+        ],
+        "source_ms": 1795765123065,
+        "receiver_clock_difference_ms": 5213
+      },
+      "car": {
+        "rtt_ms": 63.0,
+        "phase": "MOVING",
+        "moving": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 212
+      }
+    },
+    {
+      "elapsed_s": 18.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2144890,
+        "age_ms": 16.0,
+        "position": [
+          -1.2559317626953126,
+          -0.4105088806152344,
+          0.19166293334960938
+        ],
+        "source_ms": 1795765124076,
+        "receiver_clock_difference_ms": 5221
+      },
+      "car": {
+        "rtt_ms": 62.0,
+        "phase": "STOPPING",
+        "moving": false,
+        "velocity": [
+          -0.05299999937415123,
+          0.0,
+          -0.007000000216066837
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 215
+      }
+    },
+    {
+      "elapsed_s": 19.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2144977,
+        "age_ms": 31.0,
+        "position": [
+          -1.256529052734375,
+          -0.41509280395507814,
+          0.19202403259277342
+        ],
+        "source_ms": 1795765125042,
+        "receiver_clock_difference_ms": 5233
+      },
+      "car": {
+        "rtt_ms": 32.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 213
+      }
+    },
+    {
+      "elapsed_s": 20.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2145068,
+        "age_ms": 15.0,
+        "position": [
+          -1.25651416015625,
+          -0.41491455078125,
+          0.19227157592773436
+        ],
+        "source_ms": 1795765126053,
+        "receiver_clock_difference_ms": 5225
+      },
+      "car": {
+        "rtt_ms": 16.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 203
+      }
+    },
+    {
+      "elapsed_s": 21.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2145159,
+        "age_ms": 32.0,
+        "position": [
+          -1.2565084228515624,
+          -0.41514239501953126,
+          0.19205181884765626
+        ],
+        "source_ms": 1795765127064,
+        "receiver_clock_difference_ms": 5233
+      },
+      "car": {
+        "rtt_ms": 62.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 246
+      }
+    },
+    {
+      "elapsed_s": 22.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2145246,
+        "age_ms": 47.0,
+        "position": [
+          -1.2564248046875,
+          -0.4151158447265625,
+          0.1920631103515625
+        ],
+        "source_ms": 1795765128031,
+        "receiver_clock_difference_ms": 5263
+      },
+      "car": {
+        "rtt_ms": 78.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 232
+      }
+    },
+    {
+      "elapsed_s": 23.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2145337,
+        "age_ms": 31.0,
+        "position": [
+          -1.25647607421875,
+          -0.4151497802734375,
+          0.19197038269042968
+        ],
+        "source_ms": 1795765129042,
+        "receiver_clock_difference_ms": 5225
+      },
+      "car": {
+        "rtt_ms": 32.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 199
+      }
+    },
+    {
+      "elapsed_s": 24.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2145429,
+        "age_ms": 0,
+        "position": [
+          -1.2565333251953126,
+          -0.41500570678710935,
+          0.19231227111816407
+        ],
+        "source_ms": 1795765130064,
+        "receiver_clock_difference_ms": 5217
+      },
+      "car": {
+        "rtt_ms": 31.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 188
+      }
+    },
+    {
+      "elapsed_s": 25.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2145520,
+        "age_ms": 16.0,
+        "position": [
+          -1.25839306640625,
+          -0.44246014404296874,
+          0.19187905883789064
+        ],
+        "source_ms": 1795765131075,
+        "receiver_clock_difference_ms": 5222
+      },
+      "car": {
+        "rtt_ms": 62.0,
+        "phase": "MOVING",
+        "moving": true,
+        "velocity": [
+          -0.1420000046491623,
+          -0.0010000000474974513,
+          -0.004999999888241291
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 203
+      }
+    },
+    {
+      "elapsed_s": 26.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2145606,
+        "age_ms": 47.0,
+        "position": [
+          -1.2669639892578124,
+          -0.5884597778320313,
+          0.19130877685546874
+        ],
+        "source_ms": 1795765132030,
+        "receiver_clock_difference_ms": 5256
+      },
+      "car": {
+        "rtt_ms": 47.0,
+        "phase": "STOPPING",
+        "moving": false,
+        "velocity": [
+          -0.05900000035762787,
+          0.0,
+          -0.00800000037997961
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 201
+      }
+    },
+    {
+      "elapsed_s": 27.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2145698,
+        "age_ms": 31.0,
+        "position": [
+          -1.26731103515625,
+          -0.5956820068359375,
+          0.19163435363769532
+        ],
+        "source_ms": 1795765133052,
+        "receiver_clock_difference_ms": 5229
+      },
+      "car": {
+        "rtt_ms": 62.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 207
+      }
+    },
+    {
+      "elapsed_s": 28.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2145789,
+        "age_ms": 0,
+        "position": [
+          -1.267391845703125,
+          -0.5956473388671875,
+          0.1916299591064453
+        ],
+        "source_ms": 1795765134063,
+        "receiver_clock_difference_ms": 5216
+      },
+      "car": {
+        "rtt_ms": 31.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 184
+      }
+    },
+    {
+      "elapsed_s": 29.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2145876,
+        "age_ms": 31.0,
+        "position": [
+          -1.26745849609375,
+          -0.5962238159179688,
+          0.19097624206542968
+        ],
+        "source_ms": 1795765135030,
+        "receiver_clock_difference_ms": 5239
+      },
+      "car": {
+        "rtt_ms": 94.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 197
+      }
+    },
+    {
+      "elapsed_s": 30.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2145967,
+        "age_ms": 31.0,
+        "position": [
+          -1.26742578125,
+          -0.5957188110351562,
+          0.19163514709472657
+        ],
+        "source_ms": 1795765136041,
+        "receiver_clock_difference_ms": 5251
+      },
+      "car": {
+        "rtt_ms": 62.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 216
+      }
+    },
+    {
+      "elapsed_s": 31.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2146054,
+        "age_ms": 62.0,
+        "position": [
+          -1.267395751953125,
+          -0.595638427734375,
+          0.19160899353027344
+        ],
+        "source_ms": 1795765137008,
+        "receiver_clock_difference_ms": 5266
+      },
+      "car": {
+        "rtt_ms": 63.0,
+        "phase": "MOVING",
+        "moving": true,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 206
+      }
+    },
+    {
+      "elapsed_s": 32.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.5,
+        "frame": 2146145,
+        "age_ms": 63.0,
+        "position": [
+          -1.27239990234375,
+          -0.6600482788085937,
+          0.1908310089111328
+        ],
+        "source_ms": 1795765138019,
+        "receiver_clock_difference_ms": 5271
+      },
+      "car": {
+        "rtt_ms": 78.0,
+        "phase": "STOPPING",
+        "moving": false,
+        "velocity": [
+          -0.03700000047683716,
+          -0.004000000189989805,
+          -0.03700000047683716
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 202
+      }
+    },
+    {
+      "elapsed_s": 33.015,
+      "mocap": {
+        "valid": true,
+        "hz": 89.5,
+        "frame": 2146237,
+        "age_ms": 31.0,
+        "position": [
+          -1.2735972900390624,
+          -0.6644171142578125,
+          0.1914414825439453
+        ],
+        "source_ms": 1795765139041,
+        "receiver_clock_difference_ms": 5255
+      },
+      "car": {
+        "rtt_ms": 31.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 248
+      }
+    },
+    {
+      "elapsed_s": 34.015,
+      "mocap": {
+        "valid": true,
+        "hz": 90.0,
+        "frame": 2146328,
+        "age_ms": 15.0,
+        "position": [
+          -1.27373095703125,
+          -0.6650117797851562,
+          0.19073817443847657
+        ],
+        "source_ms": 1795765140052,
+        "receiver_clock_difference_ms": 5221
+      },
+      "car": {
+        "rtt_ms": 47.0,
+        "phase": "IDLE",
+        "moving": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "odom_fresh": true,
+        "guard_fresh": true,
+        "lease_fresh": true,
+        "estop_latched": false,
+        "heartbeat_age_ms": 204
+      }
+    }
+  ]
+}

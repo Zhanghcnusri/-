@@ -1,0 +1,1695 @@
+{
+  "recorded_at": "2026-11-27T17:22:18.340751+08:00",
+  "summary": {
+    "mocap_samples": 240,
+    "mocap_valid": 240,
+    "max_mocap_age_ms": 63.0,
+    "vehicle_samples": 0,
+    "vehicle_success": 0,
+    "max_vehicle_rtt_ms": null,
+    "final_vehicle": null
+  },
+  "mocap": [
+    {
+      "elapsed_s": 0.0,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2701568,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 0.093,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2701577,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 0.187,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701583,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 0.297,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701595,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 0.39,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701604,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 0.5,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2701614,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 0.609,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701623,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 0.703,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2701632,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 0.797,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701641,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 0.906,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701649,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 1.015,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701659,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 1.125,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2701668,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 1.234,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701677,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 1.328,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701687,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 1.437,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701696,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 1.531,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701705,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 1.64,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701714,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 1.75,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701723,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 1.843,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701732,
+      "age": 0.0459999999984575
+    },
+    {
+      "elapsed_s": 1.953,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701741,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 2.047,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701750,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 2.156,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701759,
+      "age": 0.06300000000192085
+    },
+    {
+      "elapsed_s": 2.25,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2701768,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 2.343,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701778,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 2.437,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701786,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 2.547,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2701800,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 2.64,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701805,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 2.75,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701814,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 2.843,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701823,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 2.937,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701832,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 3.047,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701842,
+      "age": 0.0319999999992433
+    },
+    {
+      "elapsed_s": 3.14,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701851,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 3.25,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701860,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 3.343,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701869,
+      "age": 0.031000000002677552
+    },
+    {
+      "elapsed_s": 3.437,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701878,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 3.547,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2701887,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 3.64,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701896,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 3.734,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701906,
+      "age": 0
+    },
+    {
+      "elapsed_s": 3.843,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701915,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 3.937,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701923,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 4.047,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701933,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 4.14,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701942,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 4.234,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701951,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 4.343,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701956,
+      "age": 0.06199999999807915
+    },
+    {
+      "elapsed_s": 4.437,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701965,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 4.547,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701978,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 4.64,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2701987,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 4.734,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2701992,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 4.843,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702001,
+      "age": 0.06199999999807915
+    },
+    {
+      "elapsed_s": 4.937,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702015,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 5.031,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702024,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 5.125,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702029,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 5.218,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2702038,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 5.312,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702047,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 5.422,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702056,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 5.531,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702065,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 5.625,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702074,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 5.718,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702080,
+      "age": 0.031000000002677552
+    },
+    {
+      "elapsed_s": 5.812,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702092,
+      "age": 0.0459999999984575
+    },
+    {
+      "elapsed_s": 5.906,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702096,
+      "age": 0.06300000000192085
+    },
+    {
+      "elapsed_s": 6.015,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702110,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 6.109,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702119,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 6.203,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702124,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 6.297,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702138,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 6.39,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702141,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 6.5,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702156,
+      "age": 0
+    },
+    {
+      "elapsed_s": 6.609,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702160,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 6.703,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702174,
+      "age": 0.01600000000325963
+    },
+    {
+      "elapsed_s": 6.812,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702183,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 6.906,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702193,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 7.0,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702201,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 7.093,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702206,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 7.203,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702215,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 7.297,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702224,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 7.39,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702233,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 7.5,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702242,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 7.593,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2702251,
+      "age": 0.06300000000192085
+    },
+    {
+      "elapsed_s": 7.687,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702261,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 7.781,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702265,
+      "age": 0.06300000000192085
+    },
+    {
+      "elapsed_s": 7.89,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702275,
+      "age": 0.062000000001717126
+    },
+    {
+      "elapsed_s": 7.984,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702288,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 8.078,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702297,
+      "age": 0.031000000002677552
+    },
+    {
+      "elapsed_s": 8.172,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702302,
+      "age": 0.0319999999992433
+    },
+    {
+      "elapsed_s": 8.281,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702315,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 8.39,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702325,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 8.5,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702334,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 8.609,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702343,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 8.703,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702352,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 8.797,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702361,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 8.89,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702365,
+      "age": 0.062000000001717126
+    },
+    {
+      "elapsed_s": 9.0,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702379,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 9.109,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702388,
+      "age": 0.01600000000325963
+    },
+    {
+      "elapsed_s": 9.203,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702398,
+      "age": 0
+    },
+    {
+      "elapsed_s": 9.312,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702406,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 9.406,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702413,
+      "age": 0.06299999999828287
+    },
+    {
+      "elapsed_s": 9.5,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702416,
+      "age": 0.06300000000192085
+    },
+    {
+      "elapsed_s": 9.609,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702429,
+      "age": 0.062000000001717126
+    },
+    {
+      "elapsed_s": 9.703,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702438,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 9.812,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702448,
+      "age": 0.06199999999807915
+    },
+    {
+      "elapsed_s": 9.906,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702461,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 10.0,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702470,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 10.093,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702475,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 10.203,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702483,
+      "age": 0.06299999999828287
+    },
+    {
+      "elapsed_s": 10.297,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702493,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 10.406,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702507,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 10.5,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702515,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 10.593,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2702525,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 10.687,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702529,
+      "age": 0.06199999999807915
+    },
+    {
+      "elapsed_s": 10.781,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702539,
+      "age": 0.0319999999992433
+    },
+    {
+      "elapsed_s": 10.875,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702548,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 10.984,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702557,
+      "age": 0.01600000000325963
+    },
+    {
+      "elapsed_s": 11.078,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702566,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 11.172,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702575,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 11.265,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702580,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 11.375,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702594,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 11.468,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702602,
+      "age": 0.01600000000325963
+    },
+    {
+      "elapsed_s": 11.578,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702606,
+      "age": 0.06299999999828287
+    },
+    {
+      "elapsed_s": 11.672,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702620,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 11.781,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702630,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 11.875,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702639,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 11.968,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2702648,
+      "age": 0
+    },
+    {
+      "elapsed_s": 12.062,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702653,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 12.156,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702662,
+      "age": 0.0319999999992433
+    },
+    {
+      "elapsed_s": 12.25,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702671,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 12.359,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702680,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 12.453,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702689,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 12.547,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702699,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 12.64,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702708,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 12.75,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702712,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 12.843,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2702726,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 12.937,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702730,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 13.047,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702740,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 13.14,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702749,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 13.234,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702758,
+      "age": 0.031000000002677552
+    },
+    {
+      "elapsed_s": 13.343,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702771,
+      "age": 0.01600000000325963
+    },
+    {
+      "elapsed_s": 13.453,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702780,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 13.547,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702790,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 13.64,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702794,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 13.75,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702802,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 13.843,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702813,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 13.937,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702822,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 14.047,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702831,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 14.14,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702840,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 14.25,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702849,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 14.359,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702862,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 14.468,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702867,
+      "age": 0.06199999999807915
+    },
+    {
+      "elapsed_s": 14.562,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702881,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 14.656,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702890,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 14.75,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702894,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 14.859,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702904,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 14.968,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702917,
+      "age": 0.01600000000325963
+    },
+    {
+      "elapsed_s": 15.078,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702922,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 15.172,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702936,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 15.265,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2702945,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 15.359,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702949,
+      "age": 0.031000000002677552
+    },
+    {
+      "elapsed_s": 15.468,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702959,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 15.578,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2702972,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 15.687,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2702981,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 15.781,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2702990,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 15.875,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2702995,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 15.984,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703009,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 16.078,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703018,
+      "age": 0
+    },
+    {
+      "elapsed_s": 16.187,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703022,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 16.281,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703031,
+      "age": 0.06299999999828287
+    },
+    {
+      "elapsed_s": 16.375,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703041,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 16.484,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703050,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 16.578,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703059,
+      "age": 0.0459999999984575
+    },
+    {
+      "elapsed_s": 16.687,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703072,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 16.797,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703081,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 16.906,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703086,
+      "age": 0.06300000000192085
+    },
+    {
+      "elapsed_s": 17.0,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703100,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 17.093,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2703109,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 17.187,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703118,
+      "age": 0
+    },
+    {
+      "elapsed_s": 17.281,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703123,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 17.39,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703132,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 17.5,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703141,
+      "age": 0.062000000001717126
+    },
+    {
+      "elapsed_s": 17.593,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703150,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 17.687,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703159,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 17.797,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703168,
+      "age": 0.0319999999992433
+    },
+    {
+      "elapsed_s": 17.89,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703177,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 18.0,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703186,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 18.093,
+      "rtt_ms": 32.0,
+      "valid": true,
+      "frame": 2703196,
+      "age": 0.06300000000192085
+    },
+    {
+      "elapsed_s": 18.187,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703205,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 18.297,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703214,
+      "age": 0.0319999999992433
+    },
+    {
+      "elapsed_s": 18.39,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703223,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 18.5,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703232,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 18.593,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703241,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 18.687,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703250,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 18.781,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703259,
+      "age": 0.0319999999992433
+    },
+    {
+      "elapsed_s": 18.875,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703264,
+      "age": 0.0470000000022992
+    },
+    {
+      "elapsed_s": 18.984,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703273,
+      "age": 0.062000000001717126
+    },
+    {
+      "elapsed_s": 19.078,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703287,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 19.187,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703296,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 19.281,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703305,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 19.375,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703314,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 19.484,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703323,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 19.593,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703332,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 19.703,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703342,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 19.797,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703351,
+      "age": 0
+    },
+    {
+      "elapsed_s": 19.906,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703360,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 20.0,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703369,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 20.093,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703373,
+      "age": 0.06199999999807915
+    },
+    {
+      "elapsed_s": 20.203,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703383,
+      "age": 0.06299999999828287
+    },
+    {
+      "elapsed_s": 20.297,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703396,
+      "age": 0
+    },
+    {
+      "elapsed_s": 20.406,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703406,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 20.515,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703415,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 20.625,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703424,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 20.718,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703433,
+      "age": 0.031000000002677552
+    },
+    {
+      "elapsed_s": 20.812,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703442,
+      "age": 0.0459999999984575
+    },
+    {
+      "elapsed_s": 20.906,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703451,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 21.0,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703460,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 21.093,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703469,
+      "age": 0
+    },
+    {
+      "elapsed_s": 21.203,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703474,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 21.297,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703487,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 21.406,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703497,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 21.5,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703506,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 21.593,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703509,
+      "age": 0.0459999999984575
+    },
+    {
+      "elapsed_s": 21.703,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703519,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 21.797,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703529,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 21.906,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703538,
+      "age": 0.046999999998661224
+    },
+    {
+      "elapsed_s": 22.015,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703551,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 22.109,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703560,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 22.203,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703565,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 22.312,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703578,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 22.422,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703588,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 22.531,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703597,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 22.64,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703606,
+      "age": 0.014999999999417923
+    },
+    {
+      "elapsed_s": 22.734,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703615,
+      "age": 0.01600000000325963
+    },
+    {
+      "elapsed_s": 22.843,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703624,
+      "age": 0.031000000002677552
+    },
+    {
+      "elapsed_s": 22.937,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703633,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 23.047,
+      "rtt_ms": 15.0,
+      "valid": true,
+      "frame": 2703642,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 23.156,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703652,
+      "age": 0.0319999999992433
+    },
+    {
+      "elapsed_s": 23.265,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703661,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 23.359,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703670,
+      "age": 0.031000000002677552
+    },
+    {
+      "elapsed_s": 23.468,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703679,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 23.562,
+      "rtt_ms": 31.0,
+      "valid": true,
+      "frame": 2703688,
+      "age": 0.06199999999807915
+    },
+    {
+      "elapsed_s": 23.656,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703697,
+      "age": 0.01599999999962165
+    },
+    {
+      "elapsed_s": 23.765,
+      "rtt_ms": 0.0,
+      "valid": true,
+      "frame": 2703706,
+      "age": 0.030999999999039574
+    },
+    {
+      "elapsed_s": 23.859,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703716,
+      "age": 0.03200000000288128
+    },
+    {
+      "elapsed_s": 23.968,
+      "rtt_ms": 16.0,
+      "valid": true,
+      "frame": 2703724,
+      "age": 0.0470000000022992
+    }
+  ],
+  "vehicle": []
+}
