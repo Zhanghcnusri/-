@@ -1,0 +1,48 @@
+{
+  "robot": "192.168.31.181",
+  "body": 17,
+  "rigid_body_name": "31181",
+  "tracks": {
+    "reverse": {
+      "offset": 0.7094617816106401,
+      "distance_m": 0.1005075985978602,
+      "motion_samples": 64,
+      "start_xy_m": [
+        0.898397705078125,
+        0.623125
+      ],
+      "end_xy_m": [
+        0.8960248107910156,
+        0.5226454162597656
+      ],
+      "raw_yaw_deg": 47.99800651011762,
+      "yaw_deviation_deg": 0.647397233828761,
+      "cross_error_m": 0.0005527184805144629,
+      "captured_unix_s": 1795788686.656755
+    },
+    "forward": {
+      "offset": 0.7193422356961513,
+      "distance_m": 0.07512317194635183,
+      "motion_samples": 6,
+      "start_xy_m": [
+        0.896031951904297,
+        0.5227429809570312
+      ],
+      "end_xy_m": [
+        0.8969801635742187,
+        0.5978601684570313
+      ],
+      "raw_yaw_deg": 48.061514001903895,
+      "yaw_deviation_deg": 0.6820786393488365,
+      "cross_error_m": 0.00034031734498424573,
+      "captured_unix_s": 1795788690.0141065,
+      "first_frame": 4265089,
+      "last_frame": 4265162,
+      "direction_evidence": "控制台已受理的直线前进指令及其对应的原始动捕轨迹",
+      "source": "rigid_bodies_10hz.csv"
+    }
+  },
+  "heading": 0.7144020086533956,
+  "forward_reverse_difference_deg": 0.5661083187725826,
+  "source": "星影前后直行轨迹。前进与已受理点动对应，后退另获实时里程计方向校验。"
+}

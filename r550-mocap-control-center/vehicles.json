@@ -1,0 +1,49 @@
+{
+  "default_mode": "fleet",
+  "vehicles": [
+    {
+      "id": "r550_31212",
+      "name": "R550 · 31212",
+      "rigid_body_id": 13,
+      "rigid_body_name": "31212",
+      "team": "A",
+      "slot": 1,
+      "robot_ip": "192.168.31.212",
+      "username": "wheeltec",
+      "control_enabled": true
+    },
+    {
+      "id": "r550_31149",
+      "name": "R550 · 31149",
+      "rigid_body_id": 15,
+      "rigid_body_name": "31149",
+      "team": "A",
+      "slot": 2,
+      "robot_ip": "192.168.31.149",
+      "username": "wheeltec",
+      "control_enabled": false
+    },
+    {
+      "id": "r550_31104",
+      "name": "31104",
+      "rigid_body_id": 16,
+      "rigid_body_name": "31104",
+      "team": "A",
+      "slot": 3,
+      "robot_ip": "192.168.31.104",
+      "username": "",
+      "control_enabled": false
+    },
+    {
+      "id": "r550_31181",
+      "name": "R550 · 31181",
+      "rigid_body_id": 17,
+      "rigid_body_name": "31181",
+      "team": "B",
+      "slot": 1,
+      "robot_ip": "192.168.31.181",
+      "username": "wheeltec",
+      "control_enabled": false
+    }
+  ]
+}
