@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>R550 多车接入 · 从第二辆到 5v5</title>
+<style>
+:root{--ink:#18302e;--muted:#637774;--paper:#f5f6f1;--card:#fff;--line:#dce4db;--green:#21674f;--lime:#d7edb0;--amber:#936214;--soft:#edf4e9;--red:#a33838;--mono:Consolas,"Cascadia Code",monospace}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--green);text-underline-offset:4px}button,input,select{font:inherit}button,a,input,summary,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}:focus-visible{outline:3px solid #e1a94e;outline-offset:4px}.app{max-width:1560px;margin:auto;display:grid;grid-template-columns:246px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;padding:35px 21px 25px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;overflow:auto}.brand{font-weight:750;font-size:18px;letter-spacing:-.5px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);margin:5px 0}.brand-icon{display:inline-grid;place-items:center;background:var(--green);color:white;border-radius:9px;width:30px;height:30px;margin-right:8px;font-size:14px}nav{display:grid;gap:3px}nav a{padding:8px 11px;color:var(--muted);text-decoration:none;border-radius:8px;font-size:13px}nav a:hover{background:#e6eddf;color:var(--ink)}nav a span{font:11px var(--mono);margin-right:10px;color:#899b8a}.aside-note{font-size:11px;color:var(--muted);margin-top:auto}.progress-track{height:5px;background:#dce4d5;border-radius:8px;overflow:hidden;margin-top:8px}.progress-track span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}main{padding:43px 56px 70px;min-width:0}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--green);font-weight:750}.hero{padding-bottom:30px;border-bottom:1px solid var(--line)}.hero-top{display:flex;justify-content:space-between;gap:16px;align-items:center}.tag{font-size:11px;padding:4px 10px;border:1px solid #cbd7be;border-radius:30px;white-space:nowrap;color:var(--green)}h1{font-size:clamp(30px,3.8vw,48px);line-height:1.25;letter-spacing:-1.6px;margin:24px 0 14px;font-weight:700}h1 em{font-style:normal;color:var(--green)}.lead{font-size:16px;color:var(--muted);max-width:760px}.hero-facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:23px;font-size:12px;color:var(--muted)}.hero-facts b{color:var(--ink)}section{margin-top:37px}.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}.step-number{background:var(--ink);color:var(--lime);font:14px var(--mono);border-radius:9px;padding:10px 11px;line-height:1}.section-head h2{margin:0;font-size:24px;font-weight:650;letter-spacing:-.5px}.section-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}h3{font-size:17px;margin:23px 0 9px}p{margin:10px 0}ul,ol{padding-left:23px}li{margin:7px 0}.card{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:15px;min-width:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.label{font-size:10px;letter-spacing:1.1px;font-weight:700;color:var(--muted);text-transform:uppercase}.big{font-size:21px;font-weight:650;margin:7px 0}.note{padding:15px 18px;border-left:3px solid var(--green);background:#eaf2e4;border-radius:0 9px 9px 0;font-size:13px;margin:16px 0}.note.amber{border-color:#b4862d;background:#fff4df;color:#755419}.note.red{border-color:#b94d4d;background:#fff0ed;color:#813535}.pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--green);font-weight:700;margin-right:6px}.pill.wait{background:#fff0d4;color:var(--amber)}.topology{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:15px;align-items:center;margin-top:15px}.device{background:#f7faf4;border:1px solid #d4e1c8;border-radius:12px;padding:15px;text-align:center;font-size:13px}.device strong{display:block;font-size:16px}.device small{display:block;color:var(--muted);margin-top:6px}.router{background:var(--ink);color:#fff}.router small{color:#c4d6be}.link-label{font-size:11px;color:var(--muted);margin:5px}.device-stack{display:grid;gap:10px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:650}.field small{font-weight:400;color:var(--muted);font-size:11px}.field input,.field select{min-width:0;width:100%;padding:10px 12px;border:1px solid #ced9ca;border-radius:8px;background:#fbfcf9;color:var(--ink);font-size:14px}.field input[readonly]{background:#edf2e8;color:#62765d}.form-error{color:var(--red);font-size:12px;min-height:22px;margin-top:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button,.button{border:1px solid #c7d5bd;border-radius:8px;padding:9px 14px;color:var(--ink);background:#f7faf3;text-decoration:none;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px}button:hover,.button:hover{background:#e7f0dc}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover{background:#174e3c}.code-block{background:#152c2a;border-radius:11px;margin:12px 0;overflow:hidden}.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;background:#1f3936;color:#bcd0bb;font-size:10px;letter-spacing:.3px}.code-head button{padding:4px 10px;font-size:10px;border-color:#47635c;background:transparent;color:#e4eddf}pre{font:12px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;color:#e4efd8}code{font-family:var(--mono);font-size:.9em;background:#e8eee2;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre code{padding:0;background:none;color:inherit}.who{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.who span{font-size:10px;border:1px solid #d7dfd2;padding:2px 7px;border-radius:5px;color:var(--muted)}.expected{border:1px dashed #c6d8b9;background:#fafdf6;padding:12px 15px;border-radius:9px;font-size:12px;color:#52664a;margin:11px 0}.check{display:flex;align-items:flex-start;gap:11px;border-top:1px solid var(--line);padding:14px 0 0;margin-top:18px;font-size:12px;color:var(--green)}.check input{width:17px;height:17px;accent-color:var(--green);flex:none;margin-top:3px}.table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:12px;background:white}th{background:#edf3e7;text-align:left;color:#53664a;white-space:nowrap;font-weight:650}th,td{padding:11px 12px;border-bottom:1px solid #e7ede1;vertical-align:top}tr:last-child td{border-bottom:none}.nowrap{white-space:nowrap}.mono{font-family:var(--mono)}details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0;font-size:13px}summary{cursor:pointer;font-weight:650}.route{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}.route span{background:#edf3e6;border:1px solid #d5e1cb;padding:8px 12px;border-radius:8px;font-size:12px}.route i{color:#91a180;font-style:normal}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.roadmap .card{position:relative}.roadmap .num{font:12px var(--mono);color:var(--green)}.roadmap h3{margin:9px 0}.roadmap p{font-size:12px;color:var(--muted)}.caption{font-size:11px;color:var(--muted)}.divider{border:0;border-top:1px solid var(--line);margin:25px 0}.footer{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}.status-live{font-size:12px;min-height:24px;color:var(--green)}.done-mark{color:var(--green)}.soft-list{font-size:13px}.print-only{display:none}
+@media(max-width:1050px){main{padding:30px}.app{grid-template-columns:210px minmax(0,1fr)}aside{padding:27px 14px}.grid3{grid-template-columns:1fr}.hero-facts{gap:12px}.topology{grid-template-columns:1fr}}
+@media(max-width:760px){.app{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px;gap:12px}nav{display:flex;overflow:auto;gap:5px;white-space:nowrap}nav a{padding:5px 9px;font-size:11px}.aside-note{display:none}.progress-track{max-width:260px}main{padding:26px 18px 45px}.hero-top{align-items:flex-start}.grid2,.form-grid,.roadmap{grid-template-columns:1fr}.card{padding:19px}.section-head h2{font-size:21px}.footer{display:block}.hero-facts{display:block}.hero-facts span{display:block;margin:3px 0}h1{letter-spacing:-.8px}}
+@media print{body{background:white;font-size:11px}.app{display:block}aside,.actions,.code-head button,.check input,.no-print{display:none}main{padding:0}.hero{padding-bottom:12px}h1{font-size:30px}section{margin-top:23px}.card,details,.code-block,.note{break-inside:avoid}pre{color:#111;background:#f3f4ee;line-height:1.6;font-size:10px}.code-head{background:#e8eee3;color:#222}.print-only{display:block}a{color:inherit;text-decoration:none}.grid2{grid-template-columns:1fr 1fr}.roadmap{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="brand"><span class="brand-icon">R</span>多车接入手册<small>R550 · XINGYING · LOCAL GUIDE</small></div>
+ <nav aria-label="教程目录">
+  <a href="#boundary"><span>00</span>先看当前能做到哪一步</a><a href="#prepare"><span>01</span>准备与车辆身份</a><a href="#network"><span>02</span>第二辆车联网</a><a href="#ssh"><span>03</span>从联想电脑连过去</a><a href="#isolate"><span>04</span>隔离每辆车的指令</a><a href="#mocap"><span>05</span>给第二辆车建刚体</a><a href="#register"><span>06</span>登记到统一页面</a><a href="#drive"><span>07</span>单车验收与双车联调</a><a href="#scale"><span>08</span>扩展到 3v3 / 5v5</a><a href="#trouble"><span>09</span>按现象排查</a><a href="#handover"><span>10</span>记录与下一步</a>
+ </nav>
+ <div><div class="caption" id="progressText">完成记录 0 / 8</div><div class="progress-track"><span id="progressBar"></span></div></div>
+ <div class="aside-note">可离线打开 · 不连接小车<br>不读取或保存密码<br>勾选仅是个人记录，不是自动验收<br><br>根据当前程序核对<br>2026 年 11 月 21 日</div>
+</aside>
+<main>
+<header class="hero">
+ <div class="hero-top"><div class="eyebrow">从第二辆车开始，一辆一辆接入</div><span class="tag">保姆级 · 每步说明在哪输入</span></div>
+ <h1>从一辆 R550，<br>到 <em>1v1、3v3 和 5v5。</em></h1>
+ <p class="lead">联网 → SSH → 独立控制身份 → 动捕刚体 → 网页登记 → 单车验收 → 多车联调。先把第二辆车的身份和数据接准，再开启同时控制。</p>
+ <div class="hero-facts"><span><b>已有 A1：</b>192.168.31.212 · 刚体 12 / 31212</span><span><b>本次新增：</b>B1 · 第二辆车</span><span><b>页面性质：</b>教程与配置草稿工具，不是驾驶台</span></div>
+ <div class="actions no-print"><button id="printPage">打印 / 保存 PDF</button><a class="button" href="#prepare">填写第二辆车资料 ↓</a></div>
+</header>
+
+<section id="boundary">
+ <div class="section-head"><span class="step-number">00</span><div><h2>先分清：接入数据，还是同时控制</h2><p>这决定哪些可以现在照做，哪些需要我继续开发。</p></div></div>
+ <div class="grid2">
+  <div class="card"><span class="pill">现在可以准备</span><h3>第二辆车的基础接入</h3><ul class="soft-list"><li>连上相同路由器，查到独立 IP、无线 MAC 和用户名。</li><li>从联想电脑 SSH 登录第二辆车。</li><li>在星影建立第二个刚体，同时接收两车位置。</li><li>生成 B1 的登记草稿与验收记录。</li></ul></div>
+  <div class="card"><span class="pill wait">尚需改造</span><h3>两辆车同时受控与对抗</h3><ul class="soft-list"><li>当前驾驶程序仍固定核对 A1 / ID 12 / 192.168.31.212。</li><li>当前 1v1 / 3v3 / 5v5 只是编排视图，不能直接控制多车。</li><li>需要每车独立 SSH、端口、ROS 通信域、凭据和停车保护。</li><li>单车与双车验证后，再接自动到点、追逐或比赛规则。</li></ul></div>
+ </div>
+ <div class="note amber"><strong>只把 <code>vehicles.json</code> 多写一行，不会获得第二条控制连接。</strong>本教程生成的 B1 默认 <code>control_enabled: false</code>，先登记与显示。不要复制两个原启动器同时连接两辆车；现有端口和身份绑定还未按多车设计。</div>
+ <div class="route" aria-label="推进顺序"><span>① 两车能联网</span><i>→</i><span>② 两车位姿可区分</span><i>→</i><span>③ 各自能独立停车</span><i>→</i><span>④ 低速双车联调</span><i>→</i><span>⑤ 对抗规则 / 自动策略</span></div>
+</section>
+
+<section id="prepare">
+ <div class="section-head"><span class="step-number">01</span><div><h2>先贴标签，再填第二辆车资料</h2><p>给现在的车贴 A1，给新车贴 B1。摄像机看见的刚体、网络里的地址、网页选中的车，都要对应同一台实体车。</p></div></div>
+ <div class="card">
+  <div class="form-grid">
+   <label class="field">B1 实际无线 IPv4<input id="robotIp" placeholder="请填实际查到的地址，不能与 A1 重复" inputmode="decimal" autocomplete="off"><small>例如 .213 只能当规划示例，不能当作已经分配给第二辆车的事实。</small></label>
+   <label class="field">SSH 用户名<input id="robotUser" value="wheeltec" spellcheck="false" autocomplete="off"><small>在第二辆车终端用 whoami 核实，不默认所有车一定相同。</small></label>
+   <label class="field">B1 刚体 ID<input id="bodyId" placeholder="从星影资产列表或接收列表查到的数字" inputmode="numeric" autocomplete="off"><small>当前接收列表中 0–12 都已有资产；新增刚体要记录真实新 ID，未追踪不代表 ID 空闲。</small></label>
+   <label class="field">B1 刚体名称<input id="bodyName" placeholder="建议创建名称 B1_R550，实际名称以星影为准" autocomplete="off"><small>可读名称与数字 ID 分开记录。</small></label>
+   <label class="field">B1 无线 MAC<input id="robotMac" placeholder="如 AA:BB:CC:DD:EE:FF，填实际值" autocomplete="off" spellcheck="false"><small>用于路由器 DHCP 绑定；不要复制 A1 的 C8:8A:D8:BE:EC:69。</small></label>
+   <label class="field">第二辆车连接的 Wi-Fi 名称<input id="robotSsid" value="AMOV-WIFI" autocomplete="off"><small>以实际网络为准；2.4G / 5G 名称不同并不自动说明属于同一局域网。</small></label>
+   <label class="field">建议 ROS_DOMAIN_ID<input value="5（B1 规划值，尚未配置）" readonly><small>A1 当前为 4。这个值必须贯穿 B1 驱动、保护、桥接和诊断。</small></label>
+   <label class="field">建议本机控制端口<input value="18881（B1 规划值，尚未实现）" readonly><small>A1 18876；18877、18879 已被动捕和主页面使用。</small></label>
+  </div>
+  <div id="formError" class="form-error" role="status" aria-live="polite"></div>
+  <div class="actions"><button class="primary" id="applyParams">更新下方命令与配置草稿</button><button id="saveParams">仅在本浏览器保存资料</button><button id="clearParams">清除本教程保存资料</button></div>
+  <p class="caption">本页没有密码输入框。默认不保存表单；点击保存后，仅将这些非密码资料存到当前浏览器。命令含占位符时不可直接执行。复制按钮只复制文字，不执行。</p>
+ </div>
+ <h3>目前已确认的设备关系</h3>
+ <div class="topology">
+  <div class="device-stack"><div class="device"><strong>联想电脑</strong>192.168.31.29<small>有线接路由器 · 网页与 SSH</small></div><div class="device"><strong>星影台式机</strong>192.168.31.231<small>相机网卡 10.1.1.198 保持原样<br>相机数据 → 星影 → SDK 广播</small></div></div>
+  <div><div class="device router"><strong>同一路由器 / LAN</strong>192.168.31.1<small>联想有线 + 星影网络 + 小车无线<br>当前 SDK 组播保持不变</small></div><div class="link-label" style="text-align:center">两车必须能从联想电脑分别访问</div></div>
+  <div class="device-stack"><div class="device"><strong>A1 · 已有车</strong>192.168.31.212<small>刚体 12 / 31212 · ROS 域 4</small></div><div class="device"><strong>B1 · 新车</strong><span data-val="robotIp">尚未填写实际 IP</span><small>刚体 <span data-val="bodyId">待建立</span> · 规划 ROS 域 5</small></div></div>
+ </div>
+ <label class="check"><input type="checkbox" data-check="identity"><span>已贴好 A1 / B1 标签，并能区分两台车的 IP、MAC 和刚体。</span></label>
+</section>
+
+<section id="network">
+ <div class="section-head"><span class="step-number">02</span><div><h2>让第二辆车连上同一路由器</h2><p>首次联网在第二辆车本机操作；已经联网时，我可以从联想电脑继续，日常使用不必反复打开机载电脑。</p></div></div>
+ <div class="who"><span>操作位置：第二辆车的 Ubuntu 终端</span><span>打开方法：Ctrl + Alt + T</span><span>当前任务：读取信息，不发运动</span></div>
+ <div class="code-block"><div class="code-head">依次输入，每行回车<button data-copy="netInfo">复制</button></div><pre id="netInfo">whoami
+hostname -I
+nmcli -f DEVICE,TYPE,STATE,CONNECTION device status
+ip -4 address
+ip route
+ip -br link</pre></div>
+ <ol><li><code>whoami</code> 输出的是 SSH 用户名。</li><li>在 <code>ip -4 address</code> 里找到无线网卡对应的 <code>192.168.31.x/24</code>；同一台车可能还有旧的静态地址，不要随便删除。</li><li>在 <code>ip -br link</code> 里找到该无线网卡的 MAC。它不一定叫 wlan0；先看实际名称。</li><li>确认默认路由指向当前路由器；在当前网络通常为 <code>192.168.31.1</code>。</li><li>把查到的 IPv4、用户名和 MAC 填进上面的资料区。若 B1 也显示 <code>192.168.31.212</code>，先处理地址冲突，不能继续双车使用。</li></ol>
+ <details><summary>新车还没连 Wi-Fi？只在需要时做这一段</summary><p>在 Ubuntu 右上角网络菜单选择已有路由器 Wi-Fi 并连接。也可先查看可用网络，再用交互式命令输入密码；不要把 Wi-Fi 密码写进本教程或配置文件。</p><div class="code-block"><div class="code-head">第二辆车本机 · 先查看<button data-copy="wifiList">复制</button></div><pre id="wifiList">nmcli -f IN-USE,SSID,FREQ,SIGNAL device wifi list --rescan yes</pre></div><div class="code-block"><div class="code-head">第二辆车本机 · 手动输入实际网络名称<button data-copy="wifiJoin">复制</button></div><pre id="wifiJoin">nmcli --ask device wifi connect 'AMOV-WIFI'</pre></div><p>按终端提示输入 Wi-Fi 密码，密码可能不显示。已有远程 SSH 时不要随意切换无线网络，否则会立即断开；首次配置优先在本机完成。连接后重新查实际 IP。</p></details>
+ <div class="note">推荐在路由器中按 <strong>B1 的实际 MAC</strong> 设置 DHCP 地址保留。选择未占用的地址，保留 A1 的现有绑定。设置方法以当前路由器为准；不要照抄另一辆车的固定 IP，也不要关闭 DHCP 或改变整网网段。</div>
+ <div class="expected"><strong>本步完成标志：</strong>B1 有唯一的局域网 IP，连的是预期路由器；你能提供“B1 → IP → 无线 MAC”这一条对应关系。</div>
+ <p class="caption">首次联网、贴标签和安装标记架需要现场完成；一旦 B1 可通过 SSH 访问，账号检查、驱动检查、部署和日志读取都可以由我从联想电脑完成，不需要你反复操作机载电脑。</p>
+ <label class="check"><input type="checkbox" data-check="network"><span>第二辆车已联网，IP 和 MAC 已核实，没有与 A1 重复。</span></label>
+</section>
+
+<section id="ssh">
+ <div class="section-head"><span class="step-number">03</span><div><h2>从联想电脑登录第二辆车</h2><p>这一步只证明网络与登录正常，不运行底盘，不让车移动。</p></div></div>
+ <div class="who"><span>操作位置：联想电脑 Windows</span><span>打开方法：Win + X → 终端 / PowerShell</span></div>
+ <div class="code-block"><div class="code-head">联想电脑 · 复制前先填真实 IP<button data-copy="sshCheck">复制</button></div><pre id="sshCheck"></pre></div>
+ <p><code>TcpTestSucceeded : True</code> 表示 TCP 22 端口可访问。Ping 仅作辅助：Ping 失败但 22 端口成功时，仍可继续 SSH；两者都失败时先排查网络。</p>
+ <div class="code-block"><div class="code-head">联想电脑 · 用第二辆车的系统密码登录<button data-copy="sshLogin">复制</button></div><pre id="sshLogin"></pre></div>
+ <ol><li>首次连接会提示 SSH 主机指纹。先在 B1 本机用下方命令核对指纹；确认对应这台车后再输入 <code>yes</code>。</li><li>输入的是 <strong>B1 的 Ubuntu 用户密码</strong>，不是 Wi-Fi 密码，也不是路由器管理密码。终端输入密码时没有星号是正常现象。</li><li>成功后提示符变成类似 <code>用户名@主机名:~$</code>，此后输入的命令是在 B1 上执行。</li><li>日后密码可以按“IP + 用户名”分别加密保存，不能把 A1 的登录记录当成 B1 的记录。现有自动驾驶连接尚未通用化，先用此标准 SSH 验证。</li></ol>
+ <div class="code-block"><div class="code-head">仅首次身份核对 · 第二辆车本机<button data-copy="fingerprint">复制</button></div><pre id="fingerprint">ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</pre></div>
+ <p class="caption">若首次 SSH 使用了其他主机密钥类型，应核对同一类型的指纹，不能拿 RSA 与 ED25519 的指纹互相比较。正常使用保存过的身份后不需要每次去机载电脑核对。</p>
+ <div class="note amber">出现 “REMOTE HOST IDENTIFICATION HAS CHANGED” 时，不要直接删除 known_hosts 或关闭身份检查；先确认是否换了设备、系统或 IP 分配。<code>Permission denied</code> 是认证问题，<code>Connection timed out</code> 是连接未及时建立，两者处理不同。</div>
+ <div class="expected"><strong>本步完成标志：</strong>能够从联想电脑用标准 SSH 登录 B1，并执行 <code>whoami</code>、<code>uptime</code>，回车正常返回。用 <code>exit</code> 可退出，不会关机。</div>
+ <label class="check"><input type="checkbox" data-check="ssh"><span>已从联想电脑登录第二辆车，核对了身份和用户名。</span></label>
+</section>
+
+<section id="isolate">
+ <div class="section-head"><span class="step-number">04</span><div><h2>先隔离控制，再允许两辆车同时运行</h2><p>多车最容易遗漏的一步：IP 不同，并不等于 ROS 速度指令天然隔离。</p></div></div>
+ <div class="note red"><strong>当前 A1 的 ROS_DOMAIN_ID = 4，底盘订阅 /cmd_vel。</strong>如果 B1 也在同一域中运行相同名称的 /cmd_vel，发现彼此后可能接到对方的速度指令。SSH 登录哪台车，不决定 ROS 指令只发给哪台车。</div>
+ <div class="grid2"><div class="card"><div class="label">本项目建议</div><h3>每车一个 ROS 通信域</h3><p>A1 用 4，B1 规划用 5，后续逐车用 6～13。车内驱动、保护、网页后端和诊断工具全部使用该车的域。</p><p class="caption">域编号是本项目规划，不是厂家已配置事实；同一现场已有其他机器人时还要核对是否占用。</p></div><div class="card"><div class="label">暂不混用两种方案</div><h3>未来也可改命名空间</h3><p>同域 + 完整命名空间同样可行，但必须重映射每车所有相关话题和服务，复杂度更高。本教程统一采用“每车独立域”的规划。</p></div></div>
+ <h3>先读取 B1 当前配置</h3><div class="who"><span>操作位置：联想电脑已 SSH 登录 B1 的终端</span><span>以下命令仅查询</span></div>
+ <div class="code-block"><div class="code-head">B1 的 SSH 终端<button data-copy="rosInspect">复制</button></div><pre id="rosInspect">printenv ROS_DOMAIN_ID
+ls /opt/ros
+ls -l /dev/wheeltec_controller
+pgrep -af 'wheeltec_robot_node|turn_on_wheeltec_robot.launch.py|r550_supervised_check|robot_panel_server'
+systemctl --user list-units --type=service --state=running --no-pager
+systemctl list-units --type=service --state=running --no-pager</pre></div>
+ <p><code>printenv</code> 空白仅说明这个终端没设置；<strong>不能证明已运行的驱动使用哪个域</strong>。克隆系统可能有开机自启的底盘服务，启动第二套驱动之前必须检查。串口名和 ROS 版本也以 B1 实际输出为准。能 SSH 后，这些进程环境和自启配置可由我远程核查并落实，不需要你自己猜测或批量修改系统文件。</p>
+ <details><summary>条件满足后，厂家驱动的启动命令是什么？</summary><p><strong>只在已确认：</strong>B1 是 ROS 2 Humble、目录与串口一致、没有其他底盘驱动或速度发布程序、两车通信域隔离方案已落实时使用。该命令只启动驱动，不是完整驾驶台，也不代表当前网页已能控制 B1。</p><div class="code-block"><div class="code-head">B1 的 SSH 终端 · 条件启动示例<button data-copy="driverStart">复制</button></div><pre id="driverStart">source /opt/ros/humble/setup.bash
+source "$HOME/wheeltec_ros2/install/setup.bash"
+export ROS_DOMAIN_ID=5
+export ROS2CLI_NO_DAEMON=1
+ros2 launch turn_on_wheeltec_robot turn_on_wheeltec_robot.launch.py</pre></div><p>驱动会占用当前终端，保持打开。另开一个 SSH 终端查询时，同样先 source 环境并 export 域 5。<strong>只在一个终端输入 export，不会改变旧进程、自启服务或其他终端的域。</strong>现有点击控制启动器仍把后端域写成 4，需要改成按车配置后才能用于 B1。</p></details>
+ <div class="code-block"><div class="code-head">驱动域已确认后 · 另一个 B1 SSH 终端只读检查<button data-copy="rosCheck">复制</button></div><pre id="rosCheck">source /opt/ros/humble/setup.bash
+source "$HOME/wheeltec_ros2/install/setup.bash"
+export ROS_DOMAIN_ID=5
+export ROS2CLI_NO_DAEMON=1
+ros2 topic info /cmd_vel --verbose
+ros2 topic echo /odom --once</pre></div>
+ <div class="expected"><strong>本步完成标志：</strong>明确 B1 的原厂启动方式、是否有自启驱动、计划使用的域；实施后应只有该车预期的底盘订阅者和保护发布者。不要使用“停止所有 ROS 进程”或直接发布 /cmd_vel 来试哪台车会动。</div>
+ <label class="check"><input type="checkbox" data-check="domain"><span>已核查并落实每车通信隔离；所有 B1 控制相关进程都使用 B1 的域。</span></label>
+</section>
+
+<section id="mocap">
+ <div class="section-head"><span class="step-number">05</span><div><h2>在星影中建立 B1 刚体</h2><p>相机已标定，不需要为新增一辆车重新标定整个场地。</p></div></div>
+ <div class="who"><span>操作位置：星影台式机</span><span>软件：正在运行的 XingYing</span><span>保留 SDK 组播与现有网卡</span></div>
+ <ol><li>把 B1 的反光标记固定好，车体与标记架之间不能晃动。使用厂家推荐的数量、间距和布局；两车标记几何尽量可区分，不要把可交换的标记架混装。</li><li>保持 A1 原有刚体 <code>12 / 31212</code> 不变。选中 <strong>B1 对应的标记点</strong>，使用星影当前版本的“创建刚体 / 刚体资产”入口；具体菜单文字可能随版本变化。</li><li>新刚体建议命名 <code>B1_R550</code>，记录软件实际分配的数字 ID。不要假设新 ID 一定是 13。当前列表已有 0–9 的 kjc_car1～10、10 / Tracker0、11 / zxc、12 / 31212；失去追踪不代表这些 ID 没有资产。若厂家要求复用旧资产，先确认旧映射已解除，再单独处理登记。</li><li>先停用 B1 电机或按厂家的停机方式保持不能运动，手动小幅移动标记架所在车体，确认只有 B1 位姿随它变化；再检查 A1，没有串号、跳号或两车互换。</li><li>联想电脑打开统一页面，在“全部刚体”列表找到 B1 的名称和 ID。填回本教程的资料区；先选中该行查看位置，控制区未绑定是正常现象。</li><li>轻微平移已知距离，确认单位与方向；短暂遮挡 B1，确认 B1 显示失效 / 过期，而不是保持旧坐标当实时数据。不要遮挡后让车继续运动。</li></ol>
+ <div class="note">现有接收器读取广播中的全部刚体，新增 B1 通常无需再启动一份接收器，也无需把星影切为单播。当前 SDK 原始位置按毫米解析，网页换算为米；例如手动平移约 20 厘米，位置变化的模长应约 0.20 米，方向取决于世界坐标轴。追踪质量、四元数和坐标外参还需逐车核对。</div>
+ <div class="note amber">当前人工驾驶与动捕是并列功能，<strong>动捕失效还没有自动联动车辆刹停</strong>。未来自动对抗前，需要把每辆车的位姿新鲜度、场地边界与停车逻辑真正接起来。</div>
+ <div class="expected"><strong>本步完成标志：</strong>A1、B1 两条位姿同时存在；人工移动任意一辆，能正确对应那一条；遮挡 B1 时能看到它失效，A1 不受误绑定影响。</div>
+ <label class="check"><input type="checkbox" data-check="mocap"><span>B1 刚体已建立，真实 ID / 名称已记录，位移与遮挡已核对。</span></label>
+</section>
+
+<section id="register">
+ <div class="section-head"><span class="step-number">06</span><div><h2>生成 B1 登记草稿，先进入编排视图</h2><p>这一份草稿用于“第二辆车的动捕展示”，不打开第二辆车的控制权限。</p></div></div>
+ <p>现有文件位置：</p><div class="code-block"><div class="code-head">联想电脑 · 配置文件路径<button data-copy="registryPath">复制路径</button></div><pre id="registryPath">C:\Users\lenovo\Documents\Codex\2026-11-20\c-users-lenovo-desktop-sdk\outputs\动捕控制中心\vehicles.json</pre></div>
+ <ol><li>先在资料区填入 B1 的真实 IP、刚体 ID、刚体名称和用户名，点击“更新下方命令与配置草稿”。</li><li>点击下方“下载车辆登记草稿”。若当前配置仍只有 A1，这份草稿保留现有 A1，再增加 B1；若已经添加其他车辆，必须合并，不能覆盖掉它们。</li><li>两车先停车并确认停稳。保留原 <code>vehicles.json</code> 的备份，再用草稿中的内容更新真实文件。不要修改 A1 的 IP、ID 或控制权限。</li><li>重启统一程序以重读登记；若它持有车辆连接，重启会结束该连接，应在停车后进行。重新打开页面，切换“1v1”。</li><li>期望出现 A1 和 B1 两个位置；B1 能选中查看动捕，控制显示“尚未接入”是预期状态。</li></ol>
+ <div class="code-block"><div class="code-head">vehicles.json 草稿 · 含已有 A1 与新 B1<button data-copy="registryJson">复制</button></div><pre id="registryJson"></pre></div>
+ <div class="actions"><button id="downloadRegistry" class="primary">下载车辆登记草稿</button><button id="downloadPlan">下载多车连接规划</button></div>
+ <p class="caption">下载文件不会修改正在运行的系统。B1 的 control_enabled=false 是有意设置：当前程序仍只有 A1 的控制通路；不能改成 true 就当作已经完成。</p>
+ <div class="expected"><strong>本步完成标志：</strong>“1v1”视图能区分 A1 / B1 和各自动捕状态；未绑定控制的 B1 不会把命令发给 A1。</div>
+ <label class="check"><input type="checkbox" data-check="registry"><span>登记已合并并重读，A1 / B1 对应正确，没有开启未实现的 B1 控制。</span></label>
+</section>
+
+<section id="drive">
+ <div class="section-head"><span class="step-number">07</span><div><h2>多车控制改造完成后，再逐车验收</h2><p>本节是后续实施顺序；当前双车控制尚未交付，不要把下面的规划当成已可运行的按钮。</p></div></div>
+ <div class="card"><h3 style="margin-top:0">需要我在软件中完成的内容</h3><ul class="soft-list"><li>把 A1 的固定地址、刚体 ID 和 ROS 域改为逐车配置，分别部署、核对身份与串口。</li><li>每车一条独立 SSH 会话、本机转发端口和令牌；原后端可以在各车的 127.0.0.1:18876 监听，本机端口分别使用 18876、18881 等。</li><li>将固定的浏览器来源、焦点桥接、凭据索引和活动会话文件改为每车独立，不互相覆盖。</li><li>选择 B1 后只路由到 B1；掉线和保护只影响对应车辆，不冒用 A1 的连接。</li><li>明确“当前车停止”与“全部已连接车辆紧停”，显示逐车确认结果。现有顶部按钮只针对当前已连接车，不能当成双车全局急停。</li><li>人工驾驶只有当前目标获得操作心跳；以后自动策略由独立的逐车控制器持有心跳和指令权，不靠切换浏览器标签维持多车运动。</li></ul></div>
+ <h3>第一轮：只验收 B1</h3>
+ <ol><li>A1 保持停机 / 不可运动，B1 周围留出可控测试空间，有人看护并明确现场停机方式。</li><li>先检查 B1 里程计、保护、身份与零速，确认选中的目标是 B1。新车先用 <strong>0.10 m/s、0.30 秒</strong>的短动作建议值，是否适合仍以该车现场表现为准。</li><li>依次验证前进、停止、后退、左右弧线；方向都以车头为准。每次停稳再做下一项，不同时提交多个动作。</li><li>验证软件紧停锁定、解除后不自动运动、断开输入后不续跑。不要用关闭电源的方式替代全部测试；实体停机方法按厂家规定执行。</li><li>观察 A1 始终不响应 B1 指令。任何一台误动，立即停止测试并检查域、话题和路由绑定。</li></ol>
+ <h3>第二轮：两车都在线，交替测试</h3>
+ <p>先 A1 短动、B1 静止；再 B1 短动、A1 静止。确认选择切换、分别停止、全部紧停和一车断联时另一车的行为均符合设计。通过后才安排两车同时低速运动，避免一开始就追逐、碰撞或高速交会。</p>
+ <div class="note">当前 2 m/s 是已开放的面板上限，不是对新车、双车或十车的统一安全速度。新增车不继承 A1 的方向、转弯半径和刹停距离结论；每台车都要测量。</div>
+ <label class="check"><input type="checkbox" data-check="driving"><span>多车控制已实现且完成逐车 / 双车验收；此项不能仅凭修改 JSON 勾选。</span></label>
+</section>
+
+<section id="scale">
+ <div class="section-head"><span class="step-number">08</span><div><h2>从 1v1，按同一规则扩到 5v5</h2><p>1v1 是 2 辆车；3v3 是 6 辆；5v5 是 10 辆。每次新增只增加一条完整身份链。</p></div></div>
+ <div class="actions no-print" role="group" aria-label="查看车辆规模"><button data-mode="1v1" class="primary" aria-pressed="true">1v1 · 2 辆</button><button data-mode="3v3" aria-pressed="false">3v3 · 6 辆</button><button data-mode="5v5" aria-pressed="false">5v5 · 10 辆</button></div>
+ <div class="table-wrap"><table><thead><tr><th>队伍位置</th><th>IP / 刚体</th><th>ROS 域规划</th><th>本机端口规划</th><th>当前状态</th></tr></thead><tbody id="fleetRows"></tbody></table></div>
+ <p class="caption">表中只有 A1 属于已验证配置；B1 为你填写的接入资料，其余为待分配。后续端口和域只是建议规划，不会自动写入软件。刚体 ID 不能按车辆序号推算。</p>
+ <div class="roadmap">
+  <div class="card"><span class="num">PHASE 01 · 1v1</span><h3>先解决两车互不干扰</h3><p>验证身份绑定、独立心跳、单车停车、全部紧停和动捕位姿对应。然后完成场地坐标与车体朝向标定。</p></div>
+  <div class="card"><span class="num">PHASE 02 · 3v3</span><h3>在六车负载下复测</h3><p>逐车重复验收，再测六车在线的响应延迟、丢包、动捕遮挡、全局停车与场地间距。不能把两车通过当成六车通过。</p></div>
+  <div class="card"><span class="num">PHASE 03 · 5v5</span><h3>再开放十车策略</h3><p>复测十车负载、每车独立失效处理、场地边界与日志；最后接比赛规则、策略调度和回放，不用浏览器焦点充当自动比赛调度器。</p></div>
+ </div>
+ <h3>每加一辆，都重复这张清单</h3>
+ <div class="table-wrap"><table><thead><tr><th>必须唯一 / 独立</th><th>核对方法</th></tr></thead><tbody><tr><td>实体标签、车辆 ID、队伍位置</td><td>标签与登记表逐项对应，不能重复。</td></tr><tr><td>IP 与无线 MAC</td><td>查真实分配与 DHCP 保留，不复制另一台的地址。</td></tr><tr><td>刚体 ID / 名称 / 标记架</td><td>逐车手动移动及遮挡，排除串号。</td></tr><tr><td>控制连接、令牌、凭据、端口</td><td>分别断开其中一辆，其他车辆不会被错误复用或接管。</td></tr><tr><td>ROS 域和进程启动环境</td><td>驱动、保护、桥接与诊断全部使用这辆车的域。</td></tr><tr><td>停车保护、运动参数与几何尺寸</td><td>每车独立测试，记录速度、转向、刹停距离和车体占用。</td></tr></tbody></table></div>
+ <div class="note amber">SDK 组播保持现状；是否需要额外网络优化，要看两车、六车、十车的实测负载。不要单凭 Wi-Fi 信号格数、标称速率或“都能 Ping 通路由器”判定多车链路稳定。</div>
+ <label class="check"><input type="checkbox" data-check="scale"><span>已理解扩车规则：每车独立接入和验收；当前规模切换仅用于教程规划。</span></label>
+</section>
+
+<section id="trouble">
+ <div class="section-head"><span class="step-number">09</span><div><h2>按现象查，不盲目重装</h2><p>先区分网络、认证、驱动、动捕和控制绑定，才能少走弯路。</p></div></div>
+ <details><summary>能 Ping 路由器，但联想电脑连不上 B1</summary><p>分别测“联想 → B1 的 22 端口”和“B1 → 联想 192.168.31.29”。先核对 B1 实际 IP、是否刚启动、是否连入访客网络、设备隔离及 SSH 监听。相同 SSID 不保证互通；不同频段名也不一定是不通的原因。</p><p>当远程完全不可达时，软件无法凭空启动车端 SSH；可先从本机路由、地址和现有远程通道排查，首次配置或所有远程入口都不可用时才需要现场操作。</p></details>
+ <details><summary>SSH 密码一直不对 / 超时 / 没反应</summary><p>确认用户名与 B1 用户密码。密码输入没有字符回显正常；<code>Permission denied</code> 表示认证被拒；<code>Connection timed out</code> 表示没有及时建立连接；<code>Connection refused</code> 通常表示地址可达但端口没监听或被主动拒绝。不要为解决超时去改密码或禁用身份核对。</p></details>
+ <details><summary>新车刚开机，网页连上了但驱动未就绪</summary><p>等明确的启动或错误结果，核对厂家驱动、自启服务、串口和通信域。现有 A1 启动器有条件启动厂家驱动的逻辑，但 B1 仍要核实配置；不要反复再开第二个驱动。</p></details>
+ <details><summary>能看到 B1 的动捕，但不能驾驶 B1</summary><p>当前属于预期：接收器可以读多个刚体，但控制连接仍固定 A1。只改名称或 <code>control_enabled=true</code> 不够，须完成本教程第 07 节的软件改造，再做实车验收。</p></details>
+ <details><summary>发 B1 的指令，A1 也有反应</summary><p>立即停车并停止双车测试。检查两车是否同域且共用 /cmd_vel、已有驱动是否仍在原域、网页目标是否误复用 A1 的令牌或端口、刚体是否错绑。不要靠“先关另一辆车”长期绕过。</p></details>
+ <details><summary>第二辆车的坐标跳变、互换或静止不更新</summary><p>检查标记架是否松动、几何是否太相似、刚体选择是否混入另一辆车的标记、遮挡和反光干扰。检查资产名称与实际 ID，识别失效占位值及过期状态。当前网页不能仅凭一直显示的数字证明定位实时有效。</p></details>
+ <details><summary>一开多辆车就卡，单车正常</summary><p>依次记录 1、2、6、10 辆在线时各车的状态响应和掉线，核对是否重复启动控制程序、是否反复重连、无线网络与组播流量是否拥堵。先保留现有可用网络配置，用数据定位；不要一次同时改网段、广播方式、密码和驱动。</p></details>
+ <details><summary>设置了 ROS_DOMAIN_ID=5，怎么还不对？</summary><p>export 仅作用于当前 shell 和之后由它启动的子进程，不会改变已经运行的驱动、systemd 服务或另一个 SSH 窗口。检查实际进程的启动环境、开机服务和旧 ROS CLI daemon；完整配置应由逐车启动器统一传入，不靠手动记忆。</p></details>
+</section>
+
+<section id="handover">
+ <div class="section-head"><span class="step-number">10</span><div><h2>留下这些资料，就能继续接第二辆</h2><p>只提供车辆身份和检查结果，不需要把密码写进文档。</p></div></div>
+ <div class="card"><div class="code-block" style="margin-top:0"><div class="code-head">第二辆车接入记录<button data-copy="handoverText">复制</button></div><pre id="handoverText"></pre></div><div class="actions"><button class="primary" id="downloadRecord">下载当前接入记录</button><a class="button" href="#prepare">返回修改资料</a></div><div id="actionStatus" class="status-live" role="status" aria-live="polite"></div><p class="caption">完成记录由你手动勾选；教程不检测网络、不执行 SSH、不修改真实配置，也不控制车辆。</p></div>
+ <p>下一次实际实施可按这个范围推进：<strong>“新增 B1，保留 A1 已有控制；先完成两车动捕，再实现独立控制连接、域隔离和全部紧停，最后低速双车验收。”</strong>自动对抗还需要坐标标定、边界、位姿过期停车与比赛规则，作为下一阶段单独完成。</p>
+</section>
+<footer class="footer"><div>R550 多车接入教程 · 2026-11-21<br>基于本工作区现有文件核对 · 本页无外部依赖 / 网络请求</div><div>保留 A1 · 单独接 B1 · 逐车验收<br>本页不包含系统密码，不构成加密或保密认证</div></footer>
+</main></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fields=['robotIp','robotUser','bodyId','bodyName','robotMac','robotSsid'];
+const dataKey='r550-onboarding-b1-v1',checkKey='r550-onboarding-checks-v1';
+let params=null,mode='1v1';
+const slots=[['A',1,4,18876],['B',1,5,18881],['A',2,6,18882],['B',2,7,18883],['A',3,8,18884],['B',3,9,18885],['A',4,10,18886],['B',4,11,18887],['A',5,12,18888],['B',5,13,18889]];
+function readFields(){return Object.fromEntries(fields.map(id=>[id,$(id).value.trim()]))}
+function validIp(ip){const p=ip.split('.');return p.length===4&&p.every(s=>/^\d{1,3}$/.test(s)&&String(Number(s))===s&&Number(s)<=255)}
+function issues(p,complete=false){
+ const e=[];
+ if(p.robotIp&&!validIp(p.robotIp))e.push('B1 IP 不是有效 IPv4。');
+ if(p.robotIp&&validIp(p.robotIp)&&(!p.robotIp.startsWith('192.168.31.')||['0','255','1','29','212','231'].includes(p.robotIp.split('.')[3])))e.push('当前规划要求 B1 使用本局域网未占用的 192.168.31.x 地址；不可填写网关、电脑、A1、星影或网络/广播地址。');
+ if(p.robotUser&&!/^[a-z_][a-z0-9_-]*[$]?$/.test(p.robotUser))e.push('用户名请填实际 Linux 用户名，只用常见字母、数字、下划线或短横线。');
+ if(p.bodyId&&(!/^\d+$/.test(p.bodyId)||!Number.isSafeInteger(Number(p.bodyId))||Number(p.bodyId)>2147483647||Number(p.bodyId)<=12))e.push('本教程按新增刚体流程：ID 应为星影实际分配的非负整数；当前 0–12 已有资产，不当作新 ID 使用。');
+ if(p.robotMac&&!/^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i.test(p.robotMac))e.push('MAC 格式应类似 AA:BB:CC:DD:EE:FF。');
+ if(p.robotMac&&p.robotMac.replace(/-/g,':').toUpperCase()==='C8:8A:D8:BE:EC:69')e.push('这条 MAC 属于 A1，请填写 B1 实际 MAC。');
+ if(p.bodyName.length>80||/[\r\n]/.test(p.bodyName))e.push('刚体名称请使用不超过 80 字符的单行文字。');
+ if(/[\r\n]/.test(p.robotSsid))e.push('Wi-Fi 名称请使用单行文字。');
+ if(complete)for(const id of ['robotIp','robotUser','bodyId','bodyName'])if(!p[id])e.push(({robotIp:'B1 IP',robotUser:'用户名',bodyId:'刚体 ID',bodyName:'刚体名称'})[id]+'还未填写。');
+ return e;
+}
+function psQuote(s){return "'"+s.replace(/'/g,"''")+"'"}
+function shQuote(s){return "'"+s.replace(/'/g,"'\\''")+"'"}
+function registry(p){return {default_mode:'1v1',vehicles:[{id:'r550_31212',name:'R550 · 31212',rigid_body_id:12,rigid_body_name:'31212',team:'A',slot:1,robot_ip:'192.168.31.212',username:'wheeltec',control_enabled:true},{id:'r550_b1',name:'R550 · B1',rigid_body_id:p.bodyId?Number(p.bodyId):'待填写实际数字 ID',rigid_body_name:p.bodyName||'待填写实际刚体名称',team:'B',slot:1,robot_ip:p.robotIp||'待填写实际 IP',username:p.robotUser||'待填写实际用户名',control_enabled:false}]}}
+function fleetPlan(p){return {document_type:'proposal_not_runtime_configuration',date:'2026-11-21',note:'只有 A1 控制已接入；端口和通信域为多车改造规划，不能直接导入当前程序。',vehicles:slots.map(([team,slot,domain,port],i)=>({team,slot,ros_domain_id_proposed:domain,local_control_port_proposed:port,robot_ip:i===0?'192.168.31.212':i===1?(p.robotIp||null):null,rigid_body_id:i===0?12:i===1&&p.bodyId?Number(p.bodyId):null,control_implemented:i===0}))}}
+function makeRecord(p){const checked=[...document.querySelectorAll('[data-check]')].filter(n=>n.checked).map(n=>n.dataset.check);return 'B1 第二辆 R550 接入记录\n日期：2026-11-21\n\n实体标签：B1\n实际 IP：'+(p.robotIp||'未填')+'\nSSH 用户名：'+(p.robotUser||'未填')+'\n无线 MAC：'+(p.robotMac||'未填')+'\nWi-Fi 名称：'+(p.robotSsid||'未填')+'\n实际刚体 ID：'+(p.bodyId||'未填')+'\n实际刚体名称：'+(p.bodyName||'未填')+'\n规划 ROS_DOMAIN_ID：5（是否实施需另行核实）\n规划本机端口：18881（当前未实现）\n\nA1 保持：192.168.31.212 / 刚体 12 / 31212 / 域 4 / 18876\n当前 B1 控制权限：关闭；仅生成登记草稿\n手动勾选完成项：'+(checked.join(', ')||'无')+'\n\n待补充：SSH 连接结果、驱动是否自启、ROS 版本、动捕人工位移/遮挡结果。\n多车控制未由本教程实现。请勿在本记录中填写密码。'}
+function renderFleet(){const n=Number(mode[0]);const rows=[];for(const [team,slot,domain,port]of slots.filter(s=>s[1]<=n)){const isA=team==='A'&&slot===1,isB=team==='B'&&slot===1;const row=document.createElement('tr');const values=[team+slot,isA?'192.168.31.212 / 12 · 31212':isB?((params.robotIp||'实际 IP 待填')+' / '+(params.bodyId||'ID 待填')+' · '+(params.bodyName||'名称待填')):'待分配真实 IP 与刚体',String(domain),String(port),isA?'控制已接入':isB?'登记 / 控制待实施':'规划空位'];for(const v of values){const td=document.createElement('td');td.textContent=v;row.appendChild(td)}rows.push(row)}$('fleetRows').replaceChildren(...rows)}
+function render(){
+ const p=readFields();params=p;const e=issues(p);$('formError').textContent=e.join(' ');
+ const ip=p.robotIp&&validIp(p.robotIp)?p.robotIp:'B1_IP_请先填写';const user=p.robotUser&&/^[a-z_][a-z0-9_-]*[$]?$/.test(p.robotUser)?p.robotUser:'B1_USER_请先填写';
+ $('sshCheck').textContent='ping '+ip+'\nTest-NetConnection -ComputerName '+psQuote(ip)+' -Port 22';
+ $('sshLogin').textContent='ssh '+psQuote(user+'@'+ip);
+ $('wifiJoin').textContent='nmcli --ask device wifi connect '+shQuote(p.robotSsid||'请填写实际 Wi-Fi 名称');
+ $('registryJson').textContent=JSON.stringify(registry(p),null,2);$('handoverText').textContent=makeRecord(p);
+ document.querySelectorAll('[data-val]').forEach(el=>el.textContent=p[el.dataset.val]||'尚未填写');renderFleet();
+ $('downloadRegistry').disabled=issues(p,true).length>0;
+ document.querySelectorAll('[data-copy]').forEach(button=>{const id=button.dataset.copy;button.disabled=(['sshCheck','sshLogin'].includes(id)&&(!p.robotIp||!p.robotUser||e.length>0))||(id==='registryJson'&&issues(p,true).length>0)||(id==='wifiJoin'&&/[\r\n]/.test(p.robotSsid));});
+}
+function notify(s){$('actionStatus').textContent=s}
+function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('已生成下载：'+name+'。没有修改真实配置或连接车辆。')}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const value=$(b.dataset.copy).textContent;try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(value);const old=b.textContent;b.textContent='已复制';setTimeout(()=>b.textContent=old,1800)}catch(e){const sel=window.getSelection();const range=document.createRange();range.selectNodeContents($(b.dataset.copy));sel.removeAllRanges();sel.addRange(range);notify('浏览器未允许自动复制，已选中文字，请按 Ctrl+C。')}}));
+fields.forEach(id=>$(id).addEventListener('input',render));
+$('applyParams').addEventListener('click',()=>{render();notify(issues(params).length?'请先修正资料区提示。':'已更新示例；未填真实信息的部分仍保留占位符，不会执行命令。')});
+$('saveParams').addEventListener('click',()=>{render();if(issues(params).length){notify('请先修正资料区提示，再保存。');return}try{localStorage.setItem(dataKey,JSON.stringify(params));notify('非密码资料已保存到当前浏览器；没有保存任何密码。')}catch(e){notify('此浏览器不允许本地保存，仍可下载接入记录。')}});
+$('clearParams').addEventListener('click',()=>{try{localStorage.removeItem(dataKey);localStorage.removeItem(checkKey)}catch(e){}for(const id of fields)$(id).value=id==='robotUser'?'wheeltec':id==='robotSsid'?'AMOV-WIFI':'';document.querySelectorAll('[data-check]').forEach(c=>c.checked=false);updateProgress(false);render();notify('已清除本教程保存的资料与勾选；未修改车辆或 Windows 保存密码。')});
+$('printPage').addEventListener('click',()=>window.print());
+$('downloadRegistry').addEventListener('click',()=>{render();if(issues(params,true).length){notify('请先填写有效的实际 IP、用户名、刚体 ID 和名称。');return}download('B1_车辆登记草稿_合并前先备份.json',JSON.stringify(registry(params),null,2),'application/json;charset=utf-8')});
+$('downloadPlan').addEventListener('click',()=>{render();if(issues(params).length){notify('请先修正资料区提示。');return}download('R550_多车连接规划_非运行配置.json',JSON.stringify(fleetPlan(params),null,2),'application/json;charset=utf-8')});
+$('downloadRecord').addEventListener('click',()=>{render();download('B1_接入记录_不含密码.txt',makeRecord(params),'text/plain;charset=utf-8')});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>{x.classList.toggle('primary',x===b);x.setAttribute('aria-pressed',String(x===b))});renderFleet()}));
+function updateProgress(save=true){const all=[...document.querySelectorAll('[data-check]')],done=all.filter(c=>c.checked);$('progressText').textContent='完成记录 '+done.length+' / '+all.length;$('progressBar').style.width=(done.length/all.length*100)+'%';if(save){try{localStorage.setItem(checkKey,JSON.stringify(done.map(c=>c.dataset.check)))}catch(e){}}if(params)$('handoverText').textContent=makeRecord(params)}
+document.querySelectorAll('[data-check]').forEach(c=>c.addEventListener('change',()=>updateProgress()));
+try{const saved=JSON.parse(localStorage.getItem(dataKey)||'null');if(saved&&typeof saved==='object')for(const id of fields)if(typeof saved[id]==='string')$(id).value=saved[id];const checks=JSON.parse(localStorage.getItem(checkKey)||'[]');if(Array.isArray(checks))document.querySelectorAll('[data-check]').forEach(c=>c.checked=checks.includes(c.dataset.check))}catch(e){}
+render();updateProgress(false);
+</script>
+</body>
+</html>
