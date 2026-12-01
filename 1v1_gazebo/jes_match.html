@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JES 1v1 自主对局</title>
+<style>
+:root{color-scheme:dark;--bg:#0b131d;--panel:#131f2d;--border:#2a3d51;--text:#e7eff7;--muted:#a0b2c6;--mint:#76e4c5;--red:#ff8290;--blue:#84c4ff;--amber:#ffce82}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{margin:0;background:radial-gradient(ellipse at 18% 0,#173244,var(--bg) 55%);color:var(--text);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1360px;margin:auto;padding:26px clamp(12px,4vw,36px) 44px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:var(--muted)}h1{font-size:clamp(24px,4vw,34px);margin:0}h2{font-size:16px;margin:0}p{margin:6px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:16px;margin-top:16px;align-items:start}
+.panel{min-width:0;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:14px}
+canvas{display:block;width:100%;height:clamp(310px,56vh,590px);background:#0b1622;border:1px solid var(--border);border-radius:11px;margin-top:10px}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.score{background:#0c1723;border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:13px}
+.score strong{font:600 24px Consolas,monospace;margin-right:7px}.red{color:var(--red)}.blue{color:var(--blue)}
+.score-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.pose-readout{font:600 13px/1.6 Consolas,"Microsoft YaHei",monospace;color:var(--text);font-variant-numeric:tabular-nums}
+.referee-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.referee-links a{color:var(--mint);text-underline-offset:3px}
+.referee-links [aria-current]{color:var(--text);font-weight:600}
+.small{font-size:12px;color:var(--muted)}.state{color:var(--mint)}.warning{color:var(--amber)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{border:1px solid #405872;border-radius:8px;padding:8px 11px;background:#22374c;color:var(--text);font:inherit;cursor:pointer}
+select{border:1px solid #405872;border-radius:8px;padding:7px 9px;background:#22374c;color:var(--text);font:inherit}
+button.primary{background:#174e47;border-color:#327866}button.stop{background:#652d39;border-color:#ad5968}
+button:disabled{opacity:.44;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.check{display:flex;align-items:baseline;gap:7px;font-size:13px;margin:12px 0}.check input{accent-color:var(--mint)}
+.proposal{min-height:58px;padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:#0d1926}
+.events{max-height:210px;overflow:auto;padding-left:20px;color:var(--muted);font-size:12px}.events li{padding:3px 0}
+@media(max-width:810px){.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.panel{padding:10px}.score{padding:7px}.score strong{font-size:20px}.pose-readout{font-size:12px}}
+</style>
+<link rel="stylesheet" href="/view-switch.css">
+</head>
+<body>
+<main>
+ <header>
+  <h1>JES 1v1 自主对局</h1>
+  <nav class="view-switch" aria-label="控制中心视图"><a href="/mocap/">动捕＋单车</a><a href="/dual/">双车同屏</a><a href="/referee/" aria-current="location">1v1 裁判</a></nav>
+ </header>
+ <nav class="referee-links small" aria-label="1v1 视图"><a href="/referee/">手动裁判</a><span aria-hidden="true">/</span><span aria-current="page">JES 自主对局</span></nav>
+ <div class="grid">
+  <section class="panel">
+   <div class="row"><div><h2>场地坐标</h2><span class="small" id="fieldSize">+X 向右，+Y 向上</span></div><span class="small" id="mocap">等待动捕</span></div>
+   <div class="scoreboard">
+    <div class="score"><div class="score-head"><span class="red">A1 · 31212</span><span><strong id="score13">0</strong>分 <span class="small" id="time13">0.0 秒</span></span></div><div id="xy13" class="pose-readout">X — · Y —</div><div id="heading13" class="small">航向 —</div><div id="action13" class="small">等待开局</div></div>
+    <div class="score"><div class="score-head"><span class="blue">B1 · 31181</span><span><strong id="score17">0</strong>分 <span class="small" id="time17">0.0 秒</span></span></div><div id="xy17" class="pose-readout">X — · Y —</div><div id="heading17" class="small">航向 —</div><div id="action17" class="small">等待开局</div></div>
+   </div>
+   <canvas id="arena" aria-label="米制场地坐标图，显示双车位姿、赛道和目标检查点"></canvas>
+   <p class="small">虚线框是起步区，亮边圆点是当前目标，灰色区域隔开两条赛道。</p>
+  </section>
+  <section class="panel">
+   <div class="row"><h2 id="phase">等待开局</h2><button id="stop" class="stop" disabled>双方停车</button></div>
+   <p id="connections" class="small">等待车辆连接状态</p>
+   <p id="status" class="state" role="status">可用「双车归位」将两车移入各自起步区，车头朝场地 +Y。</p>
+   <div class="row"><label class="small" for="mode">对抗模式
+    <select id="mode"><option value="duel">攻防回合</option><option value="race">双车抢点</option></select>
+   </label><span id="role" class="small">A1 先攻，随后轮换</span></div>
+   <label class="check"><input type="checkbox" id="supervised" disabled>我已确认双车停稳、场地净空，并会在现场监督</label>
+   <div class="actions"><button id="position" disabled>双车归位</button><button id="begin" class="primary" disabled>开始自主对局</button><button id="resume" class="primary" hidden disabled>继续本轮</button><button id="reset" disabled>新对局</button></div>
+   <p class="small" id="rules">攻防回合中，进攻方抢占目标区得 2 分，守方先到对应拦截区得 2 分，同时到达各得 1 分。双方始终在各自安全赛道内运行，进攻方每轮轮换。</p>
+   <div class="row"><h2>对局记录</h2><button id="export" disabled>导出 JSON</button></div>
+   <ol id="events" class="events" reversed></ol>
+  </section>
+ </div>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const bodies = [13,17];
+const side = {13:'A1',17:'B1'};
+const color = {13:'#ff8290',17:'#84c4ff'};
+const wrap = a => Math.atan2(Math.sin(a),Math.cos(a));
+const foreground = () => !document.hidden && document.hasFocus();
+const visitedPoints = {13:[],17:[]};
+const visitedZones = {13:[],17:[]};
+const scores = {13:0,17:0};
+const times = {13:0,17:0};
+const events = [];
+let config, fleet = new Map(), matchCars = new Map(), poses = {}, frameAt = -Infinity, frame = null;
+let round = null, pendingProposal = null, completed = 0, phase = 'idle', result = null, dispatching = false;
+let mode = 'duel', attacker = 13;
+let roundMinSeparation = Infinity, matchMinSeparation = Infinity;
+const LINK_GRACE_MS = 800;
+const LEASE_POLL_MS = 130;
+const STATUS_MAX_AGE_MS = 280;
+const MOCAP_MAX_AGE_MS = 300;
+const MOVING_MOCAP_MAX_AGE_MS = 430;
+const linkFailures = new Map();
+const statusAt = {}, statusToken = {};
+const stopRequests = new Map(), stopped = new Set();
+const statusByBody = {};
+let stopCycle = 0, retryRound = false, stopReason = '', planAttempt = 0;
+let positioning = null;
+let message = '可用「双车归位」将两车移入各自起步区，车头朝场地 +Y。';
+
+async function request(path, options = {}) {
+ let response;
+ try {
+  response = await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(900),...options});
+ } catch (error) {
+  throw Object.assign(Error(error.name==='TimeoutError'?'车辆或控制中心响应超时':'无法连接控制中心'),{connectionLost:true});
+ }
+ if (!response.headers.get('Content-Type')?.includes('application/json'))
+  throw Object.assign(Error(response.status>=500?'控制中心暂不可用':'请重启动捕控制中心，加载 JES 自主对局接口。'),{status:response.status});
+ const data = await response.json();
+ if (!response.ok) throw Object.assign(Error(data.error || '服务暂不可用'),{status:response.status});
+ return data;
+}
+
+function log(text, details = {}) {
+ const item = document.createElement('li');
+ item.textContent = text;
+ el('events').prepend(item);
+ events.push({at:new Date().toISOString(),round:completed+1,frame,text,...details});
+}
+
+function vehicleRequest(car, operation, options = {}) {
+ return request('/api/fleet/'+car.id+'/'+operation,{
+  method:operation==='status'?'GET':'POST',
+  headers:{Authorization:'Bearer '+car.token},...options
+ });
+}
+
+function fieldProblem(requireLanes=true,maxAge=MOCAP_MAX_AGE_MS) {
+ if (!config || performance.now()-frameAt > maxAge) return '等待新鲜的星影全局位姿';
+ for (const body of bodies) {
+  if (!Number.isFinite(config.cars[body].heading)) return side[body]+' 航向标定待确认';
+  const p = poses[body], [low,high] = config.cars[body].lane;
+  if (!p) return side[body]+' 刚体未有效追踪';
+  if (requireLanes && !low.every((value,i)=>value<=p[i] && p[i]<=high[i])) return side[body]+' 定位点不在各自赛道内';
+ }
+ return '';
+}
+
+function setupProblem() {
+ const problem = fieldProblem(false);
+ if (problem) return problem;
+ for (const body of bodies) {
+  const car = fleet.get(body);
+  if (!car?.connected || !car.token) return side[body]+' 车辆未连接';
+ }
+ return '';
+}
+
+function atStart(body, distanceLimit=.17, headingLimit=36) {
+ const [x,y,yaw] = poses[body], [sx,sy] = config.cars[body].start;
+ return Math.hypot(x-sx,y-sy)<=distanceLimit && Math.abs(wrap(yaw-Math.PI/2))<=headingLimit*Math.PI/180;
+}
+
+function startProblem() {
+ const problem = setupProblem() || fieldProblem();
+ if (problem) return problem;
+ for (const body of bodies) {
+  if (!atStart(body))
+   return side[body]+' 须进入虚线框中央附近，车头朝场地 +Y';
+ }
+ return '';
+}
+
+function checkActiveField() {
+ if (!active()) return;
+ if (!foreground()) {
+  stopMatch('对局页面离开前台');
+  return;
+ }
+ const executing = phase==='moving' || dispatching;
+ const problem = fieldProblem(phase!=='positioning',executing ? MOVING_MOCAP_MAX_AGE_MS : MOCAP_MAX_AGE_MS);
+ if (problem) stopMatch(problem,performance.now()-frameAt>MOCAP_MAX_AGE_MS || bodies.some(body=>!poses[body]) ||
+  problem.includes('定位点不在各自赛道内'));
+}
+
+function readPose(row, car) {
+ const xyz = row?.position_m, q = row?.quaternion_xyzw;
+ if (row?.fresh_pose_valid !== true || !Array.isArray(xyz) || xyz.length !== 3 ||
+     !Array.isArray(q) || q.length !== 4 ||
+     ![...xyz,...q].every(Number.isFinite) || Math.abs(Math.hypot(...q)-1) > .05) return null;
+ const [qx,qy,qz,qw] = q;
+ const dx = xyz[0]-config.origin[0], dy = xyz[1]-config.origin[1];
+ const xy = config.matrix.map(([a,b])=>a*dx+b*dy);
+ const yaw = Math.atan2(2*(qw*qz+qx*qy),1-2*(qy*qy+qz*qz));
+ const heading = Number.isFinite(car.heading) ? wrap(yaw+car.heading-config.azimuth) : null;
+ return [...xy,heading];
+}
+
+async function pollMocap() {
+ const requested = performance.now();
+ try {
+  const sample = await request('/api/mocap/status',{signal:AbortSignal.timeout(350)});
+  const age = 1000*sample.frame_age_seconds;
+  if (!sample.fresh || !Number.isInteger(sample.frame_number) || !Number.isFinite(age) ||
+      age < 0 || performance.now()-requested+age > MOCAP_MAX_AGE_MS) throw Error('位姿过期');
+  frame = sample.frame_number;
+  frameAt = requested-age;
+  poses = Object.fromEntries(bodies.map(body => {
+   const car = config.cars[body];
+   const row = sample.rigid_bodies.find(b=>b.id===body && b.name===car.name);
+   return [body,readPose(row,car)];
+  }));
+  if (poses[13] && poses[17]) {
+   const separation = Math.hypot(poses[13][0]-poses[17][0],poses[13][1]-poses[17][1]);
+   matchMinSeparation = Math.min(matchMinSeparation,separation);
+   if (active()) roundMinSeparation = Math.min(roundMinSeparation,separation);
+  }
+ } catch {
+  // Keep the most recent frame only for its original freshness window.
+ } finally {
+  checkActiveField();
+  render();
+  setTimeout(pollMocap,90);
+ }
+}
+
+function availableZones(body) {
+ const count = config?.duel?.rounds || config?.cars?.[body]?.checkpoints?.length || 0;
+ return Array.from({length:count},(_,i)=>i).filter(i=>!visitedZones[body].includes(i));
+}
+
+async function pollFleet() {
+ try {
+  const data = await request('/api/fleet',{signal:AbortSignal.timeout(1500)});
+  fleet = new Map(data.vehicles.map(car=>[car.rigid_body_id,car]));
+ } catch {
+  fleet.clear();
+ } finally {
+  render();
+  setTimeout(pollFleet,1000);
+ }
+}
+
+const active = () => ['arming','planning','moving','between','positioning'].includes(phase);
+const retryableLink = error => error.connectionLost===true || [408,429].includes(error.status) || error.status>=500;
+const inCurrentSession = body => {
+ const car = fleet.get(body);
+ return car?.connected && car.id===matchCars.get(body)?.id && car.token ? car : null;
+};
+const confirmedStill = state => state?.phase==='IDLE' && !state.moving && state.odom_fresh && state.guard_fresh;
+const communicationStop = reason => /页面心跳中断|动捕位姿过期|其他车辆位姿无效或过期/.test(reason || '');
+const routeStop = reason => /接近 JES 赛道边界|定位点已超出 JES 赛道|对手定位点无效或已超出其 JES 赛道|偏离规划曲线|实车偏离可跟踪路线/.test(reason || '');
+
+function sendStop(body) {
+ if (stopped.has(body) || stopRequests.has(body)) return;
+ const car = inCurrentSession(body) || matchCars.get(body);
+ if (!car) return;
+ const pending = vehicleRequest(car,'stop',{keepalive:true,signal:AbortSignal.timeout(3500)})
+  .then(()=>true,()=>false);
+ stopRequests.set(body,{car,pending});
+}
+
+function stopMatch(reason, recoverable=false) {
+ if (!active() && phase!=='stopping') return;
+ if (phase!=='stopping') {
+  phase = 'stopping';
+  retryRound = recoverable;
+  stopReason = reason;
+  stopCycle++;
+  log(reason,{kind:'stop',recoverable});
+ } else if (!recoverable && retryRound) {
+  retryRound = false;
+  stopReason = reason;
+  log(reason,{kind:'stop',recoverable:false});
+ }
+ message = stopReason+' · 等待双方停稳回执';
+ bodies.forEach(sendStop);
+ render();
+}
+
+function clearFeedback() {
+ linkFailures.clear();
+ for (const body of bodies) {
+  delete statusByBody[body];
+  delete statusToken[body];
+  statusAt[body] = performance.now();
+ }
+}
+
+async function pollStop(body) {
+ if (dispatching || stopped.has(body)) return;
+ sendStop(body);
+ const cycle = stopCycle, entry = stopRequests.get(body);
+ if (!entry) return;
+ const acknowledged = await entry.pending;
+ if (phase!=='stopping' || cycle!==stopCycle) return;
+ if (!acknowledged) {
+  stopRequests.delete(body);
+  message = stopReason+' · 正在重试 '+side[body]+' 停车确认';
+  return;
+ }
+ const state = await vehicleRequest(entry.car,'status',{signal:AbortSignal.timeout(550)}).catch(()=>null);
+ if (phase!=='stopping' || cycle!==stopCycle) return;
+ if (!state || (inCurrentSession(body)?.token || entry.car.token)!==entry.car.token) {
+  stopRequests.delete(body);
+  return;
+ }
+ if (state.phase==='FAULT' || state.estop_latched) {
+  message = side[body]+' '+(state.reason || '车端停车保护已触发')+' · 请现场检查';
+ }
+ if (!confirmedStill(state)) return;
+ stopped.add(body);
+ if (stopped.size!==bodies.length) return;
+ phase = retryRound ? 'paused' : positioning && !positioning.returnToRound ? 'idle' : 'aborted';
+ if (!retryRound) positioning = null;
+ clearFeedback();
+ message = retryRound ? (positioning ? '双方已停稳，检查现场后可继续归位。' :
+  '双方已停稳，检查现场后可继续本轮。') : stopReason+' · 双方车端已确认停稳。';
+ log(message,{kind:'settled',recoverable:retryRound});
+}
+
+function resumeProblem(requireLanes=!positioning) {
+ if (!foreground()) return '请将对局页面保持在前台';
+ const problem = fieldProblem(requireLanes);
+ if (problem) return problem;
+ for (const body of bodies) {
+  const state = statusByBody[body], car = inCurrentSession(body);
+  if (!car || car.token!==statusToken[body] || performance.now()-statusAt[body]>1000)
+   return '等待 '+side[body]+' 车端恢复响应';
+  if (state.phase==='FAULT' || state.estop_latched) return side[body]+' '+(state.reason || '请现场检查停车保护');
+  if (!confirmedStill(state) || state.health || !state.navigation_available || !positioning && !state.navigation_jes_trial)
+   return '等待 '+side[body]+' 确认停稳及导航可用';
+ }
+ return '';
+}
+
+function needsLaneRecovery() {
+ if (phase!=='paused' || positioning || fieldProblem(false)) return false;
+ const [low,high] = config.bounds;
+ return Boolean(fieldProblem() && bodies.every(body=>
+  low.every((value,i)=>value<=poses[body][i] && poses[body][i]<=high[i])));
+}
+
+function finishRound(snapshot) {
+ if (phase!=='moving' || bodies.some(body=>snapshot.moves[body].seconds===undefined)) return;
+ const delta = snapshot.moves[17].seconds-snapshot.moves[13].seconds;
+ let first, outcome = 'race';
+ if (mode === 'duel') {
+  const attackTime = snapshot.moves[attacker].seconds;
+  const defender = attacker === 13 ? 17 : 13;
+  const defendTime = snapshot.moves[defender].seconds;
+  visitedZones[attacker].push(round.zone);
+  times[attacker] += attackTime;
+  times[defender] += defendTime;
+  if (attackTime + .25 < defendTime) {
+   scores[attacker] += 2;
+   outcome = 'capture';
+   first = [attacker];
+  } else if (defendTime + .25 < attackTime) {
+   scores[defender] += 2;
+   outcome = 'defend';
+   first = [defender];
+  } else {
+   scores[13]++;
+   scores[17]++;
+   outcome = 'contested';
+   first = bodies;
+  }
+  log('第 '+(completed+1)+' 轮 · '+side[attacker]+' 进攻 '+round.zoneName+' · '+
+   (outcome==='capture'?'进攻成功':outcome==='defend'?side[defender]+' 防守成功':'同时到达'),{
+   kind:'duel_round',outcome,attacker,defender,zone:round.zone,zone_name:round.zoneName,
+   min_separation_m:Number.isFinite(roundMinSeparation)?roundMinSeparation:null,
+   decision_frame:snapshot.frame,moves:snapshot.moves
+  });
+ } else {
+  for (const body of bodies) {
+   const move = snapshot.moves[body];
+   visitedPoints[body].push(move.order[0]);
+   scores[body]++;
+   times[body] += move.seconds;
+  }
+  first = Math.abs(delta)<=.25 ? bodies : [delta>0?13:17];
+  first.forEach(body=>scores[body]++);
+  log('第 '+(completed+1)+' 轮完成 · '+(first.length===2?'并列先到':side[first[0]]+' 先到'),{
+   kind:'round',first,min_separation_m:Number.isFinite(roundMinSeparation)?roundMinSeparation:null,
+   decision_frame:snapshot.frame,moves:snapshot.moves
+  });
+ }
+ completed++;
+ pendingProposal = null;
+ const totalRounds = mode === 'duel' ? (config.duel?.rounds || 4) : config.cars[13].checkpoints.length;
+ if (completed===totalRounds) {
+  const gap = scores[13]-scores[17], seconds = times[17]-times[13];
+  const winner = gap || (Math.abs(seconds)>.25?seconds:0);
+  result = winner>0?'A1':winner<0?'B1':'平局';
+  phase = 'finished';
+  message = result==='平局'?result:result+' 获胜';
+  log(message,{kind:'finish',winner:result});
+ } else {
+  phase = 'between';
+  if (mode === 'duel') attacker = attacker === 13 ? 17 : 13;
+  message = mode === 'duel' ? '双方已停稳，攻守轮换后准备下一回合。' : '双方已停稳，正在准备下一轮。';
+  nextRoundAt = performance.now()+400;
+  readyDeadline = nextRoundAt+6000;
+ }
+}
+
+let readyDeadline = 0, nextRoundAt = 0;
+const bothReady = () => bodies.every(body=>statusByBody[body]?.ready && confirmedStill(statusByBody[body]));
+
+async function positionNext(readyAt) {
+ const operation = positioning;
+ const body = bodies.find(id=>!operation.arrived.has(id) && !atStart(id,.10,14));
+ if (body===undefined) {
+  const problem = startProblem();
+  if (problem) {
+   stopMatch('归位复核未通过 · '+problem);
+   return;
+  }
+  phase = operation.returnToRound ? 'paused' : 'idle';
+  positioning = null;
+  clearFeedback();
+  el('supervised').checked = false;
+  message = operation.returnToRound ? '双方已回到起步区。确认现场后可继续本轮原检查点。' :
+   '双方已进入起步区并对正 +Y。确认现场后可开始对局。';
+  log(message,{kind:'position_complete',poses});
+  return;
+ }
+ const car = matchCars.get(body), target = config.cars[body].start;
+ operation.move = {body,target,sentAt:readyAt};
+ message = side[body]+' 正在规划到起步区的路线，另一辆车等待。';
+ dispatching = true;
+ try {
+  const answer = await request('/api/navigation/start',{
+   method:'POST',signal:AbortSignal.timeout(8000),
+   headers:{Authorization:'Bearer '+car.token,'Content-Type':'application/json','X-R550-Vehicle':car.id},
+   body:JSON.stringify({target,speed:.20,heading_deg:90,supervised:true})
+  });
+  if (!Number.isInteger(answer.action_id)) throw Error('车端动作编号未确认');
+  if (phase!=='positioning' || positioning!==operation) return;
+  Object.assign(operation.move,{actionId:answer.action_id,acceptedAt:performance.now()});
+  message = side[body]+' 正在驶向起步区，目标航向 +Y。';
+  log(message,{kind:'position_dispatch',body,target,action_id:answer.action_id});
+ } catch (error) {
+  if (phase==='positioning') stopMatch(side[body]+' 归位启动未确认 · '+error.message,retryableLink(error) || error.status===401);
+ } finally {
+  await finishDispatch();
+  render();
+ }
+}
+
+async function finishDispatch() {
+ if (phase==='stopping') {
+  await Promise.all(Array.from(stopRequests.values(),entry=>entry.pending));
+  stopRequests.clear();
+  bodies.forEach(sendStop);
+ }
+ dispatching = false;
+}
+
+function acceptPosition(body,state,now,bothResponding) {
+ const move = positioning.move;
+ if (!move) {
+  if (!state.navigation_available) {
+   stopMatch(side[body]+' 定点移动未就绪，请检查航向标定和车辆连接');
+  } else if (bothResponding && now>=nextRoundAt && bothReady()) {
+   void positionNext(now);
+  } else if (now>readyDeadline && !linkFailures.size) {
+   stopMatch('归位前未能在就绪窗口内确认两车停稳');
+  }
+  return;
+ }
+ if (body!==move.body) {
+  if (state.moving || state.phase==='ARMING' || state.phase==='MOVING')
+   stopMatch(side[body]+' 归位等待期间出现其他移动指令');
+  return;
+ }
+ if (move.actionId===undefined) return;
+ if (now-move.sentAt>98000) {
+  stopMatch(side[body]+' 归位超时');
+  return;
+ }
+ if (state.action_id!==move.actionId) {
+  if (now-move.acceptedAt>=1200) stopMatch(side[body]+' 归位动作编号不一致');
+  return;
+ }
+ const nav = state.navigation;
+ const reason = nav?.reason || state.reason;
+ if (nav?.phase==='stopped' || state.phase==='STOPPING' && communicationStop(reason)) {
+  stopMatch(side[body]+' '+(reason || '归位途中停止'),communicationStop(reason));
+ } else if (confirmedStill(state) && nav?.phase==='reached' && atStart(body)) {
+  log(side[body]+' 已在起步区停稳',{kind:'position_reached',body,target:move.target,action_id:move.actionId});
+  positioning.arrived.add(body);
+  positioning.move = null;
+  nextRoundAt = now+500;
+  readyDeadline = nextRoundAt+6000;
+  message = '正在复核两车起步位姿。';
+ } else if (confirmedStill(state) && nav?.phase==='reached') {
+  stopMatch(side[body]+' 已停稳，但当前位置或航向未通过起步检查');
+ }
+}
+
+function acceptStatus(body, state, observedAt) {
+ if (state.phase==='FAULT' || state.estop_latched) {
+  stopMatch(side[body]+' '+(state.reason || '车端停车保护已触发'));
+  return;
+ }
+ const bothResponding = !linkFailures.size &&
+  bodies.every(id=>statusByBody[id] && observedAt-statusAt[id]<=STATUS_MAX_AGE_MS);
+ if (phase==='positioning') {
+  acceptPosition(body,state,observedAt,bothResponding);
+ } else if (['arming','between'].includes(phase)) {
+  if (!state.navigation_jes_trial || !state.navigation_available) {
+   stopMatch(side[body]+' 须重新连接并加载新版车端源码和航向标定');
+  } else if (bothResponding && observedAt>=nextRoundAt && bothReady()) {
+   void launchRound();
+  } else if (observedAt>readyDeadline && !linkFailures.size) {
+   stopMatch('双方车端未能在就绪窗口内确认停稳');
+  }
+ } else if (phase==='moving') {
+  const move = round.moves[body], nav = state.navigation;
+  if (observedAt-round.sentAt>38000) {
+   stopMatch('本轮等待停稳超时');
+   return;
+  }
+  if (state.action_id!==move.actionId) {
+   if (observedAt-move.acceptedAt>=1200) stopMatch(side[body]+' 车端动作编号不一致');
+   return;
+  }
+  if (state.phase==='STOPPING' || state.phase==='IDLE' && nav?.phase==='stopped') {
+   const reason = nav?.reason || state.reason;
+   const canRetry = communicationStop(reason) || routeStop(reason);
+   if (nav?.phase==='stopped' || canRetry) {
+    stopMatch(side[body]+' '+(reason || '当前段未完成'),canRetry);
+    return;
+   }
+  }
+  if (move.seconds===undefined && state.phase==='IDLE' && nav?.phase==='reached' &&
+      nav.target?.length===2 && nav.target.every((value,i)=>value===move.target[i])) {
+   move.seconds = (observedAt-round.sentAt)/1000;
+   log(side[body]+' 到达检查点 '+(move.order[0]+1),{kind:'point',body,action_id:move.actionId,
+    seconds:move.seconds,checkpoint:move.order[0]});
+  }
+  if (bothResponding) finishRound(round);
+ }
+}
+
+async function pollCar(body) {
+ checkActiveField();
+ const requestedAt = performance.now();
+ const phaseAtRequest = phase;
+ const wasActive = active();
+ const attempt = planAttempt;
+ let delay = LEASE_POLL_MS;
+ try {
+  if (phase==='stopping') {
+   delay = 300;
+   await pollStop(body);
+   return;
+  }
+  if (!wasActive && phase!=='paused') return;
+  const car = wasActive ? matchCars.get(body) : inCurrentSession(body);
+  if (!wasActive) delay = 300;
+  if (!car) return;
+  const now = performance.now();
+  const timeout = wasActive && linkFailures.has(body) ?
+   Math.max(25,Math.min(530,Math.ceil(LINK_GRACE_MS-(now-statusAt[body])))) : 530;
+  const state = await vehicleRequest(car,wasActive?'jes-lease':'status',{signal:AbortSignal.timeout(timeout)});
+  const receivedAt = performance.now();
+  if (phaseAtRequest!==phase || attempt!==planAttempt) return;
+  checkActiveField();
+  if (phaseAtRequest!==phase) return;
+  statusByBody[body] = state;
+  statusAt[body] = receivedAt;
+  statusToken[body] = car.token;
+  if (linkFailures.delete(body)) log(side[body]+' 通信恢复',{kind:'link_restored',body,
+   request_ms:Math.round(receivedAt-requestedAt),heartbeat_age_ms:state.heartbeat_age_ms});
+  if (wasActive) delay = Math.max(20,LEASE_POLL_MS-(receivedAt-requestedAt));
+  if (wasActive) acceptStatus(body,state,receivedAt);
+ } catch (error) {
+  if (phase==='paused' && phaseAtRequest==='paused') {
+   delete statusByBody[body];
+   delete statusToken[body];
+  } else if (wasActive && phaseAtRequest===phase && attempt===planAttempt) {
+   const reason = side[body]+' 通信异常 · '+error.message;
+   const now = performance.now();
+   const gap = now-statusAt[body];
+   if (error.status===401) {
+    stopMatch(side[body]+' 车辆会话已变化',true);
+   } else if (!retryableLink(error)) {
+    stopMatch(reason);
+   } else {
+    const expired = gap>=LINK_GRACE_MS;
+    if (expired || !linkFailures.has(body)) log(reason+(expired?'':' · 正在重试'),{
+     kind:expired?'link_timeout':'link_retry',body,request_ms:Math.round(now-requestedAt),
+     since_last_status_ms:Math.round(gap),http_status:error.status
+    });
+    if (expired) {
+     stopMatch(reason,true);
+     return;
+    }
+    linkFailures.set(body,reason);
+    delay = 25;
+   }
+  }
+ } finally {
+  render();
+  setTimeout(()=>pollCar(body),delay);
+ }
+}
+
+async function launchRound() {
+ if (!['arming','between'].includes(phase)) return;
+ const attempt = ++planAttempt;
+ phase = 'planning';
+ message = mode === 'duel' ? '从同一动捕帧计算进攻区和防守拦截区。' : '从同一动捕帧计算两车的下一检查点。';
+ render();
+ let sent = false;
+ try {
+  let pair, moves;
+  const retrying = pendingProposal!==null;
+  if (retrying) {
+   ({pair,moves} = structuredClone(pendingProposal));
+  } else if (mode === 'duel') {
+   const zones = availableZones(attacker);
+   if (!zones.length) throw Error('没有剩余攻防区域');
+   const query = new URLSearchParams({attacker:String(attacker),zones:zones.join(',')});
+   pair = await request('/api/jes/duel?'+query);
+   const proposal = pair.proposal;
+   moves = {
+    [attacker]: {...proposal.attack, role:'attacker', zone:proposal.zone},
+    [proposal.defender]: {...proposal.defense, role:'defender', zone:proposal.zone}
+   };
+  } else {
+   const query = new URLSearchParams();
+   for (const body of bodies) {
+    const available = config.cars[body].checkpoints.map((_,i)=>i).filter(i=>!visitedPoints[body].includes(i));
+    query.set(body,available.join(','));
+   }
+   pair = await request('/api/jes/pair?'+query);
+   moves = pair.proposals;
+  }
+  if (phase!=='planning' || attempt!==planAttempt) return;
+  checkActiveField();
+  if (phase!=='planning') return;
+  if (linkFailures.size || bodies.some(body=>performance.now()-statusAt[body]>STATUS_MAX_AGE_MS)) {
+   phase = 'between';
+   message = '等待两车通信稳定后规划本轮。';
+   return;
+  }
+  roundMinSeparation = Infinity;
+  pendingProposal = structuredClone({pair,moves});
+  round = {frame:pair.frame,moves, sentAt:performance.now(),
+   ...(mode==='duel'?{zone:pair.proposal.zone,zoneName:pair.proposal.zone_name}: {})};
+  const roundId = crypto.randomUUID().replaceAll('-','');
+  log((retrying?'从当前位置续跑原检查点 · ':mode==='duel'?'攻防同帧决策并发提交 · ':'双方同帧决策并发提交 · ')+pair.frame,
+   {kind:'dispatch',retrying,mode,attacker:mode==='duel'?attacker:undefined,decision_frame:pair.frame,
+    proposals:structuredClone(moves)});
+  const defender = attacker === 13 ? 17 : 13;
+  message = mode==='duel' ? side[attacker]+' 进攻 '+round.zoneName+'，'+side[defender]+' 驶向拦截区。' : '两车正在并行规划并接收路线。';
+  sent = dispatching = true;
+  let failed = false;
+  await Promise.all(bodies.map(async body=>{
+   const car = matchCars.get(body), move = round.moves[body];
+   try {
+    const answer = await request('/api/jes/start',{
+     method:'POST',signal:AbortSignal.timeout(6500),
+     headers:{Authorization:'Bearer '+car.token,'Content-Type':'application/json','X-R550-Vehicle':car.id},
+     body:JSON.stringify({checkpoint:move.order[0],round_id:roundId,supervised:true,
+      mode,role:mode==='duel'?move.role:'runner'})
+    });
+    move.actionId = answer.action_id;
+    move.acceptedAt = performance.now();
+   } catch (error) {
+    failed = true;
+    if (phase==='planning') stopMatch(side[body]+' 启动未确认 · '+error.message,true);
+   }
+  }));
+  if (!failed && phase==='planning') {
+   phase = 'moving';
+   message = '双方在各自赛道行驶，到点停稳后系统自动进入下一轮。';
+  }
+ } catch (error) {
+  if (phase==='planning' && attempt===planAttempt) {
+   if (!sent && retryableLink(error) && performance.now()<readyDeadline) {
+    phase = 'between';
+    nextRoundAt = performance.now()+250;
+    message = '规划接口暂时未响应，正在重试。';
+   } else {
+    stopMatch('本轮未能规划 · '+error.message,retryableLink(error));
+   }
+  }
+ } finally {
+  if (sent) await finishDispatch();
+  render();
+ }
+}
+
+function draw() {
+ const canvas = el('arena'), {width,height} = canvas.getBoundingClientRect();
+ const dpr = window.devicePixelRatio || 1;
+ const pw = Math.round(width*dpr), ph = Math.round(height*dpr);
+ if (canvas.width !== pw || canvas.height !== ph) {
+  canvas.width = pw;
+  canvas.height = ph;
+ }
+ const ctx = canvas.getContext('2d');
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,width,height);
+ if (!config || !pw || !ph) return;
+ const [[left,bottom],[right,top]] = config.bounds;
+ const scale = Math.min((width-72)/(right-left),(height-76)/(top-bottom));
+ if (scale<=0) return;
+ const originX = (width-(right-left)*scale)/2;
+ const originY = (height+(top-bottom)*scale)/2;
+ const point = ([x,y]) => [originX+(x-left)*scale,originY-(y-bottom)*scale];
+ function box(low, high, paint, dashed = false) {
+  const [x,y] = point([low[0],high[1]]);
+  ctx.strokeStyle = paint;
+  ctx.setLineDash(dashed ? [4,4] : []);
+  ctx.strokeRect(x,y,(high[0]-low[0])*scale,(high[1]-low[1])*scale);
+  ctx.setLineDash([]);
+ }
+ const [gridLeft,gridTop] = point([left,top]), [gridRight,gridBottom] = point([right,bottom]);
+ ctx.fillStyle = '#13232e';
+ ctx.fillRect(gridLeft,gridTop,gridRight-gridLeft,gridBottom-gridTop);
+ ctx.fillStyle = '#1a2837';
+ const gapLeft = config.cars[13].lane[1][0], gapRight = config.cars[17].lane[0][0];
+ ctx.fillRect(...point([gapLeft,top]), (gapRight-gapLeft)*scale,(top-bottom)*scale);
+ ctx.strokeStyle = '#2c4255';
+ ctx.fillStyle = '#a5b8ca';
+ ctx.font = '11px Segoe UI';
+ ctx.textAlign = 'center';
+ ctx.textBaseline = 'middle';
+ for (let x = Math.ceil(left); x <= right; x++) {
+  const [sx,sy] = point([x,bottom]);
+  ctx.beginPath();ctx.moveTo(sx,gridTop);ctx.lineTo(sx,sy);ctx.stroke();
+  ctx.fillText(String(x),sx,sy+15);
+ }
+ for (let y = Math.ceil(bottom); y <= top; y++) {
+  const [sx,sy] = point([left,y]);
+  ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(gridRight,sy);ctx.stroke();
+  if (y!==0) ctx.fillText(String(y),sx-16,sy);
+ }
+ ctx.fillText('X / m',(gridLeft+gridRight)/2,gridBottom+30);
+ ctx.fillText('Y / m',gridLeft-18,gridTop-20);
+ box([left,bottom],[right,top],'#63e7bc');
+ for (const body of bodies) {
+  const car = config.cars[body], paint = color[body], [sx,sy] = car.start;
+  box(...car.lane,paint);
+  box([sx-.17,sy-.17],[sx+.17,sy+.17],paint,true);
+  const status = statusByBody[body];
+  const actionId = positioning ? (positioning.move?.body===body ? positioning.move.actionId : undefined) :
+   round?.moves[body]?.actionId;
+  if (actionId!==undefined && status?.action_id===actionId && status.navigation?.path?.length>1) {
+   ctx.beginPath();
+   status.navigation.path.forEach((p,i)=>{
+    if(i)ctx.lineTo(...point(p));
+    else ctx.moveTo(...point(p));
+   });
+   ctx.strokeStyle = paint;
+   ctx.globalAlpha = .55;
+   ctx.stroke();
+   ctx.globalAlpha = 1;
+  }
+  car.checkpoints.forEach((checkpoint,i) => {
+   const [x,y] = point(checkpoint);
+   const visited = mode === 'duel' ? visitedZones[body].includes(i) : visitedPoints[body].includes(i);
+   const chosen = round?.moves[body]?.order[0] === i;
+   ctx.beginPath();
+   ctx.arc(x,y,chosen?12:9,0,Math.PI*2);
+   ctx.fillStyle = visited ? '#284053' : '#122431';
+   ctx.fill();
+   ctx.strokeStyle = chosen ? '#f8eab6' : paint;
+   ctx.stroke();
+   ctx.fillStyle = paint;
+   ctx.textAlign = 'center';
+   ctx.font = '12px sans-serif';
+   ctx.fillText(visited ? '✓' : (mode === 'duel' ? 'Z'+(i+1) : String(i+1)),x,y);
+  });
+ }
+ for (const body of bodies) {
+  const pose = poses[body];
+  if (!pose || performance.now()-frameAt>MOCAP_MAX_AGE_MS) continue;
+  const [x,y] = point(pose), paint = color[body];
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.fillStyle = paint;
+  ctx.beginPath();
+  if (Number.isFinite(pose[2])) {
+   ctx.rotate(-pose[2]);
+   ctx.moveTo(-6,-6);ctx.lineTo(18,0);ctx.lineTo(-6,6);ctx.closePath();
+  } else {
+   ctx.arc(0,0,5,0,Math.PI*2);
+  }
+  ctx.strokeStyle = '#0b131d';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = paint;
+  ctx.textAlign = x>width-45?'right':'left';
+  ctx.font = '600 12px Segoe UI';
+  ctx.fillText(side[body],x+(x>width-45?-12:12),Math.max(11,y-13));
+ }
+}
+
+
+function render() {
+ const precheck = phase==='idle'?startProblem():'';
+ const setupCheck = phase==='idle'?setupProblem():'';
+ const resumeCheck = phase==='paused'?resumeProblem():'';
+ const returnToLane = needsLaneRecovery();
+ const reconnecting = active() && linkFailures.size;
+ const fresh = Boolean(config && performance.now()-frameAt<=MOCAP_MAX_AGE_MS);
+ el('mocap').textContent = fresh ? '动捕帧 '+frame : '等待新鲜动捕';
+ el('connections').textContent = bodies.map(id=>side[id]+' '+(fleet.get(id)?.connected?'已连接':'未连接')).join(' · ');
+ el('phase').textContent = ({idle:'等待开局',arming:'检查车端',between:'等待下一轮',
+  planning:'同步规划',moving:'对局中',positioning:'双车归位',stopping:'停车中',paused:positioning?'归位暂停':'回合暂停',
+  aborted:'对局中止',finished:'对局结束'})[phase];
+ if (!positioning && (active() || phase==='paused')) el('phase').textContent += ' · 第 '+(completed+1)+' 轮';
+ el('status').textContent = reconnecting ? Array.from(linkFailures.values()).join(' · ')+' · 正在重试' :
+  (phase==='idle' && stopReason ? message :
+   precheck || (returnToLane ? resumeCheck+'，可先「归位后续局」。' : resumeCheck) || message);
+ el('status').className = phase==='stopping'||precheck||resumeCheck||reconnecting?'warning':'state';
+ el('role').textContent = mode === 'duel' ? side[attacker]+' 先攻 · 每轮攻守轮换' : '双车同时抢点';
+ el('rules').textContent = mode === 'duel' ?
+  '攻防回合中，进攻方抢占目标区得 2 分，守方先到对应拦截区得 2 分，同时到达各得 1 分。双方始终在各自安全赛道内运行，进攻方每轮轮换。' :
+  '共四轮。车端确认停稳到点各得 1 分，每轮先到者再得 1 分。裁判按收到停稳回执的时刻计时，差不超过 0.25 秒时双方各得先到奖励。同分比较累计用时。速度设定 0.20 m/s。';
+ el('begin').disabled = phase!=='idle' || Boolean(precheck) || !foreground() || !el('supervised').checked;
+ el('position').textContent = returnToLane ? '归位后续局' : '双车归位';
+ el('position').disabled = !el('supervised').checked || !foreground() ||
+  (phase==='idle' ? Boolean(setupCheck) : !returnToLane || Boolean(resumeProblem(false)));
+ el('mode').disabled = phase!=='idle';
+ el('resume').hidden = phase!=='paused';
+ el('resume').textContent = positioning ? '继续归位' : '继续本轮';
+ el('resume').disabled = phase!=='paused' || Boolean(resumeCheck) || !el('supervised').checked;
+ el('supervised').disabled = phase==='idle' ? Boolean(setupCheck) : phase!=='paused';
+ el('stop').disabled = !active() && phase!=='stopping';
+ el('reset').disabled = !['paused','aborted','finished'].includes(phase);
+ el('export').disabled = !events.length;
+ for (const body of bodies) {
+  el('score'+body).textContent = scores[body];
+  el('time'+body).textContent = times[body].toFixed(1)+' 秒';
+  const pose = fresh ? poses[body] : null;
+  el('xy'+body).textContent = pose ? `X ${pose[0].toFixed(3)} m · Y ${pose[1].toFixed(3)} m` : 'X — · Y —';
+  el('heading'+body).textContent = Number.isFinite(pose?.[2]) ? `航向 ${(pose[2]*180/Math.PI).toFixed(1)}°` : '航向 —';
+  const move = round?.moves[body];
+  el('action'+body).textContent = move ?
+   (mode === 'duel' ? (move.role==='attacker'?'进攻':'防守')+' Z'+(move.order[0]+1)+' · ' : '检查点 '+(move.order[0]+1)+' · ')+
+   (move.seconds!==undefined?'已停稳到点':
+     move.actionId!==undefined?'动作 '+move.actionId:'规划中') :
+   (statusByBody[body]?.ready?'车端已就绪':'等待开局');
+ }
+ draw();
+}
+
+el('mode').onchange = () => {
+ if (phase !== 'idle') {
+  el('mode').value = mode;
+  return;
+ }
+ mode = el('mode').value;
+ render();
+};
+el('supervised').onchange = render;
+function armFrom(cars) {
+ matchCars = new Map(cars);
+ stopRequests.clear();
+ stopped.clear();
+ clearFeedback();
+ stopReason = '';
+ nextRoundAt = performance.now();
+ readyDeadline = nextRoundAt+6000;
+}
+el('position').onclick = ()=>{
+ const returnToRound = needsLaneRecovery();
+ if (el('position').disabled || setupProblem() || !foreground() ||
+     (returnToRound && resumeProblem(false))) return;
+ armFrom(fleet);
+ positioning = {move:null,arrived:new Set(),returnToRound};
+ phase = 'positioning';
+ message = '等待两车保护、里程计和停车状态就绪，随后依次归位。';
+ log('开始双车归位',{kind:'position_start',poses});
+ render();
+};
+el('begin').onclick = ()=>{
+ if (el('begin').disabled || startProblem() || !foreground()) return;
+ armFrom(fleet);
+ phase = 'arming';
+ message = '等待两车保护、里程计和停车状态就绪。';
+ log('自主对局开始',{kind:'start',mode,attacker:mode==='duel'?attacker:undefined,poses});
+ render();
+};
+el('resume').onclick = ()=>{
+ if (el('resume').disabled || phase!=='paused' || resumeProblem()) return;
+ armFrom(bodies.map(body=>[body,inCurrentSession(body)]));
+ round = null;
+ if (positioning) {
+  positioning = {move:null,arrived:new Set(),returnToRound:positioning.returnToRound};
+  phase = 'positioning';
+  message = '正在重新检查双车归位。';
+ } else {
+  phase = 'arming';
+  message = pendingProposal ? '正在复核双车就绪状态，将从当前位置前往本轮原检查点。' :
+   '正在复核双车就绪状态，并规划本轮。';
+ }
+ log(positioning?'继续双车归位':'继续本轮 · 已完成回合和比分保留',{kind:'resume',poses});
+ render();
+};
+el('stop').onclick = ()=>stopMatch('操作员请求双方停车');
+el('reset').onclick = ()=>location.reload();
+el('export').onclick = ()=>{
+ const data = {schema:'jes-autonomous-1v1-v3',mode,attacker,phase,result,scores,times,
+  min_separation_m:Number.isFinite(matchMinSeparation)?matchMinSeparation:null,course:config,events};
+ const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const link = document.createElement('a');
+ link.href = url;
+ link.download = 'jes-1v1-'+new Date().toISOString().replaceAll(':','-')+'.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function foregroundChanged(){
+ if (!foreground()) {
+  el('supervised').checked = false;
+  if (active() || phase==='stopping' && retryRound) stopMatch('对局页面离开前台');
+ }
+ render();
+}
+window.addEventListener('blur',foregroundChanged);
+window.addEventListener('focus',foregroundChanged);
+document.addEventListener('visibilitychange',foregroundChanged);
+window.addEventListener('pagehide',()=>{if (active()) stopMatch('对局页面已关闭');});
+window.addEventListener('resize',draw);
+request('/api/jes/course').then(data=>{
+ if(data.pair_protocol!==2 || data.duel_protocol!==1)throw Error('当前控制中心尚未加载双车攻防接口，请重启后刷新本页。');
+ config = data;
+ const [[xmin,ymin],[xmax,ymax]] = config.bounds;
+ el('fieldSize').textContent = `标定内接矩形 ${(xmax-xmin).toFixed(2)} × ${(ymax-ymin).toFixed(2)} m · +X 向右，+Y 向上`;
+ void pollMocap();
+ void pollFleet();
+ bodies.forEach(body=>void pollCar(body));
+}).catch(error=>{
+ el('status').textContent = error.message;
+});
+</script>
+</body>
+</html>

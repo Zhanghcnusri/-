@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1v1 动捕裁判台</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--panel2:#182536;--line:#29394c;--text:#e8eef5;--muted:#92a4b8;--cyan:#65e5d2;--amber:#f5c16c;--red:#fa7180;--blue:#79b9ff;--green:#74e0ae}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -5%,#173b4b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1480px;margin:auto;padding:26px 24px 50px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}.eyebrow{font-size:11px;letter-spacing:2.4px;color:var(--cyan)}h1{font-size:28px;margin:3px 0 4px}h2{font-size:17px;margin:0}.sub,.muted{color:var(--muted)}.sub{margin:0;font-size:13px}.live{border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:12px;white-space:nowrap}.live.ok{color:var(--green)}.live.bad{color:var(--amber)}.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,.8fr);gap:16px;align-items:start}.panel{background:linear-gradient(145deg,#172333,#111a27);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.map-panel{padding:14px}.map-head,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.map-head{padding:4px 4px 10px}.map-head small{color:var(--muted)}canvas{display:block;width:100%;height:min(58vh,590px);min-height:340px;background:#0b1521;border:1px solid #26384b;border-radius:11px}.legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 5px 0;color:var(--muted);font-size:12px}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.metric{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#0d1724}.metric span{display:block;font-size:11px;color:var(--muted)}.metric strong{font:600 24px/1.45 Consolas,monospace;font-variant-numeric:tabular-nums}.metric .unit{font:12px "Segoe UI",sans-serif;color:var(--muted)}.cars{display:grid;grid-template-columns:1fr 1fr;gap:10px}.car{border:1px solid var(--line);border-top:3px solid var(--team);border-radius:11px;padding:12px;background:#101a27}.car h3{font-size:14px;margin:0 0 5px}.car .coords{font:600 18px Consolas,monospace}.car .meta{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:11px;margin-top:4px}.hp{display:flex;gap:5px;margin-top:7px}.hp b{width:13px;height:13px;border-radius:3px;background:var(--team)}.hp b.off{background:#334154}.controls{margin-top:12px}.match-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.button{border:1px solid #3c526b;border-radius:9px;padding:9px 12px;background:#203248;color:var(--text);font:inherit;cursor:pointer}.button:hover{filter:brightness(1.15)}.button.primary{background:#15564f;border-color:#24786d}.button.stop{background:#632c39;border-color:#8c4050}.button:disabled{opacity:.42;cursor:not-allowed}.rules{font-size:12px;color:var(--muted);padding:10px 12px;background:#0d1724;border-radius:10px;margin-top:12px}.rules b{color:var(--text)}.shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.shotbox{padding:11px;border:1px solid var(--line);border-radius:10px}.shotbox.red{border-left:3px solid var(--red)}.shotbox.blue{border-left:3px solid var(--blue)}.shotbox strong{display:block;margin-bottom:7px}.shot-actions{display:flex;flex-wrap:wrap;gap:6px}.shot-actions .button{font-size:12px;padding:7px 9px}.events{margin-top:16px}.events-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.event-list{max-height:250px;overflow:auto;margin-top:9px;border-top:1px solid var(--line)}.event{display:grid;grid-template-columns:68px 1fr auto;gap:8px;padding:8px 3px;border-bottom:1px solid #233144;font-size:12px}.event time{font:12px Consolas,monospace;color:var(--muted)}.event .tag{color:var(--amber)}.event.hit .tag{color:var(--green)}.event.armor .tag{color:var(--muted)}.notice{font-size:12px;margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--amber);background:#f5c16c0b;color:#d2bd96}.notice strong{color:#ffe0a7}.fine{font-size:11px;color:var(--muted);margin-top:10px}button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}@media(max-width:900px){main{padding:18px 12px 36px}.grid{grid-template-columns:1fr}canvas{height:46vh;min-height:310px}header{align-items:flex-start}h1{font-size:23px}}@media(max-width:520px){.metrics{gap:6px}.metric{padding:8px}.metric strong{font-size:20px}.cars{gap:7px}.panel{padding:13px}.map-panel{padding:9px}.shots{grid-template-columns:1fr}}
+header .live{width:fit-content;margin-top:8px}
+.referee-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-8px 0 16px}
+.referee-links a{color:var(--cyan);text-underline-offset:3px}
+.referee-links [aria-current]{color:var(--text);font-weight:600}
+.referee-links a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.map-head{flex-wrap:wrap}
+.map-panel .cars{margin-bottom:10px}
+.map-head small,.car .coords{font-variant-numeric:tabular-nums}
+.car .coords{font-size:clamp(12px,2.4vw,16px);line-height:1.55}
+.car .meta{flex-wrap:wrap}
+.legend .boundary{border-radius:0;border-top:2px dashed #afc0d3;width:13px;height:4px}
+.legend .rectangle{border-radius:0;border:1px solid #63e7bc}
+@media(max-width:520px){header{gap:10px;margin-bottom:16px}.car{padding:9px}}
+</style>
+<link rel="stylesheet" href="/view-switch.css">
+</head>
+<body>
+<main>
+ <header>
+  <div><h1>1v1 动捕裁判台</h1><div id="link" class="live bad">等待动捕数据</div></div>
+  <nav class="view-switch" aria-label="控制中心视图"><a href="/mocap/">动捕＋单车</a><a href="/dual/">双车同屏</a><a href="/referee/" aria-current="page">1v1 裁判</a></nav>
+ </header>
+ <nav class="referee-links sub" aria-label="1v1 视图"><span aria-current="page">手动裁判</span><span aria-hidden="true">/</span><a href="/jes/">JES 自主对局</a></nav>
+ <div class="grid">
+  <section class="panel map-panel">
+   <div class="map-head"><div><h2>场地坐标</h2><small>标定内接矩形 4.38 × 3.72 m · +X 向右，+Y 向上</small></div><div class="muted" id="frameInfo">帧 —</div></div>
+   <div class="cars">
+    <article class="car" style="--team:var(--red)"><h3>A1 / RED · 31212</h3><div class="coords" id="redXY">X — · Y —</div><div class="meta"><span id="redHeading">航向 —</span><span id="redSpeed">速度 —</span></div><div class="hp" id="redHP" aria-label="红方生命值"></div></article>
+    <article class="car" style="--team:var(--blue)"><h3>B1 / BLUE · 31181</h3><div class="coords" id="blueXY">X — · Y —</div><div class="meta"><span id="blueHeading">航向 —</span><span id="blueSpeed">速度 —</span></div><div class="hp" id="blueHP" aria-label="蓝方生命值"></div></article>
+   </div>
+   <canvas id="arena" aria-label="1v1 场地坐标图，显示标定边界、米制网格和双车位姿"></canvas>
+   <div class="legend"><span><i class="boundary"></i>A–D 实测边界</span><span><i class="rectangle"></i>标定内接矩形</span><span>箭头指向车头</span><span>橙色扇区为目标尾部 ±45° 弱点区</span></div>
+   <div class="metrics">
+    <div class="metric"><span>比赛时间</span><strong id="clock">00:00</strong><span class="unit">/ 01:30</span></div>
+    <div class="metric"><span>双方距离</span><strong id="distance">—</strong><span class="unit">m</span></div>
+    <div class="metric"><span>动捕帧龄</span><strong id="age">—</strong><span class="unit">ms</span></div>
+   </div>
+  </section>
+  <aside class="panel">
+   <div class="row"><h2>回合控制</h2><span id="phase" class="live bad">待开始</span></div>
+   <div class="match-actions"><button id="start" class="button primary" disabled>开始 / 继续</button><button id="pause" class="button" disabled>暂停</button><button id="reset" class="button stop">新回合</button><button id="export" class="button">导出记录</button></div>
+   <p class="fine" id="poseStatus" role="status">正在读取双方动捕和车头标定。</p>
+   <div class="notice"><strong>影子裁判阶段。</strong>点击“记录射击”表示现场确认发射。点击“确认命中”后，系统按当前动捕几何关系核验规则并扣血。动捕中断或姿态无效时暂停计时和判定。</div>
+   <div class="rules"><b>本轮规则</b><br>双方各 2 HP。有效后方命中扣 1 HP，弱点为目标车尾 ±45°。正面或侧面命中记为装甲挡住。射击冷却 1 s，最大有效距离 6 m，前向瞄准误差不超过 ±12°。90 s 到时按剩余 HP 判胜，平血为平局。真实场地边界采用 1v1 标定多边形。</div>
+   <div class="shots">
+    <div class="shotbox red"><strong style="color:var(--red)">红方射击 · A1</strong><div class="shot-actions"><button class="button" data-shot="red" disabled>记录射击</button><button class="button" data-hit="red" disabled>确认命中</button></div></div>
+    <div class="shotbox blue"><strong style="color:var(--blue)">蓝方射击 · B1</strong><div class="shot-actions"><button class="button" data-shot="blue" disabled>记录射击</button><button class="button" data-hit="blue" disabled>确认命中</button></div></div>
+   </div>
+   <div class="events"><div class="events-head"><h2>裁判事件</h2><span id="eventCount" class="muted">0 条</span></div><div id="events" class="event-list"><div class="fine">等待回合开始</div></div></div>
+   <p class="fine">真机适配采用实测边界。碰撞、弹丸飞行和实际命中尚无传感器数据，因此当前用裁判员输入确认，系统只核验记录时刻的距离、射击方向、冷却和后方弱点角度。弱点角度按两车定位点近似，不代表车身接触点测量。</p>
+  </aside>
+ </div>
+</main>
+<script>
+const CONFIG={
+ transform:{origin:[-1.8305565175947873,-1.2114640849808729],matrix:[[.998969871216988,-.04537836930426816],[.04537836930426816,.998969871216988]],azimuth:-.04539395758241302},
+ heading:{red:-1.5910685033636578,blue:null},
+ bodies:{red:{id:13,name:'31212'},blue:{id:17,name:'31181'}},
+ polygon:[[-.010000000000000085,-.010000000000000012],[-.024693257682112783,3.7291850861088287],[4.738444986875452,4.098709189832909],[4.383871441470821,-.039643816001561416]],
+ bounds:[0,0,4.38,3.72],hp:2,cooldown:1,range:6,shotCone:12,rearHalf:45,duration:90
+};
+const $=id=>document.getElementById(id),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const MAX_POSE_AGE_MS=300;
+const sides=['red','blue'];
+const carLabel={red:'A1',blue:'B1'};
+let state={phase:'idle',time:0,lastTick:performance.now(),hp:{red:2,blue:2},lastShot:{red:-Infinity,blue:-Infinity},events:[],poses:{red:null,blue:null},previous:{red:null,blue:null},pending:{red:null,blue:null},frame:null,sampledAt:null,receivedFrame:false,linkFailed:false,receiveHz:0,matchStarted:null};
+let mapHadFreshFrame=false;
+function worldToField(xy){const dx=xy[0]-CONFIG.transform.origin[0],dy=xy[1]-CONFIG.transform.origin[1],m=CONFIG.transform.matrix;return [m[0][0]*dx+m[0][1]*dy,m[1][0]*dx+m[1][1]*dy]}
+function rigidYaw(q){const [x,y,z,w]=q;return Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))}
+function poseFrom(body,side){
+ const xyz=body?.position_m,q=body?.quaternion_xyzw;
+ if(body?.fresh_pose_valid!==true||!Array.isArray(xyz)||xyz.length!==3||
+    !Array.isArray(q)||q.length!==4||![...xyz,...q].every(Number.isFinite)||
+    Math.abs(Math.hypot(...q)-1)>.05)return null;
+ const [x,y]=worldToField(xyz);
+ const offset=CONFIG.heading[side];
+ const yaw=Number.isFinite(offset)?wrap(rigidYaw(q)+offset-CONFIG.transform.azimuth):null;
+ return {x,y,yaw,world:xyz.slice()};
+}
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function insideField(p){if(!p)return false;let inside=false;for(let i=0,j=CONFIG.polygon.length-1;i<CONFIG.polygon.length;j=i++){const [xi,yi]=CONFIG.polygon[i],[xj,yj]=CONFIG.polygon[j];const crosses=((yi>p.y)!==(yj>p.y))&&(p.x<(xj-xi)*(p.y-yi)/(yj-yi)+xi);if(crosses)inside=!inside}return inside}
+function updatePoses(payload,requestedAt){
+ if(!Array.isArray(payload?.rigid_bodies))throw Error('动捕响应格式错误');
+ const age=payload.frame_age_seconds;
+ const sampledAt=requestedAt-1000*age;
+ const fresh=payload.fresh===true&&Number.isInteger(payload.frame_number)&&
+  Number.isFinite(age)&&age>=0&&performance.now()-sampledAt<=MAX_POSE_AGE_MS;
+ for(const side of sides){
+  const meta=CONFIG.bodies[side];
+  const body=payload.rigid_bodies.find(row=>row.id===meta.id&&row.name===meta.name);
+  const next=fresh?poseFrom(body,side):null;
+  const prior=state.previous[side];
+  if(next&&prior&&payload.frame_number===prior.frame){
+   next.speed=prior.pose.speed;
+  }else if(next&&prior){
+   const dt=(sampledAt-prior.at)/1000;
+   if(dt>.005&&dt<.8)next.speed=distance(next,prior.pose)/dt;
+  }
+  if(!next||!prior||prior.frame!==payload.frame_number)
+   state.previous[side]=next?{pose:next,at:sampledAt,frame:payload.frame_number}:null;
+  state.poses[side]=next;
+ }
+ state.frame=fresh?payload.frame_number:null;
+ state.sampledAt=fresh?sampledAt:null;
+ state.receivedFrame=true;
+ state.linkFailed=false;
+ state.receiveHz=Number.isFinite(payload.receive_hz)?payload.receive_hz:0;
+}
+
+function poseProblem(now=performance.now()){
+ if(state.linkFailed)return '动捕接口暂不可用，正在重连。';
+ if(!state.receivedFrame)return '正在读取星影动捕帧。';
+ if(state.sampledAt===null||now-state.sampledAt>MAX_POSE_AGE_MS)return '没有新鲜的星影动捕帧。';
+ const problems=[];
+ for(const side of sides){
+  const p=state.poses[side];
+  const label=carLabel[side];
+  if(!p)problems.push(`${label}（${CONFIG.bodies[side].name}）刚体未被有效追踪`);
+  else if(!insideField(p))problems.push(label+' 定位点在场地边界外');
+  else if(p.yaw===null)problems.push(label+' 车头航向标定暂不可用');
+ }
+ return problems.join(' · ');
+}
+
+async function poll(){
+ const requestedAt=performance.now();
+ try{
+  const response=await fetch('/api/mocap/status',{cache:'no-store',signal:AbortSignal.timeout(650)});
+  if(!response.ok)throw Error('status '+response.status);
+  updatePoses(await response.json(),requestedAt);
+ }catch{
+  state.poses={red:null,blue:null};
+  state.previous={red:null,blue:null};
+  state.sampledAt=null;
+  state.frame=null;
+  state.linkFailed=true;
+ }finally{
+  setTimeout(poll,100);
+ }
+ tick();
+ drawMap();
+}
+function addEvent(type,text,extra={}){state.events.unshift({time:state.time,type,text,...extra,wall:new Date().toISOString()});renderEvents()}
+function tick(){
+ const now=performance.now(), problem=poseProblem(now);
+ if(state.phase==='running'&&problem){
+  state.phase='paused';
+  addEvent('pause','回合自动暂停 · '+problem);
+ }
+ if(state.phase==='running'){
+  state.time=Math.min(CONFIG.duration,state.time+(now-state.lastTick)/1000);
+  if(state.time>=CONFIG.duration){
+   state.phase='finished';
+   const winner=state.hp.red===state.hp.blue?'平局':state.hp.red>state.hp.blue?'红方获胜':'蓝方获胜';
+   addEvent('finish',`时间到 · ${winner}`);
+  }
+ }
+ state.lastTick=now;
+ renderClock(now,problem);
+ if(mapHadFreshFrame&&(state.sampledAt===null||now-state.sampledAt>MAX_POSE_AGE_MS))drawMap();
+}
+
+function renderClock(now=performance.now(),problem=poseProblem(now)){
+ const age=state.sampledAt===null?Infinity:now-state.sampledAt;
+ const fresh=age<=MAX_POSE_AGE_MS;
+ $('link').textContent=problem?(fresh?'回合条件待确认':'动捕未就绪'):`动捕正常 · ${state.receiveHz.toFixed(0)} Hz`;
+ $('link').className='live '+(problem?'bad':'ok');
+ const detail=problem||'双方定位、航向和场地位置均有效。';
+ if($('poseStatus').textContent!==detail)$('poseStatus').textContent=detail;
+ $('clock').textContent=`${String(Math.floor(state.time/60)).padStart(2,'0')}:${String(Math.floor(state.time%60)).padStart(2,'0')}`;
+ $('phase').textContent=({idle:'待开始',running:'进行中',paused:'已暂停',finished:'本局结束'})[state.phase];
+ $('phase').className='live '+(state.phase==='running'?'ok':'bad');
+ const {red,blue}=state.poses;
+ $('distance').textContent=fresh&&red&&blue?distance(red,blue).toFixed(2):'—';
+ $('age').textContent=Number.isFinite(age)?String(Math.round(age)):'—';
+ $('frameInfo').textContent=fresh?`帧 ${state.frame}`:'帧 —';
+ for(const side of sides){
+  const p=fresh?state.poses[side]:null;
+  $(side+'XY').textContent=p?`X ${p.x.toFixed(3)} m · Y ${p.y.toFixed(3)} m`:'X — · Y —';
+  $(side+'Heading').textContent=Number.isFinite(p?.yaw)?`航向 ${(p.yaw*180/Math.PI).toFixed(1)}°`:'航向 —';
+  $(side+'Speed').textContent=p?.speed!=null?`速度 ${p.speed.toFixed(2)} m/s`:'速度 —';
+  $(side+'HP').innerHTML=Array.from({length:CONFIG.hp},(_,i)=>`<b class="${i>=state.hp[side]?'off':''}"></b>`).join('');
+ }
+ $('start').disabled=Boolean(problem)||!['idle','paused'].includes(state.phase);
+ $('pause').disabled=state.phase!=='running';
+ document.querySelectorAll('[data-shot],[data-hit]').forEach(button=>{
+  button.disabled=Boolean(problem)||state.phase!=='running';
+ });
+}
+function drawMap(){
+ const canvas=$('arena'),rect=canvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio||1;
+ const width=Math.round(rect.width*dpr),height=Math.round(rect.height*dpr);
+ if(!width||!height)return;
+ if(canvas.width!==width||canvas.height!==height){
+  canvas.width=width;
+  canvas.height=height;
+ }
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,rect.width,rect.height);
+ const [xmin,ymin,xmax,ymax]=CONFIG.bounds;
+ const xs=CONFIG.polygon.map(([x])=>x),ys=CONFIG.polygon.map(([,y])=>y);
+ const left=Math.min(xmin,...xs),bottom=Math.min(ymin,...ys);
+ const fieldWidth=Math.max(xmax,...xs)-left,fieldHeight=Math.max(ymax,...ys)-bottom;
+ const scale=Math.min((rect.width-72)/fieldWidth,(rect.height-76)/fieldHeight);
+ if(scale<=0)return;
+ const ox=(rect.width-fieldWidth*scale)/2,oy=(rect.height+fieldHeight*scale)/2;
+ const point=(x,y)=>[ox+(x-left)*scale,oy-(y-bottom)*scale];
+
+ const [gridLeft,gridTop]=point(xmin,ymax),[gridRight,gridBottom]=point(xmax,ymin);
+ ctx.fillStyle='#15302f';
+ ctx.fillRect(gridLeft,gridTop,gridRight-gridLeft,gridBottom-gridTop);
+ ctx.strokeStyle='#294846';
+ ctx.fillStyle='#a5b8ca';
+ ctx.font='11px Segoe UI';
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ for(let x=Math.ceil(xmin);x<=xmax;x++){
+  const [sx,sy]=point(x,ymin);
+  ctx.beginPath();ctx.moveTo(sx,gridTop);ctx.lineTo(sx,sy);ctx.stroke();
+  ctx.fillText(String(x),sx,sy+15);
+ }
+ for(let y=Math.ceil(ymin);y<=ymax;y++){
+  const [sx,sy]=point(xmin,y);
+  ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(gridRight,sy);ctx.stroke();
+  if(y!==0)ctx.fillText(String(y),sx-16,sy);
+ }
+ ctx.fillText('X / m',(gridLeft+gridRight)/2,gridBottom+30);
+ ctx.fillText('Y / m',gridLeft-18,gridTop-20);
+ ctx.strokeStyle='#63e7bc';
+ ctx.lineWidth=1.5;
+ ctx.strokeRect(gridLeft,gridTop,gridRight-gridLeft,gridBottom-gridTop);
+
+ ctx.strokeStyle='#afc0d3';
+ ctx.lineWidth=1.3;
+ ctx.setLineDash([6,5]);
+ ctx.beginPath();
+ CONFIG.polygon.forEach(([x,y],i)=>{
+  if(i)ctx.lineTo(...point(x,y));
+  else ctx.moveTo(...point(x,y));
+ });
+ ctx.closePath();
+ ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.fillStyle='#afc0d3';
+ CONFIG.polygon.forEach(([x,y],i)=>{
+  const [px,py]=point(x,y);
+  ctx.beginPath();ctx.arc(px,py,2.5,0,Math.PI*2);ctx.fill();
+  ctx.fillText('ABCD'[i],px+(x<(xmin+xmax)/2?-12:12),py+(y<(ymin+ymax)/2?12:-12));
+ });
+ mapHadFreshFrame=state.sampledAt!==null&&performance.now()-state.sampledAt<=MAX_POSE_AGE_MS;
+ if(!mapHadFreshFrame)return;
+ for(const [side,color] of [['red','#fa7180'],['blue','#79b9ff']]){
+  const p=state.poses[side];
+  if(!p)continue;
+  const [x,y]=point(p.x,p.y);
+  if(p.yaw!==null){
+   ctx.save();
+   ctx.translate(x,y);
+   ctx.rotate(-p.yaw);
+   ctx.fillStyle='#f5c16c45';
+   ctx.beginPath();
+   ctx.moveTo(0,0);
+   ctx.arc(0,0,30,3*Math.PI/4,5*Math.PI/4);
+   ctx.closePath();
+   ctx.fill();
+   ctx.strokeStyle=color;
+   ctx.lineWidth=2;
+   ctx.beginPath();
+   ctx.moveTo(0,0);
+   ctx.lineTo(25,0);
+   ctx.moveTo(19,-4);
+   ctx.lineTo(25,0);
+   ctx.lineTo(19,4);
+   ctx.stroke();
+   ctx.restore();
+  }
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(x,y,8,0,Math.PI*2);
+  ctx.fill();
+  ctx.font='bold 12px Segoe UI';
+  ctx.textAlign=x>rect.width-45?'right':'left';
+  ctx.fillText(carLabel[side],x+(x>rect.width-45?-12:12),Math.max(11,y-13));
+ }
+}
+function fireCheck(side){const own=state.poses[side],target=state.poses[side==='red'?'blue':'red'];if(!own||!target)return {ok:false,reason:'双方位姿须新鲜'};if(!insideField(own)||!insideField(target))return {ok:false,reason:'双方车辆必须处于标定场地内'};if(state.time-state.lastShot[side]<CONFIG.cooldown)return {ok:false,reason:'射击冷却尚未结束'};const bearing=Math.atan2(target.y-own.y,target.x-own.x),aim=Math.abs(wrap(bearing-own.yaw));const muzzle={x:own.x+.72*Math.cos(own.yaw),y:own.y+.72*Math.sin(own.yaw)};const range=Math.hypot(target.x-muzzle.x,target.y-muzzle.y);if(aim>CONFIG.shotCone*Math.PI/180)return {ok:false,reason:'目标不在车头 ±12° 内'};if(range>=CONFIG.range)return {ok:false,reason:'炮口至目标超过 6 m'};return {ok:true,aim,range}}
+function recordShot(side){const check=fireCheck(side);if(!check.ok){addEvent('invalid',`${side==='red'?'红':'蓝'}方射击未通过：${check.reason}`);return}const targetSide=side==='red'?'blue':'red';state.lastShot[side]=state.time;state.pending[side]={shooter:structuredClone(state.poses[side]),targetSide,at:state.time,range:check.range};addEvent('shot',`${side==='red'?'红':'蓝'}方记录射击 · 炮口距离 ${check.range.toFixed(2)} m · 瞄准偏差 ${(check.aim*180/Math.PI).toFixed(1)}°`);renderClock()}
+function confirmHit(side){const shot=state.pending[side];if(!shot){addEvent('invalid',`${side==='red'?'红':'蓝'}方没有待确认的射击`);return}state.pending[side]=null;if(state.time-shot.at>1.5){addEvent('armor','命中确认超出弹丸飞行与裁判记录窗口 · 记为未命中');return}const target=state.poses[shot.targetSide];if(!target){addEvent('invalid','目标位姿无效，不能判定');return}const fromTarget=Math.atan2(shot.shooter.y-target.y,shot.shooter.x-target.x);const rearError=Math.abs(wrap(fromTarget-(target.yaw+Math.PI)));if(shot.range>=CONFIG.range){addEvent('armor','超出有效距离 · 记为未命中');return}if(rearError>CONFIG.rearHalf*Math.PI/180){addEvent('armor',`装甲挡住 · 相对尾部角 ${(rearError*180/Math.PI).toFixed(1)}°`);return}state.hp[shot.targetSide]=Math.max(0,state.hp[shot.targetSide]-1);addEvent('hit',`有效后方命中 · ${side==='red'?'红':'蓝'} → ${shot.targetSide==='red'?'红':'蓝'} · ${(rearError*180/Math.PI).toFixed(1)}° · HP ${state.hp[shot.targetSide]}/${CONFIG.hp}`);if(state.hp[shot.targetSide]===0){state.phase='finished';addEvent('finish',`${side==='red'?'红方':'蓝方'}获胜 · 击毁`)}renderClock()}
+function resetMatch(){state={...state,phase:'idle',time:0,lastTick:performance.now(),hp:{red:2,blue:2},lastShot:{red:-Infinity,blue:-Infinity},events:[],pending:{red:null,blue:null},matchStarted:null};addEvent('reset','新回合已建立');renderClock()}
+function renderEvents(){const list=$('events');$('eventCount').textContent=`${state.events.length} 条`;list.innerHTML=state.events.length?state.events.map(e=>`<div class="event ${e.type==='hit'?'hit':e.type==='armor'?'armor':''}"><time>${Math.floor(e.time/60).toString().padStart(2,'0')}:${(e.time%60).toFixed(1).padStart(4,'0')}</time><span>${e.text}</span><span class="tag">${({hit:'有效命中',armor:'装甲 / 未命中',shot:'射击',finish:'结束',pause:'暂停'})[e.type]||'记录'}</span></div>`).join(''):'<div class="fine">等待回合开始</div>'}
+async function loadB1Heading(){
+ try{
+  const response=await fetch('/api/heading/31181',{cache:'no-store',signal:AbortSignal.timeout(1000)});
+  if(response.ok){
+   const {heading}=await response.json();
+   if(Number.isFinite(heading)&&Math.abs(heading)<=Math.PI){
+    CONFIG.heading.blue=heading;
+    return;
+   }
+  }
+ }catch{
+  // Position display continues while the calibration endpoint recovers.
+ }
+ setTimeout(loadB1Heading,1500);
+}
+
+function exportMatch(){
+ const finished=state.phase==='finished';
+ const winner=state.hp.red===state.hp.blue?'draw':state.hp.red>state.hp.blue?'red':'blue';
+ const now=new Date().toISOString();
+ const result={
+  schema:'mocap-referee-1v1-v1',created_at:state.matchStarted,exported_at:now,
+  duration_s:state.time,phase:state.phase,hp:state.hp,winner:finished?winner:null,
+  rules:{initial_hp:CONFIG.hp,damage_per_rear_hit:1,rear_weakpoint_degrees:2*CONFIG.rearHalf,
+   cooldown_s:CONFIG.cooldown,range_m:CONFIG.range,shot_cone_degrees:CONFIG.shotCone,
+   match_duration_s:CONFIG.duration},
+  mocap:{source:'XingYing /api/status',bodies:CONFIG.bodies,field_transform:CONFIG.transform,
+   heading_offsets_rad:CONFIG.heading},
+  events:[...state.events].reverse()
+ };
+ const blob=new Blob([JSON.stringify(result,null,2)],{type:'application/json'});
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(blob);
+ link.download='1v1_referee_'+now.replaceAll(':','-')+'.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+
+$('start').addEventListener('click',()=>{
+ if(poseProblem()||!['idle','paused'].includes(state.phase))return;
+ const resumed=state.phase==='paused';
+ state.phase='running';
+ state.lastTick=performance.now();
+ state.matchStarted??=new Date().toISOString();
+ addEvent('start',resumed?'回合继续':'回合开始');
+ renderClock();
+});
+$('pause').addEventListener('click',()=>{
+ if(state.phase!=='running')return;
+ state.phase='paused';
+ addEvent('pause','裁判暂停');
+ renderClock();
+});
+$('reset').addEventListener('click',()=>{
+ if(confirm('新回合会清空当前比分和事件，是否继续？'))resetMatch();
+});
+$('export').addEventListener('click',exportMatch);
+document.querySelectorAll('[data-shot]').forEach(button=>button.addEventListener('click',()=>{
+ if(state.phase==='running'&&!poseProblem())recordShot(button.dataset.shot);
+}));
+document.querySelectorAll('[data-hit]').forEach(button=>button.addEventListener('click',()=>{
+ if(state.phase==='running'&&!poseProblem())confirmHit(button.dataset.hit);
+}));
+window.addEventListener('resize',drawMap);
+renderClock();
+drawMap();
+setInterval(tick,100);
+void loadB1Heading();
+void poll();
+</script>
+</body>
+</html>
